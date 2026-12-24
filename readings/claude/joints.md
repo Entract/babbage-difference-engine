@@ -28,6 +28,6 @@ Started by the user, who saw rocker tubes running into each other. The clash tes
 | same, levers moved 1 mm | caught |
 | `teeth_test.mjs`; `wrong` | 0 mm; 2.4 mm caught |
 | `joints_test.mjs`; `break` | 73 joints, 0 wrong; caught |
-| `columns_test` 44, `train_test` 23, `test cams links` 42, `metal_test`, `drive_test`, `turns_test`, `links_test` | as before |
+| `columns_test` 44, `train_test` 23, `test` 42, `metal_test`, `drive_test`, `turns_test`, `links_test` | as before |
 
 The strict list was read by eye to say which overlaps are meant. `held` means touching, not carried: the racks touch their toothed segments but still have no guides. Pins and shafts are drawn without a hole round them, so they always appear in the strict list.

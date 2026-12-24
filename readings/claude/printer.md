@@ -137,6 +137,8 @@ Sheet A/159 (clutch), A/163 (route of the wire). `clutch.py` writes `web/clutch.
 Ours: phase, slack, brackets of both pulleys, ear under the lever's pin, 6 mm hole in the lower tray's end wall, lower base on the stand of the long shaft, the wire's 4-degree lean.
 Tests: `clutch_test.mjs [none|half|short|thin]`, `printer_clear.mjs i/n clutch` (a whole turn, the release, a free turn of the handle).
 
+**Corrected on 24 December.** The last 40 mm of the crank's shaft, inside the carry wheel 7N, had been drawn as part of the wheel. The wheel turns with the engine and the shaft with the handle, so once the clutch lets go the two would have shared 12 mm of metal. Babbage draws the shaft (circle 1A, A/159) through the wheel's boss. The end now belongs to the shaft and the wheel is bored for it. `printer_clear.mjs` found it: before this, its slices ended with one pair 12.08 mm deep.
+
 ## Results sector, turned with the columns (24 December 2026)
 The sector turned 2 degrees with the columns. Its tab, lug, stop and finger first stayed behind: up to 1.76 mm into the restoring bar, .5 mm into the stop. The whole group now turns about the sector's shaft (`GO` in `printer_parts.py`). OURS.
 
