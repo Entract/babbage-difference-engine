@@ -1,0 +1,30 @@
+{
+ "warning": {
+  "result": "moved",
+  "driven": 4.799999999999991,
+  "median_angle": 21.0,
+  "worst_angle": 28
+ },
+ "warning_wrong_way": {
+  "result": "blocked",
+  "driver": 2.2,
+  "driven": 0.0
+ },
+ "arm": {
+  "result": "moved",
+  "driven": 16.940000000000115,
+  "median_angle": 42.0,
+  "worst_angle": 47
+ },
+ "arm_wrong_way": {
+  "result": "blocked",
+  "driver": 150.5,
+  "driven": 4.79
+ },
+ "horn": {
+  "result": "moved",
+  "driven": -8.959999999999898,
+  "median_angle": 20.0,
+  "worst_angle": 30
+ }
+}

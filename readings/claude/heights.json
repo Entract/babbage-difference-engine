@@ -1,0 +1,197 @@
+{
+ "pitch_mm": 25.376207729468593,
+ "parts_px": {
+  "lever limb": [
+   1711.0,
+   1748.7
+  ],
+  "lever pad": [
+   1747.4,
+   1823.7
+  ],
+  "horn": [
+   1703.0,
+   1757.4
+  ],
+  "claw": [
+   1908.6,
+   1951.4
+  ],
+  "arm pad": [
+   1874.1,
+   1949.9
+  ],
+  "arm shank": [
+   1949.9,
+   1985.2
+  ],
+  "support arm": [
+   1861.0,
+   1900.3
+  ],
+  "left teeth": [
+   1782.1,
+   1840.9
+  ],
+  "lower wheel barrel top to its teeth": [
+   1898.2,
+   2077.3
+  ],
+  "right teeth": [
+   1774.4,
+   1832.1
+  ],
+  "sector shallow": [
+   1592.6,
+   1653.7
+  ],
+  "sector deep": [
+   1589.3,
+   1749.7
+  ],
+  "drive arm": [
+   1621.9,
+   1676.5
+  ],
+  "zero stop finger": [
+   1550.9,
+   1585.3
+  ],
+  "right barrel": [
+   1596.0,
+   1774.4
+  ],
+  "inner nib": [
+   1709.4,
+   1804.3
+  ]
+ },
+ "thickness_mm": {
+  "lever limb": 3.25,
+  "lever pad": 6.58,
+  "horn": 4.69,
+  "claw": 3.69,
+  "arm pad": 6.54,
+  "arm shank": 3.05,
+  "support arm": 3.39,
+  "left teeth": 5.07,
+  "lower wheel barrel top to its teeth": 15.45,
+  "right teeth": 4.98,
+  "sector shallow": 5.27,
+  "sector deep": 13.84,
+  "drive arm": 4.71,
+  "zero stop finger": 2.97,
+  "right barrel": 15.39,
+  "inner nib": 8.19
+ },
+ "checks": [
+  {
+   "check": "warning axis raised: horn against upper wheel teeth",
+   "overlap_mm": -2.13,
+   "want": "clear",
+   "ok": true
+  },
+  {
+   "check": "warning axis lowered: horn against upper wheel teeth",
+   "overlap_mm": 3.26,
+   "want": "meet",
+   "ok": true
+  },
+  {
+   "check": "raised: claw against lower wheel nib band",
+   "overlap_mm": 3.69,
+   "want": "meet",
+   "ok": true
+  },
+  {
+   "check": "lowered: claw against lower wheel nib band",
+   "overlap_mm": 3.69,
+   "want": "meet",
+   "ok": true
+  },
+  {
+   "check": "raised: lever pad against arm pad",
+   "overlap_mm": -4.35,
+   "want": "clear",
+   "ok": true
+  },
+  {
+   "check": "lowered: lever pad against arm pad",
+   "overlap_mm": 4.29,
+   "want": "meet",
+   "ok": true
+  },
+  {
+   "check": "lowered: lever limb against arm pad",
+   "overlap_mm": -2.18,
+   "want": "clear",
+   "ok": true
+  },
+  {
+   "check": "lowered: lever pad against arm shank",
+   "overlap_mm": -2.25,
+   "want": "clear",
+   "ok": true
+  },
+  {
+   "check": "sector down 0 in: shallow row, left wheel",
+   "overlap_mm": -11.08,
+   "want": "clear",
+   "ok": true
+  },
+  {
+   "check": "sector down 0 in: deep row, right wheel",
+   "overlap_mm": -2.13,
+   "want": "clear",
+   "ok": true
+  },
+  {
+   "check": "sector down 0.34 in: shallow row, left wheel",
+   "overlap_mm": -2.44,
+   "want": "clear",
+   "ok": true
+  },
+  {
+   "check": "sector down 0.34 in: deep row, right wheel",
+   "overlap_mm": 4.98,
+   "want": "meet",
+   "ok": true
+  },
+  {
+   "check": "sector down 0.68 in: shallow row, left wheel",
+   "overlap_mm": 4.15,
+   "want": "meet",
+   "ok": true
+  },
+  {
+   "check": "sector down 0.68 in: deep row, right wheel",
+   "overlap_mm": 3.67,
+   "want": "meet",
+   "ok": true
+  },
+  {
+   "check": "figure axis raised: drive arm against inner nib",
+   "overlap_mm": -2.84,
+   "want": "clear",
+   "ok": true
+  },
+  {
+   "check": "figure axis lowered: drive arm against inner nib",
+   "overlap_mm": 4.71,
+   "want": "meet",
+   "ok": true
+  },
+  {
+   "check": "raised: zero stop against outer nib",
+   "overlap_mm": -0.92,
+   "want": "clear",
+   "ok": true
+  },
+  {
+   "check": "lowered: zero stop against outer nib",
+   "overlap_mm": 2.97,
+   "want": "meet",
+   "ok": true
+  }
+ ]
+}

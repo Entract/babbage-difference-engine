@@ -1,0 +1,6248 @@
+{
+  "task": "t-126",
+  "title": "DE2 | F/385/1 and 337 X 21, separate readings",
+  "coordinates": "[left,top,right,bottom] in source pixels from upper left, x right y down. Boxes include context. F is the original scan, M the full p221 Poppler render. Printed pages throughout.",
+  "sources": {
+    "F": {
+      "file": "../../drawings/f385-1-timing-diagram-notation-of-units.jpg",
+      "px": [
+        7961,
+        6442
+      ],
+      "heading_px": [
+        379,
+        253,
+        3108,
+        865
+      ],
+      "row_numbers_px": [
+        72,
+        852,
+        399,
+        4540
+      ],
+      "half_notes_px": [
+        7240,
+        941,
+        7870,
+        3330
+      ],
+      "cam_note_px": [
+        3330,
+        953,
+        4470,
+        1532
+      ],
+      "setup_px": [
+        3970,
+        2900,
+        7225,
+        4550
+      ]
+    },
+    "A": {
+      "file": "../../drawings/a171-addition-carriage-driving-axes.jpg",
+      "px": [
+        11154,
+        8148
+      ],
+      "marks_px": {
+        "W": [
+          2530,
+          4870,
+          2890,
+          5190
+        ],
+        "W rack view": [
+          7370,
+          4890,
+          7710,
+          5150
+        ],
+        "Δ1": [
+          2560,
+          5894,
+          2888,
+          6226
+        ],
+        "Δ2": [
+          4616,
+          5880,
+          4935,
+          6215
+        ],
+        "R2": [
+          3563,
+          6470,
+          3918,
+          6795
+        ],
+        "C1": [
+          2930,
+          4148,
+          3235,
+          4460
+        ],
+        "S1": [
+          3264,
+          5710,
+          3550,
+          5830
+        ]
+      }
+    },
+    "M": {
+      "file": "../../documents/swade-2020-technical-description.pdf",
+      "pages": "24–46, ch 7 Drive, 221",
+      "printed_page": 221,
+      "pdf_index": 230,
+      "pdftoppm_scale_to": 2850,
+      "px": [
+        2850,
+        2040
+      ],
+      "key_px": [
+        340,
+        1633,
+        1295,
+        1878
+      ],
+      "heading_px": [
+        272,
+        293,
+        2665,
+        434
+      ],
+      "title_px": [
+        2611,
+        1905,
+        2814,
+        1997
+      ]
+    }
+  },
+  "cycle": {
+    "units": 50,
+    "degrees": 360,
+    "deg_per_unit": 7.2,
+    "half_starts_u": [
+      0,
+      25
+    ],
+    "half_starts_deg": [
+      0,
+      180
+    ],
+    "givers": [
+      "odd",
+      "even"
+    ],
+    "time_convention": "Increasing main-shaft phase. Row n occupies [n-1,n). M intervals with end < start cross zero. M printed degrees control the conversion. No interpolator or initial helix phase specified.",
+    "crank": "pp151–152,156. Direct 1:1 CCW facing crank. Optional 4:1 reduction, four opposite handle turns per main turn, track unwrapped angle. Clutch engaged.",
+    "F_ruling_y": {
+      "at_x": [
+        300,
+        600,
+        900,
+        1200,
+        1500,
+        1800,
+        2100,
+        2400,
+        2700,
+        3000
+      ],
+      "u0": [
+        871,
+        872.9,
+        874.5,
+        876.9,
+        877,
+        878.9,
+        880.5,
+        881,
+        881.5,
+        880.9
+      ],
+      "u25": [
+        2689.5,
+        2692.1,
+        2693.1,
+        2694.9,
+        2695.5,
+        2696.5,
+        2697.9,
+        2699,
+        2700.5,
+        2702.1
+      ],
+      "u50": [
+        4511.9,
+        4514.1,
+        4514.6,
+        4516.5,
+        4519,
+        4521.5,
+        4524,
+        4526.1,
+        4528,
+        4529.9
+      ]
+    }
+  },
+  "legend": {
+    "f": "F intervals are estimated envelopes. Arrowhead is direction, including heads at the top. No CW key identified on F. Direction_A is a separate plan interpretation, not a reading from the glyph. N is a transcription of the sloping sign.",
+    "m": "M is 337 X 21. Single arrow up CW, down CCW. Doubled heads lift/drop. Dashed or looped work depends on data. All rotations viewed from above.",
+    "locks": "F gives paired state marks. Inferred state boundaries are not stroke windows. M supplies finite strokes. No specified wedge throw (p173).",
+    "null": "Unspecified or unresolved. Never encode as zero.",
+    "bars": "p177, common horizontal slide actuating the vertical movement only. Not a second independent stroke."
+  },
+  "motions": [
+    {
+      "id": "1a1",
+      "parity": "even",
+      "column": 1,
+      "symbol": "A",
+      "name": "sector axis and restoring arm",
+      "A171": "R / T",
+      "action": "lift fully clear to sector stop M",
+      "conditional": false,
+      "amount": "0.34 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "lift",
+      "F": {
+        "start_u": 0,
+        "end_u": 1,
+        "start_deg": 0.0,
+        "end_deg": 7.2,
+        "wrap": false,
+        "px": [
+          376,
+          865,
+          576,
+          970
+        ],
+        "mark": "short ↑",
+        "written": ".34",
+        "confidence": "certain",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "Endpoints are row bounds. The strokes may straddle them."
+      },
+      "M": {
+        "start_u": 49.44444,
+        "end_u": 0.41667,
+        "start_deg": 356,
+        "end_deg": 3,
+        "wrap": true,
+        "direction": "lift",
+        "px": [
+          481,
+          442,
+          556,
+          493
+        ],
+        "confidence": "certain"
+      },
+      "bar": "24E"
+    },
+    {
+      "id": "1a2",
+      "parity": "even",
+      "column": 2,
+      "symbol": "italic A",
+      "name": "loose sector wheels",
+      "A171": "S",
+      "action": "lift fully clear to sector stop M",
+      "conditional": false,
+      "amount": "0.34 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "lift",
+      "F": {
+        "start_u": 0,
+        "end_u": 1,
+        "start_deg": 0.0,
+        "end_deg": 7.2,
+        "wrap": false,
+        "px": [
+          555,
+          865,
+          766,
+          970
+        ],
+        "mark": "short ↑",
+        "written": ".34",
+        "confidence": "certain",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "Endpoints are row bounds. The strokes may straddle them."
+      },
+      "M": {
+        "start_u": 49.44444,
+        "end_u": 0.41667,
+        "start_deg": 356,
+        "end_deg": 3,
+        "wrap": true,
+        "direction": "lift",
+        "px": [
+          544,
+          442,
+          617,
+          493
+        ],
+        "confidence": "certain"
+      },
+      "bar": "24E"
+    },
+    {
+      "id": "1b1",
+      "parity": "odd",
+      "column": 9,
+      "symbol": "A",
+      "name": "sector axis and restoring arm",
+      "A171": "R / T",
+      "action": "drop to full mesh",
+      "conditional": false,
+      "amount": "0.68 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "drop",
+      "F": {
+        "start_u": 0,
+        "end_u": 1,
+        "start_deg": 0.0,
+        "end_deg": 7.2,
+        "wrap": false,
+        "px": [
+          1828,
+          865,
+          2035,
+          970
+        ],
+        "mark": "short ↓",
+        "written": ".68",
+        "confidence": "certain",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "Endpoints are row bounds. The strokes may straddle them."
+      },
+      "M": {
+        "start_u": 49.58333,
+        "end_u": 0.69444,
+        "start_deg": 357,
+        "end_deg": 5,
+        "wrap": true,
+        "direction": "drop",
+        "px": [
+          971,
+          440,
+          1043,
+          507
+        ],
+        "confidence": "certain"
+      },
+      "bar": "23E"
+    },
+    {
+      "id": "1b2",
+      "parity": "odd",
+      "column": 10,
+      "symbol": "italic A",
+      "name": "loose sector wheels",
+      "A171": "S",
+      "action": "drop to full mesh",
+      "conditional": false,
+      "amount": "0.68 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "drop",
+      "F": {
+        "start_u": 0,
+        "end_u": 1,
+        "start_deg": 0.0,
+        "end_deg": 7.2,
+        "wrap": false,
+        "px": [
+          2014,
+          865,
+          2209,
+          970
+        ],
+        "mark": "short ↓",
+        "written": ".68",
+        "confidence": "certain",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "Endpoints are row bounds. The strokes may straddle them."
+      },
+      "M": {
+        "start_u": 49.58333,
+        "end_u": 0.69444,
+        "start_deg": 357,
+        "end_deg": 5,
+        "wrap": true,
+        "direction": "drop",
+        "px": [
+          1031,
+          440,
+          1104,
+          507
+        ],
+        "confidence": "certain"
+      },
+      "bar": "23E"
+    },
+    {
+      "id": "1b3",
+      "parity": "odd",
+      "column": 11,
+      "symbol": "Δ",
+      "name": "figure wheel axis and drive arms",
+      "A171": "Δ / E",
+      "action": "drop drive and zero stops",
+      "conditional": false,
+      "amount": "0.3 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "drop",
+      "F": {
+        "start_u": 0,
+        "end_u": 1,
+        "start_deg": 0.0,
+        "end_deg": 7.2,
+        "wrap": false,
+        "px": [
+          2188,
+          865,
+          2382,
+          970
+        ],
+        "mark": "short ↓",
+        "written": ".3",
+        "confidence": "certain",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "Endpoints are row bounds. The strokes may straddle them."
+      },
+      "M": {
+        "start_u": 49.58333,
+        "end_u": 0.69444,
+        "start_deg": 357,
+        "end_deg": 5,
+        "wrap": true,
+        "direction": "drop",
+        "px": [
+          1092,
+          441,
+          1165,
+          505
+        ],
+        "confidence": "certain"
+      },
+      "bar": "7G"
+    },
+    {
+      "id": "1c5",
+      "parity": "odd",
+      "column": 13,
+      "symbol": "W",
+      "name": "unwarning (warning) axis",
+      "A171": "W",
+      "action": "lift clear after previous carry",
+      "conditional": false,
+      "amount": "0.34 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "lift",
+      "F": {
+        "start_u": 0,
+        "end_u": 1,
+        "start_deg": 0.0,
+        "end_deg": 7.2,
+        "wrap": false,
+        "px": [
+          2546,
+          865,
+          2750,
+          970
+        ],
+        "mark": "short ↑",
+        "written": ".36 and .34 superimposed or juxtaposed",
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "The earlier .36 remains visible beside or under .34. A/171 and M give .34."
+      },
+      "M": {
+        "start_u": 49.58333,
+        "end_u": 0.69444,
+        "start_deg": 357,
+        "end_deg": 5,
+        "wrap": true,
+        "direction": "lift",
+        "px": [
+          1274,
+          442,
+          1347,
+          505
+        ],
+        "confidence": "certain"
+      },
+      "bar": "5D"
+    },
+    {
+      "id": "1c6",
+      "parity": "odd",
+      "column": 14,
+      "symbol": "italic N",
+      "name": "carrying levers",
+      "A171": "nW",
+      "action": "lift clear after previous carry",
+      "conditional": false,
+      "amount": "0.34 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "lift",
+      "F": {
+        "start_u": 0,
+        "end_u": 1,
+        "start_deg": 0.0,
+        "end_deg": 7.2,
+        "wrap": false,
+        "px": [
+          2729,
+          865,
+          2924,
+          970
+        ],
+        "mark": "short ↑",
+        "written": ".36 and .34 superimposed or juxtaposed",
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "The earlier .36 remains visible beside or under .34. A/171 and M give .34."
+      },
+      "M": {
+        "start_u": 49.58333,
+        "end_u": 0.69444,
+        "start_deg": 357,
+        "end_deg": 5,
+        "wrap": true,
+        "direction": "lift",
+        "px": [
+          1335,
+          442,
+          1408,
+          505
+        ],
+        "confidence": "certain"
+      },
+      "bar": "5D"
+    },
+    {
+      "id": "1d",
+      "parity": "even",
+      "column": 1,
+      "symbol": "A",
+      "name": "sector axis and restoring arm",
+      "A171": "R / T",
+      "action": "return restoring arm clear",
+      "conditional": false,
+      "amount": "84°",
+      "amount_evidence": "p161. R is marked 81° for sector capacity. T has 3° extra.",
+      "direction_A": "CCW",
+      "F": {
+        "start_u": 1,
+        "end_u": 10,
+        "start_deg": 7.2,
+        "end_deg": 72.0,
+        "wrap": false,
+        "px": [
+          376,
+          934,
+          576,
+          1625
+        ],
+        "mark": "solid ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "No companion sector arrow. The loose sectors can stay on their stops. The odd F arrow is also down, whereas M sends odd A clockwise."
+      },
+      "M": {
+        "start_u": 0.83333,
+        "end_u": 9.16667,
+        "start_deg": 6,
+        "end_deg": 66,
+        "wrap": false,
+        "direction": "CCW",
+        "px": [
+          481,
+          478,
+          556,
+          689
+        ],
+        "confidence": "certain",
+        "cam": 27
+      }
+    },
+    {
+      "id": "1e",
+      "parity": "odd",
+      "column": 11,
+      "symbol": "Δ",
+      "name": "figure wheel axis and drive arms",
+      "A171": "Δ / E",
+      "action": "give off with drive arm",
+      "conditional": false,
+      "amount": "81°",
+      "amount_evidence": "pp32–33,161",
+      "direction_A": "CW",
+      "F": {
+        "start_u": 1,
+        "end_u": 10,
+        "start_deg": 7.2,
+        "end_deg": 72.0,
+        "wrap": false,
+        "px": [
+          2188,
+          934,
+          2382,
+          1625
+        ],
+        "mark": "solid ↑",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "Fixed shaft sweep even if no tooth transfers."
+      },
+      "M": {
+        "start_u": 0.83333,
+        "end_u": 9.16667,
+        "start_deg": 6,
+        "end_deg": 66,
+        "wrap": false,
+        "direction": "CCW",
+        "px": [
+          1092,
+          478,
+          1165,
+          689
+        ],
+        "confidence": "certain",
+        "cam": 19
+      }
+    },
+    {
+      "id": "1f",
+      "parity": "odd",
+      "column": 12,
+      "symbol": "italic Δ",
+      "name": "figure wheels",
+      "A171": "Δ (loose)",
+      "action": "give off to zero",
+      "conditional": true,
+      "amount": "0–9 teeth (0–81°)",
+      "amount_evidence": "pp24,32–33,161",
+      "direction_A": "CW",
+      "F": {
+        "start_u": 1,
+        "end_u": 10,
+        "start_deg": 7.2,
+        "end_deg": 72.0,
+        "wrap": false,
+        "px": [
+          2361,
+          934,
+          2567,
+          1625
+        ],
+        "mark": "dashed ↑",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "Nib take-up depends on digit. Zero can stay still.",
+        "adjacent_tag": "11)"
+      },
+      "M": {
+        "start_u": 0.83333,
+        "end_u": 9.16667,
+        "start_deg": 6,
+        "end_deg": 66,
+        "wrap": false,
+        "direction": "CCW",
+        "px": [
+          1153,
+          478,
+          1226,
+          689
+        ],
+        "confidence": "probable"
+      }
+    },
+    {
+      "id": "1g",
+      "parity": "odd",
+      "column": 10,
+      "symbol": "italic A",
+      "name": "loose sector wheels",
+      "A171": "S",
+      "action": "take value from giver",
+      "conditional": true,
+      "amount": "0–9 teeth (0–81°)",
+      "amount_evidence": "pp24,32–33,161",
+      "direction_A": "CCW",
+      "F": {
+        "start_u": 1,
+        "end_u": 10,
+        "start_deg": 7.2,
+        "end_deg": 72.0,
+        "wrap": false,
+        "px": [
+          2014,
+          934,
+          2209,
+          1625
+        ],
+        "mark": "dashed ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "Loose sector only. Its restoring shaft is stationary.",
+        "adjacent_tag": "12)"
+      },
+      "M": {
+        "start_u": 0.83333,
+        "end_u": 9.16667,
+        "start_deg": 6,
+        "end_deg": 66,
+        "wrap": false,
+        "direction": "CW",
+        "px": [
+          1031,
+          478,
+          1104,
+          689
+        ],
+        "confidence": "probable"
+      }
+    },
+    {
+      "id": "1h",
+      "parity": "even",
+      "column": 4,
+      "symbol": "italic Δ",
+      "name": "figure wheels",
+      "A171": "Δ (loose)",
+      "action": "receive through sector",
+      "conditional": true,
+      "amount": "0–9 teeth (0–81°)",
+      "amount_evidence": "pp24,32–33,161, p38",
+      "direction_A": "CW by two meshes / CCW for warning",
+      "F": {
+        "start_u": 1,
+        "end_u": 10,
+        "start_deg": 7.2,
+        "end_deg": 72.0,
+        "wrap": false,
+        "px": [
+          915,
+          934,
+          1114,
+          1625
+        ],
+        "mark": "dashed ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "The F arrow opposes the giver. Two external meshes preserve its direction. See p38.",
+        "adjacent_tag": "10)"
+      },
+      "M": {
+        "start_u": 0.83333,
+        "end_u": 9.16667,
+        "start_deg": 6,
+        "end_deg": 66,
+        "wrap": false,
+        "direction": "CCW",
+        "px": [
+          666,
+          478,
+          739,
+          689
+        ],
+        "confidence": "probable"
+      }
+    },
+    {
+      "id": "1i",
+      "parity": "even",
+      "column": 6,
+      "symbol": "italic N",
+      "name": "carrying levers",
+      "A171": "nW",
+      "action": "warn on crossing 9",
+      "conditional": true,
+      "amount": "v1 to v2",
+      "amount_evidence": "pp36,45",
+      "direction_A": "CW if tripped",
+      "F": {
+        "start_u": 1,
+        "end_u": 10,
+        "start_deg": 7.2,
+        "end_deg": 72.0,
+        "wrap": false,
+        "px": [
+          1279,
+          934,
+          1480,
+          1625
+        ],
+        "mark": "loop with small ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "Window only. A loop does not prescribe a full turn. M cap extends to W descent, without an independent end number.",
+        "adjacent_tag": "4)"
+      },
+      "M": {
+        "start_u": 0.83333,
+        "end_u": 9.30556,
+        "start_deg": 6,
+        "end_deg": 67,
+        "wrap": false,
+        "direction": "CW",
+        "px": [
+          848,
+          477,
+          921,
+          695
+        ],
+        "confidence": "probable",
+        "alternative": "Warn loop bounded approximately by giving and W drop. 6–66 / 186–246 is the driving window, the 67 / 247 cap belongs to the drop too."
+      }
+    },
+    {
+      "id": "1j1",
+      "parity": "odd",
+      "column": 9,
+      "symbol": "A",
+      "name": "sector axis and restoring arm",
+      "A171": "R / T",
+      "action": "lift to giver only",
+      "conditional": false,
+      "amount": "0.34 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "lift",
+      "F": {
+        "start_u": 10,
+        "end_u": 11,
+        "start_deg": 72.0,
+        "end_deg": 79.2,
+        "wrap": false,
+        "px": [
+          1828,
+          1581,
+          2035,
+          1697
+        ],
+        "mark": "short ↑",
+        "written": ".34",
+        "confidence": "certain",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "Endpoints are row bounds. The strokes may straddle them."
+      },
+      "M": {
+        "start_u": 9.44444,
+        "end_u": 10.41667,
+        "start_deg": 68,
+        "end_deg": 75,
+        "wrap": false,
+        "direction": "lift",
+        "px": [
+          971,
+          654,
+          1043,
+          712
+        ],
+        "confidence": "certain"
+      },
+      "bar": "23E"
+    },
+    {
+      "id": "1j2",
+      "parity": "odd",
+      "column": 10,
+      "symbol": "italic A",
+      "name": "loose sector wheels",
+      "A171": "S",
+      "action": "lift to giver only",
+      "conditional": false,
+      "amount": "0.34 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "lift",
+      "F": {
+        "start_u": 10,
+        "end_u": 11,
+        "start_deg": 72.0,
+        "end_deg": 79.2,
+        "wrap": false,
+        "px": [
+          2014,
+          1581,
+          2209,
+          1697
+        ],
+        "mark": "short ↑",
+        "written": ".34",
+        "confidence": "certain",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "Endpoints are row bounds. The strokes may straddle them."
+      },
+      "M": {
+        "start_u": 9.44444,
+        "end_u": 10.41667,
+        "start_deg": 68,
+        "end_deg": 75,
+        "wrap": false,
+        "direction": "lift",
+        "px": [
+          1031,
+          654,
+          1104,
+          712
+        ],
+        "confidence": "certain"
+      },
+      "bar": "23E"
+    },
+    {
+      "id": "1j3",
+      "parity": "odd",
+      "column": 11,
+      "symbol": "Δ",
+      "name": "figure wheel axis and drive arms",
+      "A171": "Δ / E",
+      "action": "lift drive and zero stops",
+      "conditional": false,
+      "amount": "0.3 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "lift",
+      "F": {
+        "start_u": 10,
+        "end_u": 11,
+        "start_deg": 72.0,
+        "end_deg": 79.2,
+        "wrap": false,
+        "px": [
+          2188,
+          1581,
+          2382,
+          1697
+        ],
+        "mark": "short ↑",
+        "written": null,
+        "confidence": "certain",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "Return travel inferred from the preceding drop and M. The tiny arrow has no clear numeral."
+      },
+      "M": {
+        "start_u": 9.44444,
+        "end_u": 10.41667,
+        "start_deg": 68,
+        "end_deg": 75,
+        "wrap": false,
+        "direction": "lift",
+        "px": [
+          1092,
+          654,
+          1165,
+          712
+        ],
+        "confidence": "certain"
+      },
+      "bar": "7G"
+    },
+    {
+      "id": "1k5",
+      "parity": "even",
+      "column": 5,
+      "symbol": "W",
+      "name": "unwarning (warning) axis",
+      "A171": "W",
+      "action": "drop horns and lever pads into service",
+      "conditional": false,
+      "amount": "0.34 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "drop",
+      "F": {
+        "start_u": 10,
+        "end_u": 11,
+        "start_deg": 72.0,
+        "end_deg": 79.2,
+        "wrap": false,
+        "px": [
+          1093,
+          1581,
+          1300,
+          1697
+        ],
+        "mark": "short ↓",
+        "written": ".36 and .34 superimposed or juxtaposed",
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "The earlier .36 remains visible beside or under .34. A/171 and M give .34."
+      },
+      "M": {
+        "start_u": 9.30556,
+        "end_u": 10.41667,
+        "start_deg": 67,
+        "end_deg": 75,
+        "wrap": false,
+        "direction": "drop",
+        "px": [
+          788,
+          651,
+          860,
+          717
+        ],
+        "confidence": "certain"
+      },
+      "bar": "4D"
+    },
+    {
+      "id": "1k6",
+      "parity": "even",
+      "column": 6,
+      "symbol": "italic N",
+      "name": "carrying levers",
+      "A171": "nW",
+      "action": "drop horns and lever pads into service",
+      "conditional": false,
+      "amount": "0.34 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "drop",
+      "F": {
+        "start_u": 10,
+        "end_u": 11,
+        "start_deg": 72.0,
+        "end_deg": 79.2,
+        "wrap": false,
+        "px": [
+          1279,
+          1581,
+          1480,
+          1697
+        ],
+        "mark": "short ↓",
+        "written": ".36 and .34 superimposed or juxtaposed",
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "The earlier .36 remains visible beside or under .34. A/171 and M give .34."
+      },
+      "M": {
+        "start_u": 9.30556,
+        "end_u": 10.41667,
+        "start_deg": 67,
+        "end_deg": 75,
+        "wrap": false,
+        "direction": "drop",
+        "px": [
+          848,
+          651,
+          921,
+          717
+        ],
+        "confidence": "certain"
+      },
+      "bar": "4D"
+    },
+    {
+      "id": "1le",
+      "parity": "even",
+      "column": 7,
+      "symbol": "C",
+      "name": "carry driving axes",
+      "A171": "C",
+      "action": "turn, active",
+      "conditional": false,
+      "amount": "2 turns (720°)",
+      "amount_evidence": "pp40–42,163–166",
+      "direction_A": "CCW",
+      "F": {
+        "start_u": 11,
+        "end_u": 25,
+        "start_deg": 79.2,
+        "end_deg": 180.0,
+        "wrap": false,
+        "px": [
+          1459,
+          1627,
+          1664,
+          2713
+        ],
+        "mark": "solid ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.65,
+        "alternative": "Cap in row 11 or 36. Approximate 11 or 36 by crossbar. Earlier onset inside that row possible. p163 counts from 10 or 35.",
+        "cap_crossbar_y": [
+          1641,
+          1670
+        ]
+      },
+      "M": {
+        "start_u": 10.27778,
+        "end_u": 24.72222,
+        "start_deg": 74,
+        "end_deg": 178,
+        "wrap": false,
+        "direction": "CCW",
+        "px": [
+          909,
+          679,
+          983,
+          1025
+        ],
+        "confidence": "certain",
+        "alternate_note": "p163 states a broader phase, p41 describes a narrower interval for the levers."
+      }
+    },
+    {
+      "id": "1lo",
+      "parity": "odd",
+      "column": 15,
+      "symbol": "C",
+      "name": "carry driving axes",
+      "A171": "C",
+      "action": "turn, idle but driven",
+      "conditional": false,
+      "amount": "2 turns (720°)",
+      "amount_evidence": "pp40–42,163–166",
+      "direction_A": "CCW",
+      "F": {
+        "start_u": 11,
+        "end_u": 25,
+        "start_deg": 79.2,
+        "end_deg": 180.0,
+        "wrap": false,
+        "px": [
+          2903,
+          1627,
+          3105,
+          2713
+        ],
+        "mark": "solid ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.65,
+        "alternative": "Cap in row 11 or 36. Approximate 11 or 36 by crossbar. Earlier onset inside that row possible. p163 counts from 10 or 35.",
+        "cap_crossbar_y": [
+          1648,
+          1675
+        ]
+      },
+      "M": {
+        "start_u": 10.27778,
+        "end_u": 24.72222,
+        "start_deg": 74,
+        "end_deg": 178,
+        "wrap": false,
+        "direction": "CW",
+        "px": [
+          1396,
+          679,
+          1468,
+          1025
+        ],
+        "confidence": "certain",
+        "alternate_note": "p163 states a broader phase, p41 describes a narrower interval for the levers."
+      }
+    },
+    {
+      "id": "1m",
+      "parity": "even",
+      "column": 6,
+      "symbol": "italic N",
+      "name": "carrying levers",
+      "A171": "nW",
+      "action": "poll and trip, including ripple",
+      "conditional": true,
+      "amount": "v2 to v3, secondary v1 to v2 possible",
+      "amount_evidence": "pp39–42,45",
+      "direction_A": "CW when struck",
+      "F": {
+        "start_u": 11,
+        "end_u": 25,
+        "start_deg": 79.2,
+        "end_deg": 180.0,
+        "wrap": false,
+        "px": [
+          1279,
+          1662,
+          1480,
+          2712
+        ],
+        "mark": "dashed ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "An unarmed lever need not move. The dashed interval is an opportunity, not one stroke per lever.",
+        "adjacent_tag": "7)"
+      },
+      "M": {
+        "start_u": 11.25,
+        "end_u": 23.33333,
+        "start_deg": 81,
+        "end_deg": 168,
+        "wrap": false,
+        "direction": "CW",
+        "px": [
+          848,
+          697,
+          921,
+          999
+        ],
+        "confidence": "probable"
+      }
+    },
+    {
+      "id": "1n",
+      "parity": "even",
+      "column": 4,
+      "symbol": "italic Δ",
+      "name": "figure wheels",
+      "A171": "Δ (loose)",
+      "action": "take carry from level below",
+      "conditional": true,
+      "amount": "0 or 1 tooth (9°)",
+      "amount_evidence": "pp24,39–42",
+      "direction_A": "CCW",
+      "F": {
+        "start_u": 11,
+        "end_u": 25,
+        "start_deg": 79.2,
+        "end_deg": 180.0,
+        "wrap": false,
+        "px": [
+          915,
+          1662,
+          1114,
+          2712
+        ],
+        "mark": "dashed ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "A higher digit can warn the next. F does not fix a contact time.",
+        "adjacent_tag": "6)"
+      },
+      "M": {
+        "start_u": 11.25,
+        "end_u": 23.33333,
+        "start_deg": 81,
+        "end_deg": 168,
+        "wrap": false,
+        "direction": "CCW",
+        "px": [
+          666,
+          697,
+          739,
+          999
+        ],
+        "confidence": "probable"
+      }
+    },
+    {
+      "id": "1o",
+      "parity": "odd",
+      "column": 9,
+      "symbol": "A",
+      "name": "sector axis and restoring arm",
+      "A171": "R / T",
+      "action": "restore via lug",
+      "conditional": false,
+      "amount": "84°",
+      "amount_evidence": "p161. R is marked 81° for sector capacity. T has 3° extra.",
+      "direction_A": "CW",
+      "F": {
+        "start_u": 16,
+        "end_u": 25,
+        "start_deg": 115.2,
+        "end_deg": 180.0,
+        "wrap": false,
+        "px": [
+          1828,
+          2022,
+          2035,
+          2716
+        ],
+        "mark": "solid ↑",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "Rounded row limits. No finer phase law is given."
+      },
+      "M": {
+        "start_u": 15.83333,
+        "end_u": 24.16667,
+        "start_deg": 114,
+        "end_deg": 174,
+        "wrap": false,
+        "direction": "CCW",
+        "px": [
+          971,
+          791,
+          1043,
+          1008
+        ],
+        "confidence": "certain",
+        "cam": 17
+      }
+    },
+    {
+      "id": "1p",
+      "parity": "odd",
+      "column": 10,
+      "symbol": "italic A",
+      "name": "loose sector wheels",
+      "A171": "S",
+      "action": "return sector to stop",
+      "conditional": true,
+      "amount": "0–9 teeth (0–81°)",
+      "amount_evidence": "pp24,32–33,161",
+      "direction_A": "CW",
+      "F": {
+        "start_u": 16,
+        "end_u": 25,
+        "start_deg": 115.2,
+        "end_deg": 180.0,
+        "wrap": false,
+        "px": [
+          2014,
+          2022,
+          2209,
+          2716
+        ],
+        "mark": "dashed ↑",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "Arm first takes up clearance and then drives sector.",
+        "adjacent_tag": "9) ?"
+      },
+      "M": {
+        "start_u": 15.83333,
+        "end_u": 24.16667,
+        "start_deg": 114,
+        "end_deg": 174,
+        "wrap": false,
+        "direction": "CCW",
+        "px": [
+          1031,
+          791,
+          1104,
+          1008
+        ],
+        "confidence": "probable"
+      }
+    },
+    {
+      "id": "1q",
+      "parity": "odd",
+      "column": 11,
+      "symbol": "Δ",
+      "name": "figure wheel axis and drive arms",
+      "A171": "Δ / E",
+      "action": "return raised drive arm",
+      "conditional": false,
+      "amount": "81°",
+      "amount_evidence": "pp33,43,161",
+      "direction_A": "CCW",
+      "F": {
+        "start_u": 16,
+        "end_u": 25,
+        "start_deg": 115.2,
+        "end_deg": 180.0,
+        "wrap": false,
+        "px": [
+          2188,
+          2022,
+          2382,
+          2716
+        ],
+        "mark": "solid ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "Shaft above nibs during return."
+      },
+      "M": {
+        "start_u": 15.83333,
+        "end_u": 24.16667,
+        "start_deg": 114,
+        "end_deg": 174,
+        "wrap": false,
+        "direction": "CW",
+        "px": [
+          1092,
+          791,
+          1165,
+          1008
+        ],
+        "confidence": "certain",
+        "cam": 20
+      }
+    },
+    {
+      "id": "1r",
+      "parity": "odd",
+      "column": 12,
+      "symbol": "italic Δ",
+      "name": "figure wheels",
+      "A171": "Δ (loose)",
+      "action": "recover value from sector",
+      "conditional": true,
+      "amount": "0–9 teeth (0–81°)",
+      "amount_evidence": "pp24,32–33,161, p43",
+      "direction_A": "CCW",
+      "F": {
+        "start_u": 16,
+        "end_u": 25,
+        "start_deg": 115.2,
+        "end_deg": 180.0,
+        "wrap": false,
+        "px": [
+          2361,
+          2022,
+          2567,
+          2716
+        ],
+        "mark": "dashed ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "The sector drives the wheel independently of the lifted returning shaft.",
+        "adjacent_tag": "10)"
+      },
+      "M": {
+        "start_u": 15.83333,
+        "end_u": 24.16667,
+        "start_deg": 114,
+        "end_deg": 174,
+        "wrap": false,
+        "direction": "CW",
+        "px": [
+          1153,
+          791,
+          1226,
+          1008
+        ],
+        "confidence": "probable"
+      }
+    },
+    {
+      "id": "1s5",
+      "parity": "odd",
+      "column": 13,
+      "symbol": "W",
+      "name": "unwarning (warning) axis",
+      "A171": "W",
+      "action": "sweep to reset stop",
+      "conditional": false,
+      "amount": "17°",
+      "amount_evidence": "A W mark, pp44–45",
+      "direction_A": "CW",
+      "F": {
+        "start_u": 16,
+        "end_u": 20,
+        "start_deg": 115.2,
+        "end_deg": 144.0,
+        "wrap": false,
+        "px": [
+          2546,
+          2026,
+          2750,
+          2350
+        ],
+        "mark": "solid ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.5,
+        "alternative": "Ink envelope only. A symmetric 4-unit stroke either side of a pause also fits. Lever may stop while detent continues. Compare pp44–45 which describe immediate reversal.",
+        "endpoint_note": "Estimated to nearest quarter or half unit to locate ink only."
+      },
+      "M": {
+        "start_u": 15.83333,
+        "end_u": 19.72222,
+        "start_deg": 114,
+        "end_deg": 142,
+        "wrap": false,
+        "direction": "CCW",
+        "px": [
+          1274,
+          791,
+          1347,
+          917
+        ],
+        "confidence": "certain",
+        "cam": 21
+      }
+    },
+    {
+      "id": "1s6",
+      "parity": "odd",
+      "column": 14,
+      "symbol": "italic N",
+      "name": "carrying levers",
+      "A171": "nW",
+      "action": "sweep to reset stop",
+      "conditional": true,
+      "amount": "stop limited, v3 via v2 to v1 over reset pair",
+      "amount_evidence": "A W mark, pp44–45",
+      "direction_A": "CW until constrained",
+      "F": {
+        "start_u": 16,
+        "end_u": 20,
+        "start_deg": 115.2,
+        "end_deg": 144.0,
+        "wrap": false,
+        "px": [
+          2729,
+          2026,
+          2924,
+          2350
+        ],
+        "mark": "solid ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.5,
+        "alternative": "Ink envelope only. A symmetric 4-unit stroke either side of a pause also fits. Lever may stop while detent continues. Compare pp44–45 which describe immediate reversal.",
+        "endpoint_note": "Estimated to nearest quarter or half unit to locate ink only.",
+        "adjacent_tag": "13)"
+      },
+      "M": {
+        "start_u": 15.83333,
+        "end_u": 19.72222,
+        "start_deg": 114,
+        "end_deg": 142,
+        "wrap": false,
+        "direction": "CCW",
+        "px": [
+          1335,
+          791,
+          1408,
+          917
+        ],
+        "confidence": "probable"
+      }
+    },
+    {
+      "id": "1t5",
+      "parity": "odd",
+      "column": 13,
+      "symbol": "W",
+      "name": "unwarning (warning) axis",
+      "A171": "W",
+      "action": "return after reset",
+      "conditional": false,
+      "amount": "17°",
+      "amount_evidence": "A W mark, pp44–45",
+      "direction_A": "CCW",
+      "F": {
+        "start_u": 20.5,
+        "end_u": 24.5,
+        "start_deg": 147.6,
+        "end_deg": 176.4,
+        "wrap": false,
+        "px": [
+          2546,
+          2340,
+          2750,
+          2679
+        ],
+        "mark": "solid ↑",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.5,
+        "alternative": "Ink envelope only. A symmetric 4-unit stroke either side of a pause also fits. Lever may stop while detent continues. Compare pp44–45 which describe immediate reversal.",
+        "endpoint_note": "Estimated to nearest quarter or half unit to locate ink only."
+      },
+      "M": {
+        "start_u": 20.27778,
+        "end_u": 24.16667,
+        "start_deg": 146,
+        "end_deg": 174,
+        "wrap": false,
+        "direction": "CW",
+        "px": [
+          1274,
+          899,
+          1347,
+          1004
+        ],
+        "confidence": "certain",
+        "cam": 22
+      }
+    },
+    {
+      "id": "1t6",
+      "parity": "odd",
+      "column": 14,
+      "symbol": "italic N",
+      "name": "carrying levers",
+      "A171": "nW",
+      "action": "return after reset",
+      "conditional": true,
+      "amount": "stop limited, v3 via v2 to v1 over reset pair",
+      "amount_evidence": "A W mark, pp44–45",
+      "direction_A": "CCW until constrained",
+      "F": {
+        "start_u": 20.5,
+        "end_u": 24.5,
+        "start_deg": 147.6,
+        "end_deg": 176.4,
+        "wrap": false,
+        "px": [
+          2729,
+          2340,
+          2924,
+          2679
+        ],
+        "mark": "solid ↑",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.5,
+        "alternative": "Ink envelope only. A symmetric 4-unit stroke either side of a pause also fits. Lever may stop while detent continues. Compare pp44–45 which describe immediate reversal.",
+        "endpoint_note": "Estimated to nearest quarter or half unit to locate ink only.",
+        "adjacent_tag": "13) prime ?"
+      },
+      "M": {
+        "start_u": 20.27778,
+        "end_u": 24.16667,
+        "start_deg": 146,
+        "end_deg": 174,
+        "wrap": false,
+        "direction": "CW",
+        "px": [
+          1335,
+          899,
+          1408,
+          1004
+        ],
+        "confidence": "probable"
+      }
+    },
+    {
+      "id": "2a1",
+      "parity": "odd",
+      "column": 9,
+      "symbol": "A",
+      "name": "sector axis and restoring arm",
+      "A171": "R / T",
+      "action": "lift fully clear to sector stop M",
+      "conditional": false,
+      "amount": "0.34 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "lift",
+      "F": {
+        "start_u": 25,
+        "end_u": 26,
+        "start_deg": 180.0,
+        "end_deg": 187.2,
+        "wrap": false,
+        "px": [
+          1828,
+          2679,
+          2035,
+          2794
+        ],
+        "mark": "short ↑",
+        "written": ".34",
+        "confidence": "certain",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "Endpoints are row bounds. The strokes may straddle them."
+      },
+      "M": {
+        "start_u": 24.44444,
+        "end_u": 25.41667,
+        "start_deg": 176,
+        "end_deg": 183,
+        "wrap": false,
+        "direction": "lift",
+        "px": [
+          971,
+          977,
+          1043,
+          1041
+        ],
+        "confidence": "certain"
+      },
+      "bar": "23E"
+    },
+    {
+      "id": "2a2",
+      "parity": "odd",
+      "column": 10,
+      "symbol": "italic A",
+      "name": "loose sector wheels",
+      "A171": "S",
+      "action": "lift fully clear to sector stop M",
+      "conditional": false,
+      "amount": "0.34 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "lift",
+      "F": {
+        "start_u": 25,
+        "end_u": 26,
+        "start_deg": 180.0,
+        "end_deg": 187.2,
+        "wrap": false,
+        "px": [
+          2014,
+          2679,
+          2209,
+          2794
+        ],
+        "mark": "short ↑",
+        "written": ".34",
+        "confidence": "certain",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "Endpoints are row bounds. The strokes may straddle them."
+      },
+      "M": {
+        "start_u": 24.44444,
+        "end_u": 25.41667,
+        "start_deg": 176,
+        "end_deg": 183,
+        "wrap": false,
+        "direction": "lift",
+        "px": [
+          1031,
+          977,
+          1104,
+          1041
+        ],
+        "confidence": "certain"
+      },
+      "bar": "23E"
+    },
+    {
+      "id": "2b1",
+      "parity": "even",
+      "column": 1,
+      "symbol": "A",
+      "name": "sector axis and restoring arm",
+      "A171": "R / T",
+      "action": "drop to full mesh",
+      "conditional": false,
+      "amount": "0.68 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "drop",
+      "F": {
+        "start_u": 25,
+        "end_u": 26,
+        "start_deg": 180.0,
+        "end_deg": 187.2,
+        "wrap": false,
+        "px": [
+          376,
+          2679,
+          576,
+          2794
+        ],
+        "mark": "short ↓",
+        "written": ".68",
+        "confidence": "certain",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "Endpoints are row bounds. The strokes may straddle them."
+      },
+      "M": {
+        "start_u": 24.58333,
+        "end_u": 25.69444,
+        "start_deg": 177,
+        "end_deg": 185,
+        "wrap": false,
+        "direction": "drop",
+        "px": [
+          481,
+          982,
+          556,
+          1050
+        ],
+        "confidence": "certain"
+      },
+      "bar": "24E"
+    },
+    {
+      "id": "2b2",
+      "parity": "even",
+      "column": 2,
+      "symbol": "italic A",
+      "name": "loose sector wheels",
+      "A171": "S",
+      "action": "drop to full mesh",
+      "conditional": false,
+      "amount": "0.68 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "drop",
+      "F": {
+        "start_u": 25,
+        "end_u": 26,
+        "start_deg": 180.0,
+        "end_deg": 187.2,
+        "wrap": false,
+        "px": [
+          555,
+          2679,
+          766,
+          2794
+        ],
+        "mark": "short ↓",
+        "written": ".68",
+        "confidence": "certain",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "Endpoints are row bounds. The strokes may straddle them."
+      },
+      "M": {
+        "start_u": 24.58333,
+        "end_u": 25.69444,
+        "start_deg": 177,
+        "end_deg": 185,
+        "wrap": false,
+        "direction": "drop",
+        "px": [
+          544,
+          982,
+          617,
+          1050
+        ],
+        "confidence": "certain"
+      },
+      "bar": "24E"
+    },
+    {
+      "id": "2b3",
+      "parity": "even",
+      "column": 3,
+      "symbol": "Δ",
+      "name": "figure wheel axis and drive arms",
+      "A171": "Δ / E",
+      "action": "drop drive and zero stops",
+      "conditional": false,
+      "amount": "0.3 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "drop",
+      "F": {
+        "start_u": 25,
+        "end_u": 26,
+        "start_deg": 180.0,
+        "end_deg": 187.2,
+        "wrap": false,
+        "px": [
+          745,
+          2679,
+          936,
+          2794
+        ],
+        "mark": "short ↓",
+        "written": ".3",
+        "confidence": "certain",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "Endpoints are row bounds. The strokes may straddle them."
+      },
+      "M": {
+        "start_u": 24.58333,
+        "end_u": 25.69444,
+        "start_deg": 177,
+        "end_deg": 185,
+        "wrap": false,
+        "direction": "drop",
+        "px": [
+          605,
+          982,
+          678,
+          1048
+        ],
+        "confidence": "certain"
+      },
+      "bar": "10G"
+    },
+    {
+      "id": "2c5",
+      "parity": "even",
+      "column": 5,
+      "symbol": "W",
+      "name": "unwarning (warning) axis",
+      "A171": "W",
+      "action": "lift clear after previous carry",
+      "conditional": false,
+      "amount": "0.34 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "lift",
+      "F": {
+        "start_u": 25,
+        "end_u": 26,
+        "start_deg": 180.0,
+        "end_deg": 187.2,
+        "wrap": false,
+        "px": [
+          1093,
+          2679,
+          1300,
+          2794
+        ],
+        "mark": "short ↑",
+        "written": ".36 and .34 superimposed or juxtaposed",
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "The earlier .36 remains visible beside or under .34. A/171 and M give .34."
+      },
+      "M": {
+        "start_u": 24.58333,
+        "end_u": 25.69444,
+        "start_deg": 177,
+        "end_deg": 185,
+        "wrap": false,
+        "direction": "lift",
+        "px": [
+          788,
+          983,
+          860,
+          1045
+        ],
+        "confidence": "certain"
+      },
+      "bar": "4D"
+    },
+    {
+      "id": "2c6",
+      "parity": "even",
+      "column": 6,
+      "symbol": "italic N",
+      "name": "carrying levers",
+      "A171": "nW",
+      "action": "lift clear after previous carry",
+      "conditional": false,
+      "amount": "0.34 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "lift",
+      "F": {
+        "start_u": 25,
+        "end_u": 26,
+        "start_deg": 180.0,
+        "end_deg": 187.2,
+        "wrap": false,
+        "px": [
+          1279,
+          2679,
+          1480,
+          2794
+        ],
+        "mark": "short ↑",
+        "written": ".36 and .34 superimposed or juxtaposed",
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "The earlier .36 remains visible beside or under .34. A/171 and M give .34."
+      },
+      "M": {
+        "start_u": 24.58333,
+        "end_u": 25.69444,
+        "start_deg": 177,
+        "end_deg": 185,
+        "wrap": false,
+        "direction": "lift",
+        "px": [
+          848,
+          983,
+          921,
+          1045
+        ],
+        "confidence": "certain"
+      },
+      "bar": "4D"
+    },
+    {
+      "id": "2d",
+      "parity": "odd",
+      "column": 9,
+      "symbol": "A",
+      "name": "sector axis and restoring arm",
+      "A171": "R / T",
+      "action": "return restoring arm clear",
+      "conditional": false,
+      "amount": "84°",
+      "amount_evidence": "p161. R is marked 81° for sector capacity. T has 3° extra.",
+      "direction_A": "CCW",
+      "F": {
+        "start_u": 26,
+        "end_u": 35,
+        "start_deg": 187.2,
+        "end_deg": 252.0,
+        "wrap": false,
+        "px": [
+          1828,
+          2751,
+          2035,
+          3434
+        ],
+        "mark": "solid ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "No companion sector arrow. The loose sectors can stay on their stops. The odd F arrow is also down, whereas M sends odd A clockwise."
+      },
+      "M": {
+        "start_u": 25.83333,
+        "end_u": 34.16667,
+        "start_deg": 186,
+        "end_deg": 246,
+        "wrap": false,
+        "direction": "CW",
+        "px": [
+          971,
+          1020,
+          1043,
+          1228
+        ],
+        "confidence": "certain",
+        "cam": 18
+      }
+    },
+    {
+      "id": "2e",
+      "parity": "even",
+      "column": 3,
+      "symbol": "Δ",
+      "name": "figure wheel axis and drive arms",
+      "A171": "Δ / E",
+      "action": "give off with drive arm",
+      "conditional": false,
+      "amount": "81°",
+      "amount_evidence": "pp32–33,161",
+      "direction_A": "CW",
+      "F": {
+        "start_u": 26,
+        "end_u": 35,
+        "start_deg": 187.2,
+        "end_deg": 252.0,
+        "wrap": false,
+        "px": [
+          745,
+          2751,
+          936,
+          3434
+        ],
+        "mark": "solid ↑",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "Fixed shaft sweep even if no tooth transfers."
+      },
+      "M": {
+        "start_u": 25.83333,
+        "end_u": 34.16667,
+        "start_deg": 186,
+        "end_deg": 246,
+        "wrap": false,
+        "direction": "CW",
+        "px": [
+          605,
+          1020,
+          678,
+          1228
+        ],
+        "confidence": "certain",
+        "cam": 26
+      }
+    },
+    {
+      "id": "2f",
+      "parity": "even",
+      "column": 4,
+      "symbol": "italic Δ",
+      "name": "figure wheels",
+      "A171": "Δ (loose)",
+      "action": "give off to zero",
+      "conditional": true,
+      "amount": "0–9 teeth (0–81°)",
+      "amount_evidence": "pp24,32–33,161",
+      "direction_A": "CW",
+      "F": {
+        "start_u": 26,
+        "end_u": 35,
+        "start_deg": 187.2,
+        "end_deg": 252.0,
+        "wrap": false,
+        "px": [
+          915,
+          2751,
+          1114,
+          3434
+        ],
+        "mark": "dashed ↑",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "Nib take-up depends on digit. Zero can stay still.",
+        "adjacent_tag": "3)"
+      },
+      "M": {
+        "start_u": 25.83333,
+        "end_u": 34.16667,
+        "start_deg": 186,
+        "end_deg": 246,
+        "wrap": false,
+        "direction": "CW",
+        "px": [
+          666,
+          1020,
+          739,
+          1228
+        ],
+        "confidence": "probable"
+      }
+    },
+    {
+      "id": "2g",
+      "parity": "even",
+      "column": 2,
+      "symbol": "italic A",
+      "name": "loose sector wheels",
+      "A171": "S",
+      "action": "take value from giver",
+      "conditional": true,
+      "amount": "0–9 teeth (0–81°)",
+      "amount_evidence": "pp24,32–33,161",
+      "direction_A": "CCW",
+      "F": {
+        "start_u": 26,
+        "end_u": 35,
+        "start_deg": 187.2,
+        "end_deg": 252.0,
+        "wrap": false,
+        "px": [
+          555,
+          2751,
+          766,
+          3434
+        ],
+        "mark": "dashed ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "Loose sector only. Its restoring shaft is stationary.",
+        "adjacent_tag": "4)"
+      },
+      "M": {
+        "start_u": 25.83333,
+        "end_u": 34.16667,
+        "start_deg": 186,
+        "end_deg": 246,
+        "wrap": false,
+        "direction": "CCW",
+        "px": [
+          544,
+          1020,
+          617,
+          1228
+        ],
+        "confidence": "probable"
+      }
+    },
+    {
+      "id": "2h",
+      "parity": "odd",
+      "column": 12,
+      "symbol": "italic Δ",
+      "name": "figure wheels",
+      "A171": "Δ (loose)",
+      "action": "receive through sector",
+      "conditional": true,
+      "amount": "0–9 teeth (0–81°)",
+      "amount_evidence": "pp24,32–33,161, p38",
+      "direction_A": "CW by two meshes / CCW for warning",
+      "F": {
+        "start_u": 26,
+        "end_u": 35,
+        "start_deg": 187.2,
+        "end_deg": 252.0,
+        "wrap": false,
+        "px": [
+          2361,
+          2751,
+          2567,
+          3434
+        ],
+        "mark": "dashed ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "The F arrow opposes the giver. Two external meshes preserve its direction. See p38.",
+        "adjacent_tag": "2)"
+      },
+      "M": {
+        "start_u": 25.83333,
+        "end_u": 34.16667,
+        "start_deg": 186,
+        "end_deg": 246,
+        "wrap": false,
+        "direction": "CW",
+        "px": [
+          1153,
+          1020,
+          1226,
+          1228
+        ],
+        "confidence": "probable"
+      }
+    },
+    {
+      "id": "2i",
+      "parity": "odd",
+      "column": 14,
+      "symbol": "italic N",
+      "name": "carrying levers",
+      "A171": "nW",
+      "action": "warn on crossing 9",
+      "conditional": true,
+      "amount": "v1 to v2",
+      "amount_evidence": "pp36,45",
+      "direction_A": "CW if tripped",
+      "F": {
+        "start_u": 26,
+        "end_u": 35,
+        "start_deg": 187.2,
+        "end_deg": 252.0,
+        "wrap": false,
+        "px": [
+          2729,
+          2751,
+          2924,
+          3434
+        ],
+        "mark": "loop with small ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "Window only. A loop does not prescribe a full turn. M cap extends to W descent, without an independent end number.",
+        "adjacent_tag": "12)"
+      },
+      "M": {
+        "start_u": 25.83333,
+        "end_u": 34.30556,
+        "start_deg": 186,
+        "end_deg": 247,
+        "wrap": false,
+        "direction": "CCW",
+        "px": [
+          1335,
+          1015,
+          1408,
+          1248
+        ],
+        "confidence": "probable",
+        "alternative": "Warn loop bounded approximately by giving and W drop. 6–66 / 186–246 is the driving window, the 67 / 247 cap belongs to the drop too."
+      }
+    },
+    {
+      "id": "2j1",
+      "parity": "even",
+      "column": 1,
+      "symbol": "A",
+      "name": "sector axis and restoring arm",
+      "A171": "R / T",
+      "action": "lift to giver only",
+      "conditional": false,
+      "amount": "0.34 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "lift",
+      "F": {
+        "start_u": 35,
+        "end_u": 36,
+        "start_deg": 252.0,
+        "end_deg": 259.2,
+        "wrap": false,
+        "px": [
+          376,
+          3390,
+          576,
+          3519
+        ],
+        "mark": "short ↑",
+        "written": ".34",
+        "confidence": "certain",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "Endpoints are row bounds. The strokes may straddle them."
+      },
+      "M": {
+        "start_u": 34.44444,
+        "end_u": 35.41667,
+        "start_deg": 248,
+        "end_deg": 255,
+        "wrap": false,
+        "direction": "lift",
+        "px": [
+          481,
+          1195,
+          556,
+          1257
+        ],
+        "confidence": "certain"
+      },
+      "bar": "24E"
+    },
+    {
+      "id": "2j2",
+      "parity": "even",
+      "column": 2,
+      "symbol": "italic A",
+      "name": "loose sector wheels",
+      "A171": "S",
+      "action": "lift to giver only",
+      "conditional": false,
+      "amount": "0.34 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "lift",
+      "F": {
+        "start_u": 35,
+        "end_u": 36,
+        "start_deg": 252.0,
+        "end_deg": 259.2,
+        "wrap": false,
+        "px": [
+          555,
+          3390,
+          766,
+          3519
+        ],
+        "mark": "short ↑",
+        "written": ".34",
+        "confidence": "certain",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "Endpoints are row bounds. The strokes may straddle them."
+      },
+      "M": {
+        "start_u": 34.44444,
+        "end_u": 35.41667,
+        "start_deg": 248,
+        "end_deg": 255,
+        "wrap": false,
+        "direction": "lift",
+        "px": [
+          544,
+          1195,
+          617,
+          1257
+        ],
+        "confidence": "certain"
+      },
+      "bar": "24E"
+    },
+    {
+      "id": "2j3",
+      "parity": "even",
+      "column": 3,
+      "symbol": "Δ",
+      "name": "figure wheel axis and drive arms",
+      "A171": "Δ / E",
+      "action": "lift drive and zero stops",
+      "conditional": false,
+      "amount": "0.3 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "lift",
+      "F": {
+        "start_u": 35,
+        "end_u": 36,
+        "start_deg": 252.0,
+        "end_deg": 259.2,
+        "wrap": false,
+        "px": [
+          745,
+          3390,
+          936,
+          3519
+        ],
+        "mark": "short ↑",
+        "written": null,
+        "confidence": "certain",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "Return travel inferred from the preceding drop and M. The tiny arrow has no clear numeral."
+      },
+      "M": {
+        "start_u": 34.44444,
+        "end_u": 35.41667,
+        "start_deg": 248,
+        "end_deg": 255,
+        "wrap": false,
+        "direction": "lift",
+        "px": [
+          605,
+          1195,
+          678,
+          1257
+        ],
+        "confidence": "certain"
+      },
+      "bar": "10G"
+    },
+    {
+      "id": "2k5",
+      "parity": "odd",
+      "column": 13,
+      "symbol": "W",
+      "name": "unwarning (warning) axis",
+      "A171": "W",
+      "action": "drop horns and lever pads into service",
+      "conditional": false,
+      "amount": "0.34 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "drop",
+      "F": {
+        "start_u": 35,
+        "end_u": 36,
+        "start_deg": 252.0,
+        "end_deg": 259.2,
+        "wrap": false,
+        "px": [
+          2546,
+          3390,
+          2750,
+          3519
+        ],
+        "mark": "short ↓",
+        "written": ".36 and .34 superimposed or juxtaposed",
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "The earlier .36 remains visible beside or under .34. A/171 and M give .34."
+      },
+      "M": {
+        "start_u": 34.30556,
+        "end_u": 35.41667,
+        "start_deg": 247,
+        "end_deg": 255,
+        "wrap": false,
+        "direction": "drop",
+        "px": [
+          1274,
+          1191,
+          1347,
+          1266
+        ],
+        "confidence": "certain"
+      },
+      "bar": "5D"
+    },
+    {
+      "id": "2k6",
+      "parity": "odd",
+      "column": 14,
+      "symbol": "italic N",
+      "name": "carrying levers",
+      "A171": "nW",
+      "action": "drop horns and lever pads into service",
+      "conditional": false,
+      "amount": "0.34 in",
+      "amount_evidence": "F, A, p173, M",
+      "direction_A": "drop",
+      "F": {
+        "start_u": 35,
+        "end_u": 36,
+        "start_deg": 252.0,
+        "end_deg": 259.2,
+        "wrap": false,
+        "px": [
+          2729,
+          3390,
+          2924,
+          3519
+        ],
+        "mark": "short ↓",
+        "written": ".36 and .34 superimposed or juxtaposed",
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.25,
+        "alternative": "The earlier .36 remains visible beside or under .34. A/171 and M give .34."
+      },
+      "M": {
+        "start_u": 34.30556,
+        "end_u": 35.41667,
+        "start_deg": 247,
+        "end_deg": 255,
+        "wrap": false,
+        "direction": "drop",
+        "px": [
+          1335,
+          1191,
+          1408,
+          1266
+        ],
+        "confidence": "certain"
+      },
+      "bar": "5D"
+    },
+    {
+      "id": "2lo",
+      "parity": "odd",
+      "column": 15,
+      "symbol": "C",
+      "name": "carry driving axes",
+      "A171": "C",
+      "action": "turn, active",
+      "conditional": false,
+      "amount": "2 turns (720°)",
+      "amount_evidence": "pp40–42,163–166",
+      "direction_A": "CCW",
+      "F": {
+        "start_u": 36,
+        "end_u": 50,
+        "start_deg": 259.2,
+        "end_deg": 360.0,
+        "wrap": false,
+        "px": [
+          2903,
+          3433,
+          3105,
+          4540
+        ],
+        "mark": "solid ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.65,
+        "alternative": "Cap in row 11 or 36. Approximate 11 or 36 by crossbar. Earlier onset inside that row possible. p163 counts from 10 or 35.",
+        "cap_crossbar_y": [
+          3453,
+          3478
+        ]
+      },
+      "M": {
+        "start_u": 35.27778,
+        "end_u": 49.72222,
+        "start_deg": 254,
+        "end_deg": 358,
+        "wrap": false,
+        "direction": "CW",
+        "px": [
+          1396,
+          1218,
+          1468,
+          1576
+        ],
+        "confidence": "certain",
+        "alternate_note": "p163 states a broader phase, p41 describes a narrower interval for the levers."
+      }
+    },
+    {
+      "id": "2le",
+      "parity": "even",
+      "column": 7,
+      "symbol": "C",
+      "name": "carry driving axes",
+      "A171": "C",
+      "action": "turn, idle but driven",
+      "conditional": false,
+      "amount": "2 turns (720°)",
+      "amount_evidence": "pp40–42,163–166",
+      "direction_A": "CCW",
+      "F": {
+        "start_u": 36,
+        "end_u": 50,
+        "start_deg": 259.2,
+        "end_deg": 360.0,
+        "wrap": false,
+        "px": [
+          1459,
+          3433,
+          1664,
+          4540
+        ],
+        "mark": "solid ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.65,
+        "alternative": "Cap in row 11 or 36. Approximate 11 or 36 by crossbar. Earlier onset inside that row possible. p163 counts from 10 or 35.",
+        "cap_crossbar_y": [
+          3456,
+          3479
+        ]
+      },
+      "M": {
+        "start_u": 35.27778,
+        "end_u": 49.72222,
+        "start_deg": 254,
+        "end_deg": 358,
+        "wrap": false,
+        "direction": "CCW",
+        "px": [
+          909,
+          1218,
+          983,
+          1576
+        ],
+        "confidence": "certain",
+        "alternate_note": "p163 states a broader phase, p41 describes a narrower interval for the levers."
+      }
+    },
+    {
+      "id": "2m",
+      "parity": "odd",
+      "column": 14,
+      "symbol": "italic N",
+      "name": "carrying levers",
+      "A171": "nW",
+      "action": "poll and trip, including ripple",
+      "conditional": true,
+      "amount": "v2 to v3, secondary v1 to v2 possible",
+      "amount_evidence": "pp39–42,45",
+      "direction_A": "CW when struck",
+      "F": {
+        "start_u": 36,
+        "end_u": 50,
+        "start_deg": 259.2,
+        "end_deg": 360.0,
+        "wrap": false,
+        "px": [
+          2729,
+          3476,
+          2924,
+          4542
+        ],
+        "mark": "dashed ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "An unarmed lever need not move. The dashed interval is an opportunity, not one stroke per lever.",
+        "adjacent_tag": "15)"
+      },
+      "M": {
+        "start_u": 36.25,
+        "end_u": 48.33333,
+        "start_deg": 261,
+        "end_deg": 348,
+        "wrap": false,
+        "direction": "CCW",
+        "px": [
+          1335,
+          1231,
+          1408,
+          1546
+        ],
+        "confidence": "probable"
+      }
+    },
+    {
+      "id": "2n",
+      "parity": "odd",
+      "column": 12,
+      "symbol": "italic Δ",
+      "name": "figure wheels",
+      "A171": "Δ (loose)",
+      "action": "take carry from level below",
+      "conditional": true,
+      "amount": "0 or 1 tooth (9°)",
+      "amount_evidence": "pp24,39–42",
+      "direction_A": "CCW",
+      "F": {
+        "start_u": 36,
+        "end_u": 50,
+        "start_deg": 259.2,
+        "end_deg": 360.0,
+        "wrap": false,
+        "px": [
+          2361,
+          3476,
+          2567,
+          4542
+        ],
+        "mark": "dashed ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "A higher digit can warn the next. F does not fix a contact time.",
+        "adjacent_tag": "14)"
+      },
+      "M": {
+        "start_u": 36.25,
+        "end_u": 48.33333,
+        "start_deg": 261,
+        "end_deg": 348,
+        "wrap": false,
+        "direction": "CW",
+        "px": [
+          1153,
+          1231,
+          1226,
+          1546
+        ],
+        "confidence": "probable"
+      }
+    },
+    {
+      "id": "2o",
+      "parity": "even",
+      "column": 1,
+      "symbol": "A",
+      "name": "sector axis and restoring arm",
+      "A171": "R / T",
+      "action": "restore via lug",
+      "conditional": false,
+      "amount": "84°",
+      "amount_evidence": "p161. R is marked 81° for sector capacity. T has 3° extra.",
+      "direction_A": "CW",
+      "F": {
+        "start_u": 41,
+        "end_u": 50,
+        "start_deg": 295.2,
+        "end_deg": 360.0,
+        "wrap": false,
+        "px": [
+          376,
+          3829,
+          576,
+          4542
+        ],
+        "mark": "solid ↑",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "Rounded row limits. No finer phase law is given."
+      },
+      "M": {
+        "start_u": 40.83333,
+        "end_u": 49.16667,
+        "start_deg": 294,
+        "end_deg": 354,
+        "wrap": false,
+        "direction": "CW",
+        "px": [
+          481,
+          1340,
+          556,
+          1563
+        ],
+        "confidence": "certain",
+        "cam": 28
+      }
+    },
+    {
+      "id": "2p",
+      "parity": "even",
+      "column": 2,
+      "symbol": "italic A",
+      "name": "loose sector wheels",
+      "A171": "S",
+      "action": "return sector to stop",
+      "conditional": true,
+      "amount": "0–9 teeth (0–81°)",
+      "amount_evidence": "pp24,32–33,161",
+      "direction_A": "CW",
+      "F": {
+        "start_u": 41,
+        "end_u": 50,
+        "start_deg": 295.2,
+        "end_deg": 360.0,
+        "wrap": false,
+        "px": [
+          555,
+          3829,
+          766,
+          4542
+        ],
+        "mark": "dashed ↑",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "Arm first takes up clearance and then drives sector.",
+        "adjacent_tag": "1) ?"
+      },
+      "M": {
+        "start_u": 40.83333,
+        "end_u": 49.16667,
+        "start_deg": 294,
+        "end_deg": 354,
+        "wrap": false,
+        "direction": "CW",
+        "px": [
+          544,
+          1340,
+          617,
+          1563
+        ],
+        "confidence": "probable"
+      }
+    },
+    {
+      "id": "2q",
+      "parity": "even",
+      "column": 3,
+      "symbol": "Δ",
+      "name": "figure wheel axis and drive arms",
+      "A171": "Δ / E",
+      "action": "return raised drive arm",
+      "conditional": false,
+      "amount": "81°",
+      "amount_evidence": "pp33,43,161",
+      "direction_A": "CCW",
+      "F": {
+        "start_u": 41,
+        "end_u": 50,
+        "start_deg": 295.2,
+        "end_deg": 360.0,
+        "wrap": false,
+        "px": [
+          745,
+          3829,
+          936,
+          4542
+        ],
+        "mark": "solid ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "Solid return in col 3 is light. Compare p187 on a missing then corrected stroke."
+      },
+      "M": {
+        "start_u": 40.83333,
+        "end_u": 49.16667,
+        "start_deg": 294,
+        "end_deg": 354,
+        "wrap": false,
+        "direction": "CCW",
+        "px": [
+          605,
+          1340,
+          678,
+          1563
+        ],
+        "confidence": "certain",
+        "cam": 25
+      }
+    },
+    {
+      "id": "2r",
+      "parity": "even",
+      "column": 4,
+      "symbol": "italic Δ",
+      "name": "figure wheels",
+      "A171": "Δ (loose)",
+      "action": "recover value from sector",
+      "conditional": true,
+      "amount": "0–9 teeth (0–81°)",
+      "amount_evidence": "pp24,32–33,161, p43",
+      "direction_A": "CCW",
+      "F": {
+        "start_u": 41,
+        "end_u": 50,
+        "start_deg": 295.2,
+        "end_deg": 360.0,
+        "wrap": false,
+        "px": [
+          915,
+          3829,
+          1114,
+          4542
+        ],
+        "mark": "dashed ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.4,
+        "alternative": "The sector drives the wheel independently of the lifted returning shaft.",
+        "adjacent_tag": "1)"
+      },
+      "M": {
+        "start_u": 40.83333,
+        "end_u": 49.16667,
+        "start_deg": 294,
+        "end_deg": 354,
+        "wrap": false,
+        "direction": "CCW",
+        "px": [
+          666,
+          1340,
+          739,
+          1563
+        ],
+        "confidence": "probable"
+      }
+    },
+    {
+      "id": "2s5",
+      "parity": "even",
+      "column": 5,
+      "symbol": "W",
+      "name": "unwarning (warning) axis",
+      "A171": "W",
+      "action": "sweep to reset stop",
+      "conditional": false,
+      "amount": "17°",
+      "amount_evidence": "A W mark, pp44–45",
+      "direction_A": "CW",
+      "F": {
+        "start_u": 41,
+        "end_u": 44.75,
+        "start_deg": 295.2,
+        "end_deg": 322.2,
+        "wrap": false,
+        "px": [
+          1093,
+          3822,
+          1300,
+          4150
+        ],
+        "mark": "solid ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.5,
+        "alternative": "Ink envelope only. A symmetric 4-unit stroke either side of a pause also fits. Lever may stop while detent continues. Compare pp44–45 which describe immediate reversal.",
+        "endpoint_note": "Estimated to nearest quarter or half unit to locate ink only."
+      },
+      "M": {
+        "start_u": 40.83333,
+        "end_u": 44.72222,
+        "start_deg": 294,
+        "end_deg": 322,
+        "wrap": false,
+        "direction": "CW",
+        "px": [
+          788,
+          1344,
+          860,
+          1472
+        ],
+        "confidence": "certain",
+        "cam": 24
+      }
+    },
+    {
+      "id": "2s6",
+      "parity": "even",
+      "column": 6,
+      "symbol": "italic N",
+      "name": "carrying levers",
+      "A171": "nW",
+      "action": "sweep to reset stop",
+      "conditional": true,
+      "amount": "stop limited, v3 via v2 to v1 over reset pair",
+      "amount_evidence": "A W mark, pp44–45",
+      "direction_A": "CW until constrained",
+      "F": {
+        "start_u": 41,
+        "end_u": 44.75,
+        "start_deg": 295.2,
+        "end_deg": 322.2,
+        "wrap": false,
+        "px": [
+          1279,
+          3822,
+          1480,
+          4150
+        ],
+        "mark": "solid ↓",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.5,
+        "alternative": "Ink envelope only. A symmetric 4-unit stroke either side of a pause also fits. Lever may stop while detent continues. Compare pp44–45 which describe immediate reversal.",
+        "endpoint_note": "Estimated to nearest quarter or half unit to locate ink only.",
+        "adjacent_tag": "5)"
+      },
+      "M": {
+        "start_u": 40.83333,
+        "end_u": 44.72222,
+        "start_deg": 294,
+        "end_deg": 322,
+        "wrap": false,
+        "direction": "CW",
+        "px": [
+          848,
+          1344,
+          921,
+          1472
+        ],
+        "confidence": "probable"
+      }
+    },
+    {
+      "id": "2t5",
+      "parity": "even",
+      "column": 5,
+      "symbol": "W",
+      "name": "unwarning (warning) axis",
+      "A171": "W",
+      "action": "return after reset",
+      "conditional": false,
+      "amount": "17°",
+      "amount_evidence": "A W mark, pp44–45",
+      "direction_A": "CCW",
+      "F": {
+        "start_u": 45.25,
+        "end_u": 49.25,
+        "start_deg": 325.8,
+        "end_deg": 354.6,
+        "wrap": false,
+        "px": [
+          1093,
+          4141,
+          1300,
+          4496
+        ],
+        "mark": "solid ↑",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.5,
+        "alternative": "Ink envelope only. A symmetric 4-unit stroke either side of a pause also fits. Lever may stop while detent continues. Compare pp44–45 which describe immediate reversal.",
+        "endpoint_note": "Estimated to nearest quarter or half unit to locate ink only."
+      },
+      "M": {
+        "start_u": 45.27778,
+        "end_u": 49.16667,
+        "start_deg": 326,
+        "end_deg": 354,
+        "wrap": false,
+        "direction": "CCW",
+        "px": [
+          788,
+          1444,
+          860,
+          1565
+        ],
+        "confidence": "certain",
+        "cam": 23
+      }
+    },
+    {
+      "id": "2t6",
+      "parity": "even",
+      "column": 6,
+      "symbol": "italic N",
+      "name": "carrying levers",
+      "A171": "nW",
+      "action": "return after reset",
+      "conditional": true,
+      "amount": "stop limited, v3 via v2 to v1 over reset pair",
+      "amount_evidence": "A W mark, pp44–45",
+      "direction_A": "CCW until constrained",
+      "F": {
+        "start_u": 45.25,
+        "end_u": 49.25,
+        "start_deg": 325.8,
+        "end_deg": 354.6,
+        "wrap": false,
+        "px": [
+          1279,
+          4141,
+          1480,
+          4496
+        ],
+        "mark": "solid ↑",
+        "written": null,
+        "confidence": "probable",
+        "approx_endpoint_uncertainty_u": 0.5,
+        "alternative": "Ink envelope only. A symmetric 4-unit stroke either side of a pause also fits. Lever may stop while detent continues. Compare pp44–45 which describe immediate reversal.",
+        "endpoint_note": "Estimated to nearest quarter or half unit to locate ink only.",
+        "adjacent_tag": "5)"
+      },
+      "M": {
+        "start_u": 45.27778,
+        "end_u": 49.16667,
+        "start_deg": 326,
+        "end_deg": 354,
+        "wrap": false,
+        "direction": "CCW",
+        "px": [
+          848,
+          1444,
+          921,
+          1565
+        ],
+        "confidence": "probable"
+      }
+    }
+  ],
+  "locks": [
+    {
+      "id": "LE10",
+      "parity": "even",
+      "name": "figure wheel and shaft quadrant lock",
+      "symbol": "L / reversed F",
+      "columns": [
+        3,
+        4
+      ],
+      "bar": "12A",
+      "direction": "in by lowering and sliding to teeth, out by lifting away",
+      "amount": null,
+      "ref": "pp30–31,173,177–178,188–189",
+      "F": {
+        "start_u": 10,
+        "end_u": 11,
+        "start_deg": 72.0,
+        "end_deg": 79.2,
+        "wrap": false,
+        "L_px": [
+          [
+            802,
+            1551,
+            900,
+            1625
+          ],
+          [
+            1011,
+            1551,
+            1091,
+            1625
+          ]
+        ],
+        "free_px": [
+          [
+            802,
+            1638,
+            900,
+            1722
+          ],
+          [
+            1011,
+            1638,
+            1091,
+            1722
+          ]
+        ],
+        "free_repeat_px": [],
+        "in_stroke": null,
+        "out_stroke": null,
+        "confidence": "certain",
+        "alternative": "States only. Reverse F likely means free. Faint at lower Δ. At 50 the next release is at 1."
+      },
+      "M": {
+        "in": {
+          "start_u": 9.30556,
+          "end_u": 9.86111,
+          "start_deg": 67,
+          "end_deg": 71,
+          "wrap": false
+        },
+        "held": {
+          "start_u": 9.86111,
+          "end_u": 10.27778,
+          "start_deg": 71,
+          "end_deg": 74,
+          "wrap": false
+        },
+        "out": {
+          "start_u": 10.27778,
+          "end_u": 10.83333,
+          "start_deg": 74,
+          "end_deg": 78,
+          "wrap": false
+        },
+        "px": [
+          [
+            727,
+            650,
+            800,
+            723
+          ]
+        ],
+        "confidence": "probable",
+        "alternative": "Small numerals and horizontal rules intersect, especially around 180°. Read corner labels, not rectangle height."
+      }
+    },
+    {
+      "id": "LE25",
+      "parity": "even",
+      "name": "figure wheel and shaft quadrant lock",
+      "symbol": "L / reversed F",
+      "columns": [
+        3,
+        4
+      ],
+      "bar": "12A",
+      "direction": "in by lowering and sliding to teeth, out by lifting away",
+      "amount": null,
+      "ref": "pp30–31,173,177–178,188–189",
+      "F": {
+        "start_u": 25,
+        "end_u": 26,
+        "start_deg": 180.0,
+        "end_deg": 187.2,
+        "wrap": false,
+        "L_px": [
+          [
+            802,
+            2638,
+            900,
+            2715
+          ],
+          [
+            1011,
+            2638,
+            1091,
+            2715
+          ]
+        ],
+        "free_px": [
+          [
+            802,
+            2722,
+            900,
+            2816
+          ],
+          [
+            1011,
+            2722,
+            1091,
+            2816
+          ]
+        ],
+        "free_repeat_px": [],
+        "in_stroke": null,
+        "out_stroke": null,
+        "confidence": "probable",
+        "alternative": "States only. Reverse F likely means free. Faint at lower Δ. At 50 the next release is at 1."
+      },
+      "M": {
+        "in": {
+          "start_u": 24.30556,
+          "end_u": 24.86111,
+          "start_deg": 175,
+          "end_deg": 179,
+          "wrap": false
+        },
+        "held": {
+          "start_u": 24.86111,
+          "end_u": 25.27778,
+          "start_deg": 179,
+          "end_deg": 182,
+          "wrap": false
+        },
+        "out": {
+          "start_u": 25.27778,
+          "end_u": 25.83333,
+          "start_deg": 182,
+          "end_deg": 186,
+          "wrap": false
+        },
+        "px": [
+          [
+            727,
+            976,
+            800,
+            1055
+          ]
+        ],
+        "confidence": "probable",
+        "alternative": "Small numerals and horizontal rules intersect, especially around 180°. Read corner labels, not rectangle height."
+      }
+    },
+    {
+      "id": "LE35",
+      "parity": "even",
+      "name": "figure wheel and shaft quadrant lock",
+      "symbol": "L / reversed F",
+      "columns": [
+        3,
+        4
+      ],
+      "bar": "12A",
+      "direction": "in by lowering and sliding to teeth, out by lifting away",
+      "amount": null,
+      "ref": "pp30–31,173,177–178,188–189",
+      "F": {
+        "start_u": 35,
+        "end_u": 41,
+        "start_deg": 252.0,
+        "end_deg": 295.2,
+        "wrap": false,
+        "L_px": [
+          [
+            802,
+            3351,
+            900,
+            3441
+          ],
+          [
+            1011,
+            3351,
+            1091,
+            3441
+          ]
+        ],
+        "free_px": [
+          [
+            802,
+            3797,
+            900,
+            3885
+          ],
+          [
+            1011,
+            3797,
+            1091,
+            3885
+          ]
+        ],
+        "free_repeat_px": [],
+        "in_stroke": null,
+        "out_stroke": null,
+        "confidence": "certain",
+        "alternative": "States only. Reverse F likely means free. Faint at lower Δ. At 50 the next release is at 1."
+      },
+      "M": {
+        "in": {
+          "start_u": 34.30556,
+          "end_u": 34.86111,
+          "start_deg": 247,
+          "end_deg": 251,
+          "wrap": false
+        },
+        "held": {
+          "start_u": 34.86111,
+          "end_u": 40.13889,
+          "start_deg": 251,
+          "end_deg": 289,
+          "wrap": false
+        },
+        "out": {
+          "start_u": 40.13889,
+          "end_u": 40.69444,
+          "start_deg": 289,
+          "end_deg": 293,
+          "wrap": false
+        },
+        "px": [
+          [
+            727,
+            1193,
+            800,
+            1384
+          ]
+        ],
+        "confidence": "probable",
+        "alternative": "Small numerals and horizontal rules intersect, especially around 180°. Read corner labels, not rectangle height."
+      }
+    },
+    {
+      "id": "LE50",
+      "parity": "even",
+      "name": "figure wheel and shaft quadrant lock",
+      "symbol": "L / reversed F",
+      "columns": [
+        3,
+        4
+      ],
+      "bar": "12A",
+      "direction": "in by lowering and sliding to teeth, out by lifting away",
+      "amount": null,
+      "ref": "pp30–31,173,177–178,188–189",
+      "F": {
+        "start_u": 50,
+        "end_u": 1,
+        "start_deg": 360.0,
+        "end_deg": 7.2,
+        "wrap": true,
+        "L_px": [
+          [
+            802,
+            4450,
+            900,
+            4540
+          ],
+          [
+            1011,
+            4450,
+            1091,
+            4540
+          ]
+        ],
+        "free_px": [
+          [
+            802,
+            907,
+            900,
+            993
+          ],
+          [
+            1011,
+            907,
+            1091,
+            993
+          ]
+        ],
+        "free_repeat_px": [
+          [
+            802,
+            4527,
+            900,
+            4640
+          ],
+          [
+            1011,
+            4527,
+            1091,
+            4640
+          ]
+        ],
+        "in_stroke": null,
+        "out_stroke": null,
+        "confidence": "probable",
+        "alternative": "States only. Reverse F likely means free. Faint at lower Δ. At 50 the next release is at 1."
+      },
+      "M": {
+        "in": {
+          "start_u": 49.30556,
+          "end_u": 49.86111,
+          "start_deg": 355,
+          "end_deg": 359,
+          "wrap": false
+        },
+        "held": {
+          "start_u": 49.86111,
+          "end_u": 0.27778,
+          "start_deg": 359,
+          "end_deg": 2,
+          "wrap": true
+        },
+        "out": {
+          "start_u": 0.27778,
+          "end_u": 0.83333,
+          "start_deg": 2,
+          "end_deg": 6,
+          "wrap": false
+        },
+        "px": [
+          [
+            727,
+            1515,
+            800,
+            1586
+          ],
+          [
+            727,
+            441,
+            800,
+            523
+          ]
+        ],
+        "confidence": "probable",
+        "alternative": "Small numerals and horizontal rules intersect, especially around 180°. Read corner labels, not rectangle height."
+      }
+    },
+    {
+      "id": "LO10",
+      "parity": "odd",
+      "name": "figure wheel and shaft quadrant lock",
+      "symbol": "L / reversed F",
+      "columns": [
+        11,
+        12
+      ],
+      "bar": "13A",
+      "direction": "in by lowering and sliding to teeth, out by lifting away",
+      "amount": null,
+      "ref": "pp30–31,173,177–178,188–189",
+      "F": {
+        "start_u": 10,
+        "end_u": 16,
+        "start_deg": 72.0,
+        "end_deg": 115.2,
+        "wrap": false,
+        "L_px": [
+          [
+            2246,
+            1551,
+            2349,
+            1625
+          ],
+          [
+            2443,
+            1551,
+            2540,
+            1625
+          ]
+        ],
+        "free_px": [
+          [
+            2246,
+            2000,
+            2349,
+            2095
+          ],
+          [
+            2443,
+            2000,
+            2540,
+            2095
+          ]
+        ],
+        "free_repeat_px": [],
+        "in_stroke": null,
+        "out_stroke": null,
+        "confidence": "certain",
+        "alternative": "States only. Reverse F likely means free. Faint at lower Δ. At 50 the next release is at 1."
+      },
+      "M": {
+        "in": {
+          "start_u": 9.16667,
+          "end_u": 9.72222,
+          "start_deg": 66,
+          "end_deg": 70,
+          "wrap": false
+        },
+        "held": {
+          "start_u": 9.72222,
+          "end_u": 15.27778,
+          "start_deg": 70,
+          "end_deg": 110,
+          "wrap": false
+        },
+        "out": {
+          "start_u": 15.27778,
+          "end_u": 15.83333,
+          "start_deg": 110,
+          "end_deg": 114,
+          "wrap": false
+        },
+        "px": [
+          [
+            1214,
+            650,
+            1286,
+            833
+          ]
+        ],
+        "confidence": "probable",
+        "alternative": "Small numerals and horizontal rules intersect, especially around 180°. Read corner labels, not rectangle height."
+      }
+    },
+    {
+      "id": "LO25",
+      "parity": "odd",
+      "name": "figure wheel and shaft quadrant lock",
+      "symbol": "L / reversed F",
+      "columns": [
+        11,
+        12
+      ],
+      "bar": "13A",
+      "direction": "in by lowering and sliding to teeth, out by lifting away",
+      "amount": null,
+      "ref": "pp30–31,173,177–178,188–189",
+      "F": {
+        "start_u": 25,
+        "end_u": 26,
+        "start_deg": 180.0,
+        "end_deg": 187.2,
+        "wrap": false,
+        "L_px": [
+          [
+            2246,
+            2638,
+            2349,
+            2715
+          ],
+          [
+            2443,
+            2638,
+            2540,
+            2715
+          ]
+        ],
+        "free_px": [
+          [
+            2246,
+            2722,
+            2349,
+            2816
+          ],
+          [
+            2443,
+            2722,
+            2540,
+            2816
+          ]
+        ],
+        "free_repeat_px": [],
+        "in_stroke": null,
+        "out_stroke": null,
+        "confidence": "probable",
+        "alternative": "States only. Reverse F likely means free. Faint at lower Δ. At 50 the next release is at 1."
+      },
+      "M": {
+        "in": {
+          "start_u": 24.16667,
+          "end_u": 24.72222,
+          "start_deg": 174,
+          "end_deg": 178,
+          "wrap": false
+        },
+        "held": {
+          "start_u": 24.72222,
+          "end_u": 25.41667,
+          "start_deg": 178,
+          "end_deg": 183,
+          "wrap": false
+        },
+        "out": {
+          "start_u": 25.41667,
+          "end_u": 25.97222,
+          "start_deg": 183,
+          "end_deg": 187,
+          "wrap": false
+        },
+        "px": [
+          [
+            1214,
+            976,
+            1286,
+            1055
+          ]
+        ],
+        "confidence": "probable",
+        "alternative": "Small numerals and horizontal rules intersect, especially around 180°. Read corner labels, not rectangle height."
+      }
+    },
+    {
+      "id": "LO35",
+      "parity": "odd",
+      "name": "figure wheel and shaft quadrant lock",
+      "symbol": "L / reversed F",
+      "columns": [
+        11,
+        12
+      ],
+      "bar": "13A",
+      "direction": "in by lowering and sliding to teeth, out by lifting away",
+      "amount": null,
+      "ref": "pp30–31,173,177–178,188–189",
+      "F": {
+        "start_u": 35,
+        "end_u": 36,
+        "start_deg": 252.0,
+        "end_deg": 259.2,
+        "wrap": false,
+        "L_px": [
+          [
+            2246,
+            3351,
+            2349,
+            3441
+          ],
+          [
+            2443,
+            3351,
+            2540,
+            3441
+          ]
+        ],
+        "free_px": [
+          [
+            2246,
+            3449,
+            2349,
+            3543
+          ],
+          [
+            2443,
+            3449,
+            2540,
+            3543
+          ]
+        ],
+        "free_repeat_px": [],
+        "in_stroke": null,
+        "out_stroke": null,
+        "confidence": "certain",
+        "alternative": "States only. Reverse F likely means free. Faint at lower Δ. At 50 the next release is at 1."
+      },
+      "M": {
+        "in": {
+          "start_u": 34.16667,
+          "end_u": 34.72222,
+          "start_deg": 246,
+          "end_deg": 250,
+          "wrap": false
+        },
+        "held": {
+          "start_u": 34.72222,
+          "end_u": 35.41667,
+          "start_deg": 250,
+          "end_deg": 255,
+          "wrap": false
+        },
+        "out": {
+          "start_u": 35.41667,
+          "end_u": 35.97222,
+          "start_deg": 255,
+          "end_deg": 259,
+          "wrap": false
+        },
+        "px": [
+          [
+            1214,
+            1193,
+            1286,
+            1278
+          ]
+        ],
+        "confidence": "probable",
+        "alternative": "Small numerals and horizontal rules intersect, especially around 180°. Read corner labels, not rectangle height."
+      }
+    },
+    {
+      "id": "LO50",
+      "parity": "odd",
+      "name": "figure wheel and shaft quadrant lock",
+      "symbol": "L / reversed F",
+      "columns": [
+        11,
+        12
+      ],
+      "bar": "13A",
+      "direction": "in by lowering and sliding to teeth, out by lifting away",
+      "amount": null,
+      "ref": "pp30–31,173,177–178,188–189",
+      "F": {
+        "start_u": 50,
+        "end_u": 1,
+        "start_deg": 360.0,
+        "end_deg": 7.2,
+        "wrap": true,
+        "L_px": [
+          [
+            2246,
+            4450,
+            2349,
+            4540
+          ],
+          [
+            2443,
+            4450,
+            2540,
+            4540
+          ]
+        ],
+        "free_px": [
+          [
+            2246,
+            907,
+            2349,
+            993
+          ],
+          [
+            2443,
+            907,
+            2540,
+            993
+          ]
+        ],
+        "free_repeat_px": [
+          [
+            2246,
+            4527,
+            2349,
+            4640
+          ],
+          [
+            2443,
+            4527,
+            2540,
+            4640
+          ]
+        ],
+        "in_stroke": null,
+        "out_stroke": null,
+        "confidence": "probable",
+        "alternative": "States only. Reverse F likely means free. Faint at lower Δ. At 50 the next release is at 1."
+      },
+      "M": {
+        "in": {
+          "start_u": 49.16667,
+          "end_u": 49.72222,
+          "start_deg": 354,
+          "end_deg": 358,
+          "wrap": false
+        },
+        "held": {
+          "start_u": 49.72222,
+          "end_u": 0.41667,
+          "start_deg": 358,
+          "end_deg": 3,
+          "wrap": true
+        },
+        "out": {
+          "start_u": 0.41667,
+          "end_u": 0.97222,
+          "start_deg": 3,
+          "end_deg": 7,
+          "wrap": false
+        },
+        "px": [
+          [
+            1214,
+            1515,
+            1286,
+            1586
+          ],
+          [
+            1214,
+            441,
+            1286,
+            523
+          ]
+        ],
+        "confidence": "probable",
+        "alternative": "Small numerals and horizontal rules intersect, especially around 180°. Read corner labels, not rectangle height."
+      }
+    }
+  ],
+  "marginal_F": [
+    {
+      "name": "vertical motion of stereotype sectors, 17 Dec 47",
+      "parity": null,
+      "symbol": "remain down",
+      "px": [
+        4540,
+        260,
+        4753,
+        1341
+      ],
+      "start_u": null,
+      "end_u": null,
+      "start_deg": null,
+      "end_deg": null,
+      "wrap": false,
+      "amount": "¼ u = 1.8°",
+      "confidence": "unclear",
+      "alternative": "Duration only, no reliable datum. Heading and note may be separate from the arrows below."
+    },
+    {
+      "name": "unlabelled leading L",
+      "parity": null,
+      "symbol": "L",
+      "px": [
+        4607,
+        1568,
+        4668,
+        1634
+      ],
+      "start_u": 9.8,
+      "end_u": null,
+      "start_deg": 70.56,
+      "end_deg": null,
+      "wrap": false,
+      "amount": null,
+      "confidence": "unclear",
+      "alternative": "Position of state mark only, ±0.5 u. Word alignment uncertain. See [4700,1570,5260,1810]. No independent duration or release. "
+    },
+    {
+      "name": "figure racks?",
+      "parity": null,
+      "symbol": "L",
+      "px": [
+        4657,
+        1610,
+        4718,
+        1676
+      ],
+      "start_u": 10.4,
+      "end_u": null,
+      "start_deg": 74.88,
+      "end_deg": null,
+      "wrap": false,
+      "amount": null,
+      "confidence": "unclear",
+      "alternative": "Position of L only, ±0.5 u. Adjacent words at [4700,1570,5260,1810] might belong to the next mark. No paired release."
+    },
+    {
+      "name": "printing racks",
+      "parity": null,
+      "symbol": "L",
+      "px": [
+        4565,
+        1643,
+        4626,
+        1709
+      ],
+      "start_u": 10.8,
+      "end_u": null,
+      "start_deg": 77.76,
+      "end_deg": null,
+      "wrap": false,
+      "amount": null,
+      "confidence": "unclear",
+      "alternative": "Position of L only, ±0.5 u. Adjacent words at [4700,1570,5260,1810] might belong to the next mark. No paired release."
+    },
+    {
+      "name": "printing sectors",
+      "parity": null,
+      "symbol": "L",
+      "px": [
+        4620,
+        1683,
+        4681,
+        1749
+      ],
+      "start_u": 11.4,
+      "end_u": null,
+      "start_deg": 82.08,
+      "end_deg": null,
+      "wrap": false,
+      "amount": null,
+      "confidence": "unclear",
+      "alternative": "Position of L only, ±0.5 u. Adjacent words at [4700,1570,5260,1810] might belong to the next mark. No paired release."
+    },
+    {
+      "name": "stereotype sectors",
+      "parity": null,
+      "symbol": "L",
+      "px": [
+        4669,
+        1717,
+        4730,
+        1783
+      ],
+      "start_u": 11.9,
+      "end_u": null,
+      "start_deg": 85.68,
+      "end_deg": null,
+      "wrap": false,
+      "amount": null,
+      "confidence": "unclear",
+      "alternative": "Position of L only, ±0.5 u. Adjacent words at [4700,1570,5260,1810] might belong to the next mark. No paired release."
+    },
+    {
+      "name": "stereotype-sector candidate",
+      "parity": null,
+      "symbol": "↓",
+      "px": [
+        4563,
+        1733,
+        4640,
+        1908
+      ],
+      "start_u": 11.75,
+      "end_u": 13.75,
+      "start_deg": 84.6,
+      "end_deg": 99.0,
+      "wrap": false,
+      "amount": null,
+      "confidence": "unclear",
+      "alternative": "Likely drop under vertical heading. Could be a rotation. Approximate ±0.5 u."
+    },
+    {
+      "name": "stereotype-sector candidate",
+      "parity": null,
+      "symbol": "↑",
+      "px": [
+        4632,
+        1896,
+        4709,
+        2079
+      ],
+      "start_u": 14,
+      "end_u": 16,
+      "start_deg": 100.8,
+      "end_deg": 115.2,
+      "wrap": false,
+      "amount": null,
+      "confidence": "unclear",
+      "alternative": "Possible lift after short dwell, or reverse rotation. Approximate ±0.5 u."
+    },
+    {
+      "name": "unassigned release",
+      "parity": null,
+      "symbol": "reversed F",
+      "px": [
+        4671,
+        2017,
+        4737,
+        2109
+      ],
+      "start_u": 16.25,
+      "end_u": null,
+      "start_deg": 117.0,
+      "end_deg": null,
+      "wrap": false,
+      "amount": null,
+      "confidence": "unclear",
+      "alternative": "Adjacent to up arrow. Which of the staggered L marks is released is unclear."
+    },
+    {
+      "name": "paper drum, Printing Roller struck through",
+      "parity": null,
+      "symbol": "↓",
+      "px": [
+        5290,
+        1192,
+        5409,
+        1973
+      ],
+      "start_u": 4.5,
+      "end_u": 14.75,
+      "start_deg": 32.4,
+      "end_deg": 106.2,
+      "wrap": false,
+      "amount": null,
+      "confidence": "unclear",
+      "alternative": "Long ink stroke, possible rotation or descent. ±0.6 u. No reliable CW legend."
+    },
+    {
+      "name": "paper drum",
+      "parity": null,
+      "symbol": "double ↑",
+      "px": [
+        5347,
+        1949,
+        5448,
+        2375
+      ],
+      "start_u": 15,
+      "end_u": 20,
+      "start_deg": 108.0,
+      "end_deg": 144.0,
+      "wrap": false,
+      "amount": null,
+      "confidence": "unclear",
+      "alternative": "Possible lift or return. Crossed by other writing. ±0.6 u."
+    },
+    {
+      "name": "inking roller",
+      "parity": null,
+      "symbol": "↓",
+      "px": [
+        5445,
+        1461,
+        5576,
+        1757
+      ],
+      "start_u": 8,
+      "end_u": 11.75,
+      "start_deg": 57.6,
+      "end_deg": 84.6,
+      "wrap": false,
+      "amount": null,
+      "confidence": "unclear",
+      "alternative": "Ink printing sectors. ±0.6 u. Slide or roll unclear."
+    },
+    {
+      "name": "inking roller",
+      "parity": null,
+      "symbol": "double ↑",
+      "px": [
+        5464,
+        1733,
+        6001,
+        1837
+      ],
+      "start_u": 11.75,
+      "end_u": 12.5,
+      "start_deg": 84.6,
+      "end_deg": 90.0,
+      "wrap": false,
+      "amount": "¾ u = 5.4°",
+      "confidence": "unclear",
+      "alternative": "Back in ¾. Position based on preceding arrow. ±0.6 u."
+    },
+    {
+      "name": "commence unlocking",
+      "parity": null,
+      "symbol": "11¼ ?",
+      "px": [
+        5460,
+        1953,
+        6399,
+        2097
+      ],
+      "start_u": 11.25,
+      "end_u": null,
+      "start_deg": 81.0,
+      "end_deg": null,
+      "wrap": false,
+      "amount": null,
+      "confidence": "unclear",
+      "alternative": "Text seems to read 11¼ but lies near row 16. Might be a local datum or a different number. Do not equate to L wheel locking."
+    },
+    {
+      "name": "transfer to printing racks",
+      "parity": null,
+      "symbol": "right margin",
+      "px": [
+        7251,
+        2732,
+        7862,
+        3323
+      ],
+      "start_u": 26,
+      "end_u": 35,
+      "start_deg": 187.2,
+      "end_deg": 252.0,
+      "wrap": false,
+      "amount": "value dependent",
+      "confidence": "probable",
+      "alternative": "Association with even give-off is likely. No distinct endpoints, parity refers to even giver."
+    },
+    {
+      "name": "bar moves in",
+      "parity": null,
+      "symbol": "lower list",
+      "px": [
+        350,
+        5330,
+        1510,
+        5910
+      ],
+      "start_u": null,
+      "end_u": null,
+      "start_deg": null,
+      "end_deg": null,
+      "wrap": false,
+      "amount": "2 ?u = 14.4° if units",
+      "confidence": "unclear",
+      "alternative": "Possible duration in units, with neither origin nor pair of boundaries. Do not concatenate."
+    },
+    {
+      "name": "locked",
+      "parity": null,
+      "symbol": "lower list",
+      "px": [
+        350,
+        5330,
+        1510,
+        5910
+      ],
+      "start_u": null,
+      "end_u": null,
+      "start_deg": null,
+      "end_deg": null,
+      "wrap": false,
+      "amount": "2 ?u = 14.4° if units",
+      "confidence": "unclear",
+      "alternative": "Possible duration in units, with neither origin nor pair of boundaries. Do not concatenate."
+    },
+    {
+      "name": "copper faced?",
+      "parity": null,
+      "symbol": "lower list",
+      "px": [
+        350,
+        5330,
+        1510,
+        5910
+      ],
+      "start_u": null,
+      "end_u": null,
+      "start_deg": null,
+      "end_deg": null,
+      "wrap": false,
+      "amount": "40 ?u = 288° if units",
+      "confidence": "unclear",
+      "alternative": "Possible duration in units, with neither origin nor pair of boundaries. Do not concatenate."
+    },
+    {
+      "name": "clutch withdrawn",
+      "parity": null,
+      "symbol": "lower list",
+      "px": [
+        350,
+        5330,
+        1510,
+        5910
+      ],
+      "start_u": null,
+      "end_u": null,
+      "start_deg": null,
+      "end_deg": null,
+      "wrap": false,
+      "amount": "2 ?u = 14.4° if units",
+      "confidence": "unclear",
+      "alternative": "Possible duration in units, with neither origin nor pair of boundaries. Do not concatenate."
+    },
+    {
+      "name": "driving arm ditto",
+      "parity": null,
+      "symbol": "lower list",
+      "px": [
+        350,
+        5330,
+        1510,
+        5910
+      ],
+      "start_u": null,
+      "end_u": null,
+      "start_deg": null,
+      "end_deg": null,
+      "wrap": false,
+      "amount": "2 ?u = 14.4° if units",
+      "confidence": "unclear",
+      "alternative": "Possible duration in units, with neither origin nor pair of boundaries. Do not concatenate."
+    }
+  ],
+  "auxiliary_M": [
+    {
+      "name": "horizontal racks lock",
+      "parity": null,
+      "px": [
+        1528,
+        1191,
+        1605,
+        1388
+      ],
+      "actions": [
+        {
+          "start_u": 34.44444,
+          "end_u": null,
+          "start_deg": 248,
+          "end_deg": null,
+          "wrap": false,
+          "direction": "in"
+        },
+        {
+          "start_u": null,
+          "end_u": 40.13889,
+          "start_deg": null,
+          "end_deg": 289,
+          "wrap": false,
+          "direction": "held"
+        },
+        {
+          "start_u": 40.13889,
+          "end_u": 40.55556,
+          "start_deg": 289,
+          "end_deg": 292,
+          "wrap": false,
+          "direction": "out"
+        }
+      ],
+      "amount": null,
+      "confidence": "probable",
+      "alternative": "Only printed numbers. Unnumbered short entry edges are left null. In/out linkage direction not specified."
+    },
+    {
+      "name": "vertical racks lock",
+      "parity": null,
+      "px": [
+        1589,
+        1191,
+        1666,
+        1388
+      ],
+      "actions": [
+        {
+          "start_u": 34.72222,
+          "end_u": 35.13889,
+          "start_deg": 250,
+          "end_deg": 253,
+          "wrap": false,
+          "direction": "in"
+        },
+        {
+          "start_u": 35.13889,
+          "end_u": 39.86111,
+          "start_deg": 253,
+          "end_deg": 287,
+          "wrap": false,
+          "direction": "held"
+        },
+        {
+          "start_u": 39.86111,
+          "end_u": 40.41667,
+          "start_deg": 287,
+          "end_deg": 291,
+          "wrap": false,
+          "direction": "out"
+        }
+      ],
+      "amount": null,
+      "confidence": "probable",
+      "alternative": "Only printed numbers. Unnumbered short entry edges are left null. In/out linkage direction not specified."
+    },
+    {
+      "name": "printing sector lock",
+      "parity": null,
+      "px": [
+        1650,
+        1191,
+        1727,
+        1388
+      ],
+      "actions": [
+        {
+          "start_u": null,
+          "end_u": 35.41667,
+          "start_deg": null,
+          "end_deg": 255,
+          "wrap": false,
+          "direction": "in"
+        },
+        {
+          "start_u": 35.41667,
+          "end_u": 39.58333,
+          "start_deg": 255,
+          "end_deg": 285,
+          "wrap": false,
+          "direction": "held"
+        },
+        {
+          "start_u": 39.58333,
+          "end_u": 40.27778,
+          "start_deg": 285,
+          "end_deg": 290,
+          "wrap": false,
+          "direction": "out"
+        }
+      ],
+      "amount": null,
+      "confidence": "probable",
+      "alternative": "Only printed numbers. Unnumbered short entry edges are left null. In/out linkage direction not specified."
+    },
+    {
+      "name": "small punch lock",
+      "parity": null,
+      "px": [
+        1711,
+        1191,
+        1788,
+        1388
+      ],
+      "actions": [
+        {
+          "start_u": null,
+          "end_u": 35.55556,
+          "start_deg": null,
+          "end_deg": 256,
+          "wrap": false,
+          "direction": "in"
+        },
+        {
+          "start_u": 35.55556,
+          "end_u": 40.0,
+          "start_deg": 256,
+          "end_deg": 288,
+          "wrap": false,
+          "direction": "held"
+        },
+        {
+          "start_u": 40.0,
+          "end_u": 40.55556,
+          "start_deg": 288,
+          "end_deg": 292,
+          "wrap": false,
+          "direction": "out"
+        }
+      ],
+      "amount": null,
+      "confidence": "probable",
+      "alternative": "Only printed numbers. Unnumbered short entry edges are left null. In/out linkage direction not specified."
+    },
+    {
+      "name": "large punch lock",
+      "parity": null,
+      "px": [
+        1833,
+        1191,
+        1910,
+        1388
+      ],
+      "actions": [
+        {
+          "start_u": null,
+          "end_u": 35.55556,
+          "start_deg": null,
+          "end_deg": 256,
+          "wrap": false,
+          "direction": "in"
+        },
+        {
+          "start_u": 35.55556,
+          "end_u": 40.0,
+          "start_deg": 256,
+          "end_deg": 288,
+          "wrap": false,
+          "direction": "held"
+        },
+        {
+          "start_u": 40.0,
+          "end_u": 40.55556,
+          "start_deg": 288,
+          "end_deg": 292,
+          "wrap": false,
+          "direction": "out"
+        }
+      ],
+      "amount": null,
+      "confidence": "probable",
+      "alternative": "Only printed numbers. Unnumbered short entry edges are left null. In/out linkage direction not specified."
+    },
+    {
+      "name": "small punch",
+      "parity": null,
+      "px": [
+        1761,
+        1196,
+        1844,
+        1386
+      ],
+      "actions": [
+        {
+          "start_u": 35.55556,
+          "end_u": 37.77778,
+          "start_deg": 256,
+          "end_deg": 272,
+          "wrap": false,
+          "direction": "down"
+        },
+        {
+          "start_u": 38.33333,
+          "end_u": 40.0,
+          "start_deg": 276,
+          "end_deg": 288,
+          "wrap": false,
+          "direction": "up"
+        }
+      ],
+      "amount": null,
+      "confidence": "unclear",
+      "alternative": "Second start blurred, possibly 275°."
+    },
+    {
+      "name": "large punch",
+      "parity": null,
+      "px": [
+        1890,
+        1196,
+        1962,
+        1386
+      ],
+      "actions": [
+        {
+          "start_u": 35.55556,
+          "end_u": 37.36111,
+          "start_deg": 256,
+          "end_deg": 269,
+          "wrap": false,
+          "direction": "down"
+        },
+        {
+          "start_u": 37.77778,
+          "end_u": 40.0,
+          "start_deg": 272,
+          "end_deg": 288,
+          "wrap": false,
+          "direction": "up"
+        }
+      ],
+      "amount": null,
+      "confidence": "probable",
+      "alternative": "Double arrowheads."
+    },
+    {
+      "name": "sector inking roller",
+      "parity": null,
+      "px": [
+        1950,
+        540,
+        2028,
+        1321
+      ],
+      "actions": [
+        {
+          "start_u": 5.0,
+          "end_u": 30.0,
+          "start_deg": 36,
+          "end_deg": 216,
+          "wrap": false,
+          "direction": "CCW, picks up ink"
+        },
+        {
+          "start_u": 32.77778,
+          "end_u": 35.97222,
+          "start_deg": 236,
+          "end_deg": 259,
+          "wrap": false,
+          "direction": "CW"
+        },
+        {
+          "start_u": 36.11111,
+          "end_u": 36.94444,
+          "start_deg": 260,
+          "end_deg": 266,
+          "wrap": false,
+          "direction": "CCW"
+        }
+      ],
+      "amount": null,
+      "confidence": "unclear",
+      "alternative": "Last arrows small. Rotation from single heads, vertical travel possible."
+    },
+    {
+      "name": "inkpot drive roller",
+      "parity": null,
+      "px": [
+        2015,
+        449,
+        2089,
+        1168
+      ],
+      "actions": [
+        {
+          "start_u": 5.0,
+          "end_u": 30.0,
+          "start_deg": 36,
+          "end_deg": 216,
+          "wrap": false,
+          "direction": "CCW, feed ink"
+        },
+        {
+          "start_u": 30.0,
+          "end_u": 5.0,
+          "start_deg": 216,
+          "end_deg": 36,
+          "wrap": true,
+          "direction": "CW across datum"
+        }
+      ],
+      "amount": null,
+      "confidence": "probable",
+      "alternative": "Line continues through zero, second interval inferred from opposed arrows."
+    },
+    {
+      "name": "paper drum",
+      "parity": null,
+      "px": [
+        2073,
+        448,
+        2150,
+        1543
+      ],
+      "actions": [
+        {
+          "start_u": null,
+          "end_u": 10.41667,
+          "start_deg": null,
+          "end_deg": 75,
+          "wrap": false,
+          "direction": "down / feed paper"
+        },
+        {
+          "start_u": 10.41667,
+          "end_u": 38.61111,
+          "start_deg": 75,
+          "end_deg": 278,
+          "wrap": false,
+          "direction": "rise"
+        },
+        {
+          "start_u": 38.61111,
+          "end_u": 39.02778,
+          "start_deg": 278,
+          "end_deg": 281,
+          "wrap": false,
+          "direction": "print"
+        },
+        {
+          "start_u": 39.02778,
+          "end_u": null,
+          "start_deg": 281,
+          "end_deg": null,
+          "wrap": false,
+          "direction": "drop"
+        }
+      ],
+      "amount": null,
+      "confidence": "unclear",
+      "alternative": "Wrap edges and separate paper feed unclear. Margin notes winding paper by hand."
+    },
+    {
+      "name": "twin bar lever",
+      "parity": null,
+      "px": [
+        2155,
+        1322,
+        2227,
+        1489
+      ],
+      "actions": [
+        {
+          "start_u": 40.83333,
+          "end_u": 42.63889,
+          "start_deg": 294,
+          "end_deg": 307,
+          "wrap": false,
+          "direction": "down arrow"
+        },
+        {
+          "start_u": 43.05556,
+          "end_u": 44.86111,
+          "start_deg": 310,
+          "end_deg": 323,
+          "wrap": false,
+          "direction": "up arrow"
+        }
+      ],
+      "amount": null,
+      "confidence": "probable",
+      "alternative": "Direction glyph, actual linear vs angular stroke unclear."
+    },
+    {
+      "name": "first pattern catch",
+      "parity": null,
+      "px": [
+        2217,
+        1341,
+        2286,
+        1452
+      ],
+      "actions": [
+        {
+          "start_u": 42.08333,
+          "end_u": 42.5,
+          "start_deg": 303,
+          "end_deg": 306,
+          "wrap": false,
+          "direction": "release"
+        },
+        {
+          "start_u": 43.19444,
+          "end_u": 43.61111,
+          "start_deg": 311,
+          "end_deg": 314,
+          "wrap": false,
+          "direction": "engage"
+        }
+      ],
+      "amount": null,
+      "confidence": "probable",
+      "alternative": "Link travel not shown."
+    },
+    {
+      "name": "second pattern catch",
+      "parity": null,
+      "px": [
+        2277,
+        1326,
+        2350,
+        1476
+      ],
+      "actions": [
+        {
+          "start_u": 40.97222,
+          "end_u": 41.38889,
+          "start_deg": 295,
+          "end_deg": 298,
+          "wrap": false,
+          "direction": "engage"
+        },
+        {
+          "start_u": 44.30556,
+          "end_u": 44.72222,
+          "start_deg": 319,
+          "end_deg": 322,
+          "wrap": false,
+          "direction": "release"
+        }
+      ],
+      "amount": null,
+      "confidence": "probable",
+      "alternative": "Link travel not shown."
+    },
+    {
+      "name": "pattern motion and rewind",
+      "parity": null,
+      "px": [
+        2335,
+        438,
+        2479,
+        1577
+      ],
+      "actions": [
+        {
+          "start_u": 44.72222,
+          "end_u": 31.94444,
+          "start_deg": 322,
+          "end_deg": 230,
+          "wrap": true,
+          "direction": "motion, opposing arrow options across datum"
+        },
+        {
+          "start_u": 31.94444,
+          "end_u": 33.05556,
+          "start_deg": 230,
+          "end_deg": 238,
+          "wrap": false,
+          "direction": "stop and short reversal?"
+        },
+        {
+          "start_u": 42.5,
+          "end_u": 43.05556,
+          "start_deg": 306,
+          "end_deg": 310,
+          "wrap": false,
+          "direction": "max start marks"
+        },
+        {
+          "start_u": 42.63889,
+          "end_u": 44.86111,
+          "start_deg": 307,
+          "end_deg": 323,
+          "wrap": false,
+          "direction": "lost motion"
+        },
+        {
+          "start_u": 44.86111,
+          "end_u": 31.94444,
+          "start_deg": 323,
+          "end_deg": 230,
+          "wrap": true,
+          "direction": "rewind option across datum"
+        }
+      ],
+      "amount": null,
+      "confidence": "unclear",
+      "alternative": "Separate C to C and L to L settings. Dashed, variable limits. Do not drive as simultaneous motions."
+    },
+    {
+      "name": "table clutch",
+      "parity": null,
+      "px": [
+        2458,
+        1132,
+        2538,
+        1420
+      ],
+      "actions": [
+        {
+          "start_u": null,
+          "end_u": 31.94444,
+          "start_deg": null,
+          "end_deg": 230,
+          "wrap": false,
+          "direction": "out by mark"
+        },
+        {
+          "start_u": 41.80556,
+          "end_u": 42.63889,
+          "start_deg": 301,
+          "end_deg": 307,
+          "wrap": false,
+          "direction": "in"
+        }
+      ],
+      "amount": null,
+      "confidence": "probable",
+      "alternative": "230° may only be state."
+    },
+    {
+      "name": "clutch incline",
+      "parity": null,
+      "px": [
+        2522,
+        1364,
+        2592,
+        1468
+      ],
+      "actions": [
+        {
+          "start_u": 42.63889,
+          "end_u": null,
+          "start_deg": 307,
+          "end_deg": null,
+          "wrap": false,
+          "direction": "weight falls"
+        }
+      ],
+      "amount": null,
+      "confidence": "probable",
+      "alternative": "Start only."
+    },
+    {
+      "name": "drive arm",
+      "parity": null,
+      "px": [
+        2586,
+        1480,
+        2675,
+        1565
+      ],
+      "actions": [
+        {
+          "start_u": null,
+          "end_u": 48.61111,
+          "start_deg": null,
+          "end_deg": 350,
+          "wrap": false,
+          "direction": "up arrow, stop engine"
+        }
+      ],
+      "amount": null,
+      "confidence": "probable",
+      "alternative": "Conditional stop annotation."
+    }
+  ],
+  "seventh_M": {
+    "parity": "odd",
+    "name": "seventh difference lock only",
+    "symbol": "seventh diff. lock",
+    "ref": "pp184–187",
+    "direction": "lower and slide in, lift and slide out",
+    "amount": null,
+    "episodes": [
+      {
+        "in": {
+          "start_u": 9.16667,
+          "end_u": 9.72222,
+          "start_deg": 66,
+          "end_deg": 70,
+          "wrap": false
+        },
+        "held": {
+          "start_u": 9.72222,
+          "end_u": 15.27778,
+          "start_deg": 70,
+          "end_deg": 110,
+          "wrap": false
+        },
+        "out": {
+          "start_u": 15.27778,
+          "end_u": 15.83333,
+          "start_deg": 110,
+          "end_deg": 114,
+          "wrap": false
+        },
+        "px": [
+          [
+            1453,
+            650,
+            1529,
+            832
+          ]
+        ]
+      },
+      {
+        "in": {
+          "start_u": 24.16667,
+          "end_u": 24.72222,
+          "start_deg": 174,
+          "end_deg": 178,
+          "wrap": false
+        },
+        "held": {
+          "start_u": 24.72222,
+          "end_u": 0.41667,
+          "start_deg": 178,
+          "end_deg": 3,
+          "wrap": true
+        },
+        "out": {
+          "start_u": 0.41667,
+          "end_u": 0.97222,
+          "start_deg": 3,
+          "end_deg": 7,
+          "wrap": false
+        },
+        "px": [
+          [
+            1453,
+            978,
+            1533,
+            1577
+          ],
+          [
+            1453,
+            443,
+            1532,
+            510
+          ]
+        ]
+      }
+    ],
+    "confidence": "probable",
+    "alternative": "Hold is continuous across 35 and 50. No distinct second-half corrections for this column. Endpoints also supported by the ordinary odd lock."
+  },
+  "uncertain_F": [
+    {
+      "parity": "odd",
+      "column": 13,
+      "symbol": "W",
+      "name": "unwarning (warning) axis",
+      "A171": "W",
+      "start_u": 36,
+      "end_u": 50,
+      "start_deg": 259.2,
+      "end_deg": 360.0,
+      "wrap": false,
+      "px": [
+        2630,
+        3485,
+        2696,
+        4535
+      ],
+      "mark": "very pale dashed ↓ with head",
+      "confidence": "unclear",
+      "amount": null,
+      "alternative": "Possible rubbed-out predecessor to col 14, show-through or a literal W motion. No corresponding visible W stroke in col 5 or M. Excluded from the positive motion count."
+    }
+  ],
+  "setup_F": {
+    "px": [
+      3960,
+      2860,
+      7250,
+      4548
+    ],
+    "note": "Setup passage, partly crossed. Stop at 50, zero wheels, turn to 20 to set odds and to 45 to set evens, then five more to 50. Matches M hand-set markers. Not additional automatic strokes.",
+    "hand_set_u": [
+      20,
+      45
+    ],
+    "hand_set_deg": [
+      144,
+      324
+    ]
+  },
+  "annotations_M": {
+    "hand_set_deg": [
+      144,
+      324
+    ],
+    "px": [
+      [
+        1150,
+        854,
+        1234,
+        945
+      ],
+      [
+        664,
+        1426,
+        740,
+        1504
+      ]
+    ],
+    "pan_change_deg": [
+      240,
+      350
+    ],
+    "margin_px": [
+      2646,
+      473,
+      2844,
+      1564
+    ]
+  },
+  "overlap_segments": {
+    "F": [
+      {
+        "start_u": 0.0,
+        "end_u": 1.0,
+        "start_deg": 0,
+        "end_deg": 7.2,
+        "wrap": false,
+        "duration_deg": 7.2,
+        "duration_u": 1.0,
+        "simultaneous_envelopes": [
+          "1a1",
+          "1a2",
+          "1b1",
+          "1b2",
+          "1b3",
+          "1c5",
+          "1c6",
+          "LE50 state span",
+          "LO50 state span"
+        ]
+      },
+      {
+        "start_u": 1.0,
+        "end_u": 10.0,
+        "start_deg": 7.2,
+        "end_deg": 72.0,
+        "wrap": false,
+        "duration_deg": 64.8,
+        "duration_u": 9.0,
+        "simultaneous_envelopes": [
+          "1d",
+          "1e",
+          "1f",
+          "1g",
+          "1h",
+          "1i"
+        ]
+      },
+      {
+        "start_u": 10.0,
+        "end_u": 11.0,
+        "start_deg": 72.0,
+        "end_deg": 79.2,
+        "wrap": false,
+        "duration_deg": 7.2,
+        "duration_u": 1.0,
+        "simultaneous_envelopes": [
+          "1j1",
+          "1j2",
+          "1j3",
+          "1k5",
+          "1k6",
+          "LE10 state span",
+          "LO10 state span"
+        ]
+      },
+      {
+        "start_u": 11.0,
+        "end_u": 16.0,
+        "start_deg": 79.2,
+        "end_deg": 115.2,
+        "wrap": false,
+        "duration_deg": 36.0,
+        "duration_u": 5.0,
+        "simultaneous_envelopes": [
+          "1le",
+          "1lo",
+          "1m",
+          "1n",
+          "LO10 state span"
+        ]
+      },
+      {
+        "start_u": 16.0,
+        "end_u": 20.0,
+        "start_deg": 115.2,
+        "end_deg": 144.0,
+        "wrap": false,
+        "duration_deg": 28.8,
+        "duration_u": 4.0,
+        "simultaneous_envelopes": [
+          "1le",
+          "1lo",
+          "1m",
+          "1n",
+          "1o",
+          "1p",
+          "1q",
+          "1r",
+          "1s5",
+          "1s6"
+        ]
+      },
+      {
+        "start_u": 20.0,
+        "end_u": 20.5,
+        "start_deg": 144.0,
+        "end_deg": 147.6,
+        "wrap": false,
+        "duration_deg": 3.6,
+        "duration_u": 0.5,
+        "simultaneous_envelopes": [
+          "1le",
+          "1lo",
+          "1m",
+          "1n",
+          "1o",
+          "1p",
+          "1q",
+          "1r"
+        ]
+      },
+      {
+        "start_u": 20.5,
+        "end_u": 24.5,
+        "start_deg": 147.6,
+        "end_deg": 176.4,
+        "wrap": false,
+        "duration_deg": 28.8,
+        "duration_u": 4.0,
+        "simultaneous_envelopes": [
+          "1le",
+          "1lo",
+          "1m",
+          "1n",
+          "1o",
+          "1p",
+          "1q",
+          "1r",
+          "1t5",
+          "1t6"
+        ]
+      },
+      {
+        "start_u": 24.5,
+        "end_u": 25.0,
+        "start_deg": 176.4,
+        "end_deg": 180,
+        "wrap": false,
+        "duration_deg": 3.6,
+        "duration_u": 0.5,
+        "simultaneous_envelopes": [
+          "1le",
+          "1lo",
+          "1m",
+          "1n",
+          "1o",
+          "1p",
+          "1q",
+          "1r"
+        ]
+      },
+      {
+        "start_u": 25.0,
+        "end_u": 26.0,
+        "start_deg": 180,
+        "end_deg": 187.2,
+        "wrap": false,
+        "duration_deg": 7.2,
+        "duration_u": 1.0,
+        "simultaneous_envelopes": [
+          "2a1",
+          "2a2",
+          "2b1",
+          "2b2",
+          "2b3",
+          "2c5",
+          "2c6",
+          "LE25 state span",
+          "LO25 state span"
+        ]
+      },
+      {
+        "start_u": 26.0,
+        "end_u": 35.0,
+        "start_deg": 187.2,
+        "end_deg": 252.0,
+        "wrap": false,
+        "duration_deg": 64.8,
+        "duration_u": 9.0,
+        "simultaneous_envelopes": [
+          "2d",
+          "2e",
+          "2f",
+          "2g",
+          "2h",
+          "2i"
+        ]
+      },
+      {
+        "start_u": 35.0,
+        "end_u": 36.0,
+        "start_deg": 252.0,
+        "end_deg": 259.2,
+        "wrap": false,
+        "duration_deg": 7.2,
+        "duration_u": 1.0,
+        "simultaneous_envelopes": [
+          "2j1",
+          "2j2",
+          "2j3",
+          "2k5",
+          "2k6",
+          "LE35 state span",
+          "LO35 state span"
+        ]
+      },
+      {
+        "start_u": 36.0,
+        "end_u": 41.0,
+        "start_deg": 259.2,
+        "end_deg": 295.2,
+        "wrap": false,
+        "duration_deg": 36.0,
+        "duration_u": 5.0,
+        "simultaneous_envelopes": [
+          "2lo",
+          "2le",
+          "2m",
+          "2n",
+          "LE35 state span"
+        ]
+      },
+      {
+        "start_u": 41.0,
+        "end_u": 44.75,
+        "start_deg": 295.2,
+        "end_deg": 322.2,
+        "wrap": false,
+        "duration_deg": 27.0,
+        "duration_u": 3.75,
+        "simultaneous_envelopes": [
+          "2lo",
+          "2le",
+          "2m",
+          "2n",
+          "2o",
+          "2p",
+          "2q",
+          "2r",
+          "2s5",
+          "2s6"
+        ]
+      },
+      {
+        "start_u": 44.75,
+        "end_u": 45.25,
+        "start_deg": 322.2,
+        "end_deg": 325.8,
+        "wrap": false,
+        "duration_deg": 3.6,
+        "duration_u": 0.5,
+        "simultaneous_envelopes": [
+          "2lo",
+          "2le",
+          "2m",
+          "2n",
+          "2o",
+          "2p",
+          "2q",
+          "2r"
+        ]
+      },
+      {
+        "start_u": 45.25,
+        "end_u": 49.25,
+        "start_deg": 325.8,
+        "end_deg": 354.6,
+        "wrap": false,
+        "duration_deg": 28.8,
+        "duration_u": 4.0,
+        "simultaneous_envelopes": [
+          "2lo",
+          "2le",
+          "2m",
+          "2n",
+          "2o",
+          "2p",
+          "2q",
+          "2r",
+          "2t5",
+          "2t6"
+        ]
+      },
+      {
+        "start_u": 49.25,
+        "end_u": 50.0,
+        "start_deg": 354.6,
+        "end_deg": 360,
+        "wrap": false,
+        "duration_deg": 5.4,
+        "duration_u": 0.75,
+        "simultaneous_envelopes": [
+          "2lo",
+          "2le",
+          "2m",
+          "2n",
+          "2o",
+          "2p",
+          "2q",
+          "2r"
+        ]
+      }
+    ],
+    "M": [
+      {
+        "start_u": 0.0,
+        "end_u": 0.27778,
+        "start_deg": 0,
+        "end_deg": 2,
+        "wrap": false,
+        "duration_deg": 2,
+        "duration_u": 0.27778,
+        "simultaneous_envelopes": [
+          "1a1",
+          "1a2",
+          "1b1",
+          "1b2",
+          "1b3",
+          "1c5",
+          "1c6",
+          "LE50 held",
+          "LO50 held"
+        ]
+      },
+      {
+        "start_u": 0.27778,
+        "end_u": 0.41667,
+        "start_deg": 2,
+        "end_deg": 3,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "1a1",
+          "1a2",
+          "1b1",
+          "1b2",
+          "1b3",
+          "1c5",
+          "1c6",
+          "LE50 out",
+          "LO50 held"
+        ]
+      },
+      {
+        "start_u": 0.41667,
+        "end_u": 0.69444,
+        "start_deg": 3,
+        "end_deg": 5,
+        "wrap": false,
+        "duration_deg": 2,
+        "duration_u": 0.27778,
+        "simultaneous_envelopes": [
+          "1b1",
+          "1b2",
+          "1b3",
+          "1c5",
+          "1c6",
+          "LE50 out",
+          "LO50 out"
+        ]
+      },
+      {
+        "start_u": 0.69444,
+        "end_u": 0.83333,
+        "start_deg": 5,
+        "end_deg": 6,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "LE50 out",
+          "LO50 out"
+        ]
+      },
+      {
+        "start_u": 0.83333,
+        "end_u": 0.97222,
+        "start_deg": 6,
+        "end_deg": 7,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "1d",
+          "1e",
+          "1f",
+          "1g",
+          "1h",
+          "1i",
+          "LO50 out"
+        ]
+      },
+      {
+        "start_u": 0.97222,
+        "end_u": 9.16667,
+        "start_deg": 7,
+        "end_deg": 66,
+        "wrap": false,
+        "duration_deg": 59,
+        "duration_u": 8.19444,
+        "simultaneous_envelopes": [
+          "1d",
+          "1e",
+          "1f",
+          "1g",
+          "1h",
+          "1i"
+        ]
+      },
+      {
+        "start_u": 9.16667,
+        "end_u": 9.30556,
+        "start_deg": 66,
+        "end_deg": 67,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "1i",
+          "LO10 in"
+        ]
+      },
+      {
+        "start_u": 9.30556,
+        "end_u": 9.44444,
+        "start_deg": 67,
+        "end_deg": 68,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "1k5",
+          "1k6",
+          "LE10 in",
+          "LO10 in"
+        ]
+      },
+      {
+        "start_u": 9.44444,
+        "end_u": 9.72222,
+        "start_deg": 68,
+        "end_deg": 70,
+        "wrap": false,
+        "duration_deg": 2,
+        "duration_u": 0.27778,
+        "simultaneous_envelopes": [
+          "1j1",
+          "1j2",
+          "1j3",
+          "1k5",
+          "1k6",
+          "LE10 in",
+          "LO10 in"
+        ]
+      },
+      {
+        "start_u": 9.72222,
+        "end_u": 9.86111,
+        "start_deg": 70,
+        "end_deg": 71,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "1j1",
+          "1j2",
+          "1j3",
+          "1k5",
+          "1k6",
+          "LE10 in",
+          "LO10 held"
+        ]
+      },
+      {
+        "start_u": 9.86111,
+        "end_u": 10.27778,
+        "start_deg": 71,
+        "end_deg": 74,
+        "wrap": false,
+        "duration_deg": 3,
+        "duration_u": 0.41667,
+        "simultaneous_envelopes": [
+          "1j1",
+          "1j2",
+          "1j3",
+          "1k5",
+          "1k6",
+          "LE10 held",
+          "LO10 held"
+        ]
+      },
+      {
+        "start_u": 10.27778,
+        "end_u": 10.41667,
+        "start_deg": 74,
+        "end_deg": 75,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "1j1",
+          "1j2",
+          "1j3",
+          "1k5",
+          "1k6",
+          "1le",
+          "1lo",
+          "LE10 out",
+          "LO10 held"
+        ]
+      },
+      {
+        "start_u": 10.41667,
+        "end_u": 10.83333,
+        "start_deg": 75,
+        "end_deg": 78,
+        "wrap": false,
+        "duration_deg": 3,
+        "duration_u": 0.41667,
+        "simultaneous_envelopes": [
+          "1le",
+          "1lo",
+          "LE10 out",
+          "LO10 held"
+        ]
+      },
+      {
+        "start_u": 10.83333,
+        "end_u": 11.25,
+        "start_deg": 78,
+        "end_deg": 81,
+        "wrap": false,
+        "duration_deg": 3,
+        "duration_u": 0.41667,
+        "simultaneous_envelopes": [
+          "1le",
+          "1lo",
+          "LO10 held"
+        ]
+      },
+      {
+        "start_u": 11.25,
+        "end_u": 15.27778,
+        "start_deg": 81,
+        "end_deg": 110,
+        "wrap": false,
+        "duration_deg": 29,
+        "duration_u": 4.02778,
+        "simultaneous_envelopes": [
+          "1le",
+          "1lo",
+          "1m",
+          "1n",
+          "LO10 held"
+        ]
+      },
+      {
+        "start_u": 15.27778,
+        "end_u": 15.83333,
+        "start_deg": 110,
+        "end_deg": 114,
+        "wrap": false,
+        "duration_deg": 4,
+        "duration_u": 0.55556,
+        "simultaneous_envelopes": [
+          "1le",
+          "1lo",
+          "1m",
+          "1n",
+          "LO10 out"
+        ]
+      },
+      {
+        "start_u": 15.83333,
+        "end_u": 19.72222,
+        "start_deg": 114,
+        "end_deg": 142,
+        "wrap": false,
+        "duration_deg": 28,
+        "duration_u": 3.88889,
+        "simultaneous_envelopes": [
+          "1le",
+          "1lo",
+          "1m",
+          "1n",
+          "1o",
+          "1p",
+          "1q",
+          "1r",
+          "1s5",
+          "1s6"
+        ]
+      },
+      {
+        "start_u": 19.72222,
+        "end_u": 20.27778,
+        "start_deg": 142,
+        "end_deg": 146,
+        "wrap": false,
+        "duration_deg": 4,
+        "duration_u": 0.55556,
+        "simultaneous_envelopes": [
+          "1le",
+          "1lo",
+          "1m",
+          "1n",
+          "1o",
+          "1p",
+          "1q",
+          "1r"
+        ]
+      },
+      {
+        "start_u": 20.27778,
+        "end_u": 23.33333,
+        "start_deg": 146,
+        "end_deg": 168,
+        "wrap": false,
+        "duration_deg": 22,
+        "duration_u": 3.05556,
+        "simultaneous_envelopes": [
+          "1le",
+          "1lo",
+          "1m",
+          "1n",
+          "1o",
+          "1p",
+          "1q",
+          "1r",
+          "1t5",
+          "1t6"
+        ]
+      },
+      {
+        "start_u": 23.33333,
+        "end_u": 24.16667,
+        "start_deg": 168,
+        "end_deg": 174,
+        "wrap": false,
+        "duration_deg": 6,
+        "duration_u": 0.83333,
+        "simultaneous_envelopes": [
+          "1le",
+          "1lo",
+          "1o",
+          "1p",
+          "1q",
+          "1r",
+          "1t5",
+          "1t6"
+        ]
+      },
+      {
+        "start_u": 24.16667,
+        "end_u": 24.30556,
+        "start_deg": 174,
+        "end_deg": 175,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "1le",
+          "1lo",
+          "LO25 in"
+        ]
+      },
+      {
+        "start_u": 24.30556,
+        "end_u": 24.44444,
+        "start_deg": 175,
+        "end_deg": 176,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "1le",
+          "1lo",
+          "LE25 in",
+          "LO25 in"
+        ]
+      },
+      {
+        "start_u": 24.44444,
+        "end_u": 24.58333,
+        "start_deg": 176,
+        "end_deg": 177,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "1le",
+          "1lo",
+          "2a1",
+          "2a2",
+          "LE25 in",
+          "LO25 in"
+        ]
+      },
+      {
+        "start_u": 24.58333,
+        "end_u": 24.72222,
+        "start_deg": 177,
+        "end_deg": 178,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "1le",
+          "1lo",
+          "2a1",
+          "2a2",
+          "2b1",
+          "2b2",
+          "2b3",
+          "2c5",
+          "2c6",
+          "LE25 in",
+          "LO25 in"
+        ]
+      },
+      {
+        "start_u": 24.72222,
+        "end_u": 24.86111,
+        "start_deg": 178,
+        "end_deg": 179,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "2a1",
+          "2a2",
+          "2b1",
+          "2b2",
+          "2b3",
+          "2c5",
+          "2c6",
+          "LE25 in",
+          "LO25 held"
+        ]
+      },
+      {
+        "start_u": 24.86111,
+        "end_u": 25.0,
+        "start_deg": 179,
+        "end_deg": 180,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "2a1",
+          "2a2",
+          "2b1",
+          "2b2",
+          "2b3",
+          "2c5",
+          "2c6",
+          "LE25 held",
+          "LO25 held"
+        ]
+      },
+      {
+        "start_u": 25.0,
+        "end_u": 25.27778,
+        "start_deg": 180,
+        "end_deg": 182,
+        "wrap": false,
+        "duration_deg": 2,
+        "duration_u": 0.27778,
+        "simultaneous_envelopes": [
+          "2a1",
+          "2a2",
+          "2b1",
+          "2b2",
+          "2b3",
+          "2c5",
+          "2c6",
+          "LE25 held",
+          "LO25 held"
+        ]
+      },
+      {
+        "start_u": 25.27778,
+        "end_u": 25.41667,
+        "start_deg": 182,
+        "end_deg": 183,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "2a1",
+          "2a2",
+          "2b1",
+          "2b2",
+          "2b3",
+          "2c5",
+          "2c6",
+          "LE25 out",
+          "LO25 held"
+        ]
+      },
+      {
+        "start_u": 25.41667,
+        "end_u": 25.69444,
+        "start_deg": 183,
+        "end_deg": 185,
+        "wrap": false,
+        "duration_deg": 2,
+        "duration_u": 0.27778,
+        "simultaneous_envelopes": [
+          "2b1",
+          "2b2",
+          "2b3",
+          "2c5",
+          "2c6",
+          "LE25 out",
+          "LO25 out"
+        ]
+      },
+      {
+        "start_u": 25.69444,
+        "end_u": 25.83333,
+        "start_deg": 185,
+        "end_deg": 186,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "LE25 out",
+          "LO25 out"
+        ]
+      },
+      {
+        "start_u": 25.83333,
+        "end_u": 25.97222,
+        "start_deg": 186,
+        "end_deg": 187,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "2d",
+          "2e",
+          "2f",
+          "2g",
+          "2h",
+          "2i",
+          "LO25 out"
+        ]
+      },
+      {
+        "start_u": 25.97222,
+        "end_u": 34.16667,
+        "start_deg": 187,
+        "end_deg": 246,
+        "wrap": false,
+        "duration_deg": 59,
+        "duration_u": 8.19444,
+        "simultaneous_envelopes": [
+          "2d",
+          "2e",
+          "2f",
+          "2g",
+          "2h",
+          "2i"
+        ]
+      },
+      {
+        "start_u": 34.16667,
+        "end_u": 34.30556,
+        "start_deg": 246,
+        "end_deg": 247,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "2i",
+          "LO35 in"
+        ]
+      },
+      {
+        "start_u": 34.30556,
+        "end_u": 34.44444,
+        "start_deg": 247,
+        "end_deg": 248,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "2k5",
+          "2k6",
+          "LE35 in",
+          "LO35 in"
+        ]
+      },
+      {
+        "start_u": 34.44444,
+        "end_u": 34.72222,
+        "start_deg": 248,
+        "end_deg": 250,
+        "wrap": false,
+        "duration_deg": 2,
+        "duration_u": 0.27778,
+        "simultaneous_envelopes": [
+          "2j1",
+          "2j2",
+          "2j3",
+          "2k5",
+          "2k6",
+          "LE35 in",
+          "LO35 in"
+        ]
+      },
+      {
+        "start_u": 34.72222,
+        "end_u": 34.86111,
+        "start_deg": 250,
+        "end_deg": 251,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "2j1",
+          "2j2",
+          "2j3",
+          "2k5",
+          "2k6",
+          "LE35 in",
+          "LO35 held"
+        ]
+      },
+      {
+        "start_u": 34.86111,
+        "end_u": 35.27778,
+        "start_deg": 251,
+        "end_deg": 254,
+        "wrap": false,
+        "duration_deg": 3,
+        "duration_u": 0.41667,
+        "simultaneous_envelopes": [
+          "2j1",
+          "2j2",
+          "2j3",
+          "2k5",
+          "2k6",
+          "LE35 held",
+          "LO35 held"
+        ]
+      },
+      {
+        "start_u": 35.27778,
+        "end_u": 35.41667,
+        "start_deg": 254,
+        "end_deg": 255,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "2j1",
+          "2j2",
+          "2j3",
+          "2k5",
+          "2k6",
+          "2lo",
+          "2le",
+          "LE35 held",
+          "LO35 held"
+        ]
+      },
+      {
+        "start_u": 35.41667,
+        "end_u": 35.97222,
+        "start_deg": 255,
+        "end_deg": 259,
+        "wrap": false,
+        "duration_deg": 4,
+        "duration_u": 0.55556,
+        "simultaneous_envelopes": [
+          "2lo",
+          "2le",
+          "LE35 held",
+          "LO35 out"
+        ]
+      },
+      {
+        "start_u": 35.97222,
+        "end_u": 36.25,
+        "start_deg": 259,
+        "end_deg": 261,
+        "wrap": false,
+        "duration_deg": 2,
+        "duration_u": 0.27778,
+        "simultaneous_envelopes": [
+          "2lo",
+          "2le",
+          "LE35 held"
+        ]
+      },
+      {
+        "start_u": 36.25,
+        "end_u": 40.13889,
+        "start_deg": 261,
+        "end_deg": 289,
+        "wrap": false,
+        "duration_deg": 28,
+        "duration_u": 3.88889,
+        "simultaneous_envelopes": [
+          "2lo",
+          "2le",
+          "2m",
+          "2n",
+          "LE35 held"
+        ]
+      },
+      {
+        "start_u": 40.13889,
+        "end_u": 40.69444,
+        "start_deg": 289,
+        "end_deg": 293,
+        "wrap": false,
+        "duration_deg": 4,
+        "duration_u": 0.55556,
+        "simultaneous_envelopes": [
+          "2lo",
+          "2le",
+          "2m",
+          "2n",
+          "LE35 out"
+        ]
+      },
+      {
+        "start_u": 40.69444,
+        "end_u": 40.83333,
+        "start_deg": 293,
+        "end_deg": 294,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "2lo",
+          "2le",
+          "2m",
+          "2n"
+        ]
+      },
+      {
+        "start_u": 40.83333,
+        "end_u": 44.72222,
+        "start_deg": 294,
+        "end_deg": 322,
+        "wrap": false,
+        "duration_deg": 28,
+        "duration_u": 3.88889,
+        "simultaneous_envelopes": [
+          "2lo",
+          "2le",
+          "2m",
+          "2n",
+          "2o",
+          "2p",
+          "2q",
+          "2r",
+          "2s5",
+          "2s6"
+        ]
+      },
+      {
+        "start_u": 44.72222,
+        "end_u": 45.27778,
+        "start_deg": 322,
+        "end_deg": 326,
+        "wrap": false,
+        "duration_deg": 4,
+        "duration_u": 0.55556,
+        "simultaneous_envelopes": [
+          "2lo",
+          "2le",
+          "2m",
+          "2n",
+          "2o",
+          "2p",
+          "2q",
+          "2r"
+        ]
+      },
+      {
+        "start_u": 45.27778,
+        "end_u": 48.33333,
+        "start_deg": 326,
+        "end_deg": 348,
+        "wrap": false,
+        "duration_deg": 22,
+        "duration_u": 3.05556,
+        "simultaneous_envelopes": [
+          "2lo",
+          "2le",
+          "2m",
+          "2n",
+          "2o",
+          "2p",
+          "2q",
+          "2r",
+          "2t5",
+          "2t6"
+        ]
+      },
+      {
+        "start_u": 48.33333,
+        "end_u": 49.16667,
+        "start_deg": 348,
+        "end_deg": 354,
+        "wrap": false,
+        "duration_deg": 6,
+        "duration_u": 0.83333,
+        "simultaneous_envelopes": [
+          "2lo",
+          "2le",
+          "2o",
+          "2p",
+          "2q",
+          "2r",
+          "2t5",
+          "2t6"
+        ]
+      },
+      {
+        "start_u": 49.16667,
+        "end_u": 49.30556,
+        "start_deg": 354,
+        "end_deg": 355,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "2lo",
+          "2le",
+          "LO50 in"
+        ]
+      },
+      {
+        "start_u": 49.30556,
+        "end_u": 49.44444,
+        "start_deg": 355,
+        "end_deg": 356,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "2lo",
+          "2le",
+          "LE50 in",
+          "LO50 in"
+        ]
+      },
+      {
+        "start_u": 49.44444,
+        "end_u": 49.58333,
+        "start_deg": 356,
+        "end_deg": 357,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "1a1",
+          "1a2",
+          "2lo",
+          "2le",
+          "LE50 in",
+          "LO50 in"
+        ]
+      },
+      {
+        "start_u": 49.58333,
+        "end_u": 49.72222,
+        "start_deg": 357,
+        "end_deg": 358,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "1a1",
+          "1a2",
+          "1b1",
+          "1b2",
+          "1b3",
+          "1c5",
+          "1c6",
+          "2lo",
+          "2le",
+          "LE50 in",
+          "LO50 in"
+        ]
+      },
+      {
+        "start_u": 49.72222,
+        "end_u": 49.86111,
+        "start_deg": 358,
+        "end_deg": 359,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "1a1",
+          "1a2",
+          "1b1",
+          "1b2",
+          "1b3",
+          "1c5",
+          "1c6",
+          "LE50 in",
+          "LO50 held"
+        ]
+      },
+      {
+        "start_u": 49.86111,
+        "end_u": 50.0,
+        "start_deg": 359,
+        "end_deg": 360,
+        "wrap": false,
+        "duration_deg": 1,
+        "duration_u": 0.13889,
+        "simultaneous_envelopes": [
+          "1a1",
+          "1a2",
+          "1b1",
+          "1b2",
+          "1b3",
+          "1c5",
+          "1c6",
+          "LE50 held",
+          "LO50 held"
+        ]
+      }
+    ]
+  },
+  "overlap_scope": "Full-cycle piecewise intersection of main calculation envelopes, including ordinary locks, excluding seventh override, output, marginalia and disputed W. Conditional envelopes are permissions, not compulsory contacts.",
+  "carry_comparison": {
+    "F_nominal_u": [
+      [
+        11,
+        25
+      ],
+      [
+        36,
+        50
+      ]
+    ],
+    "F_cap_to_bar_u": [
+      [
+        10.48,
+        10.94
+      ],
+      [
+        35.25,
+        35.8
+      ]
+    ],
+    "p163_u": [
+      [
+        10,
+        25
+      ],
+      [
+        35,
+        50
+      ]
+    ],
+    "M_shaft_deg": [
+      [
+        74,
+        178
+      ],
+      [
+        254,
+        358
+      ]
+    ],
+    "M_contacts_deg": [
+      [
+        81,
+        168
+      ],
+      [
+        261,
+        348
+      ]
+    ],
+    "p42_rotations_per_burst": 2,
+    "p165_stationary_deg_between_bursts": 76,
+    "M_contact_vs_shaft_deg": {
+      "lead": 7,
+      "tail": 10
+    },
+    "note": "Shaft speed profile and individual arm phase at engagement are not specified by these envelopes."
+  },
+  "small_marks_F": [
+    {
+      "px": [
+        2451,
+        876,
+        2529,
+        939
+      ],
+      "reading": "3/4 ? over reversed F near the opening",
+      "confidence": "unclear"
+    },
+    {
+      "px": [
+        2426,
+        1970,
+        2521,
+        2041
+      ],
+      "reading": "3/4 ? over reversed F near reset-side release",
+      "confidence": "unclear"
+    },
+    {
+      "px": [
+        1300,
+        4142,
+        1405,
+        4244
+      ],
+      "reading": "circled 2/3 ? by 5) and return arrow",
+      "confidence": "unclear"
+    }
+  ],
+  "small_marks_note": "No unit specified. Possible fractional timing notes. Do not assign them to a lock, angle or displacement. Parenthesised numbers next to arrows are retained separately as possible cross references."
+}

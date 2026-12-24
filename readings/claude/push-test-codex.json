@@ -1,0 +1,7 @@
+{
+ "lever_after_warning": 4.899999999999991,
+ "warning_starts_at_wheel_deg": 8.8,
+ "unwarned_after_arm": 0.0,
+ "warned_after_arm": 16.890000000000114,
+ "upper_wheel_deg": 8.919999999999899
+}

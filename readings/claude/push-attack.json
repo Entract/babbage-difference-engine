@@ -1,0 +1,39 @@
+{
+ "first_contact_wheel_deg_before_zero": 9.0,
+ "lever_already_pushed_at_digit_9": 0.1,
+ "clockwise_wheel": {
+  "stops_or_overpushes_at": null,
+  "lever": 4.799999999999991
+ },
+ "old_mistake_gap_as_arm": {
+  "unwarned": 16.8,
+  "warned": 16.79
+ },
+ "shift_mm": {
+  "+0.0,+0.0": [
+   4.8,
+   16.94,
+   9.04
+  ],
+  "+0.3,+0.0": [
+   5.0,
+   16.74,
+   8.56
+  ],
+  "-0.3,+0.0": [
+   4.6,
+   17.14,
+   9.52
+  ],
+  "+0.0,+0.3": [
+   5.1,
+   16.74,
+   8.92
+  ],
+  "+0.0,-0.3": [
+   4.5,
+   17.09,
+   9.16
+  ]
+ }
+}

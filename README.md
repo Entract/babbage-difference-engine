@@ -22,9 +22,10 @@ If you know this engine and see something wrong, please open an issue.
 |---|---|
 | `site/` | The web pages, the engine they run and its tests. There's nothing to build |
 | `site/*.json` | The traced shapes, their heights and their timing |
+| `readings/` | How two AI models measured the drawings: their notes, outlines and scripts, each made on its own, and a comparison |
 | [`model/difference-engine-no-2.glb`](model/difference-engine-no-2.glb) | The whole engine as one 3D file, 17 MB, in metres, with named parts. For Blender and other 3D programs. It doesn't move |
 
-The recorded narration isn't included. Without it, the story shows its words as captions.
+The recorded narration isn't included. Without it, the story shows its words as captions. Pictures that show pieces of the museum's scans are left out too, so some links in the notes lead nowhere. The scripts that measure the drawings need the scans from the museum's [collection site](https://collection.sciencemuseumgroup.org.uk/).
 
 ## Run it on your computer
 
@@ -48,7 +49,7 @@ node columns_test.mjs 0/8          # up to eight columns of 31 figures, against 
 
 `blind.py` is a second engine, written separately. It knows nothing of digits or carrying, only that two solids can't share a space. `blind.py`, `overlap_check.py` and `tracing_error.py` need `numpy` and `shapely`.
 
-Some comments mention files under `plan/`. Those are working notes and aren't included.
+The notes and comments use the folder names of the original project: `artifacts/de2-clean/web` is `site/` here, and `plan/sources/de2/clean` is `readings/`. Other files they mention under `plan/` aren't included.
 
 ## Who made it
 
@@ -57,7 +58,7 @@ Built with Claude Opus 5.6 at medium effort, in Claude Code, and checked with th
 ## Licences
 
 - **Code** (`.js`, `.mjs`, `.py`, `.html`, `.css`): [MIT](LICENSE).
-- **The 3D model, the traced shapes (`site/*.json`) and the picture above:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), like the scans they were measured from. You can share and change them if you give credit, don't sell them and keep the same licence. The full text is in [LICENSE-CC-BY-NC-SA-4.0.txt](LICENSE-CC-BY-NC-SA-4.0.txt).
+- **The 3D model, the traced shapes (`site/*.json`), the notes and outlines in `readings/`, and the picture above:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), like the scans they were measured from. You can share and change them if you give credit, don't sell them and keep the same licence. The full text is in [LICENSE-CC-BY-NC-SA-4.0.txt](LICENSE-CC-BY-NC-SA-4.0.txt).
 - **Third-party files:** three.js in `site/vendor/` is MIT, and the Besley typeface in `site/fonts/` is under the SIL Open Font License.
 
 **Credit:** drawings by Charles Babbage, from the Science Museum Group's Babbage archive. Images © The Board of Trustees of the Science Museum, CC BY-NC-SA 4.0. History, timing and many explanations come from Doron Swade's *Technical Description* of the engine.

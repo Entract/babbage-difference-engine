@@ -1,0 +1,456 @@
+{
+"source": "F/385/1",
+"unit_degrees": 7.2,
+"movements": [
+[
+"even sector axes",
+"lift",
+1,
+1,
+"+.34"
+],
+[
+"even sectors",
+"lift",
+1,
+1,
+"+.34"
+],
+[
+"even sector axes",
+"turn",
+2,
+10,
+"forward"
+],
+[
+"even figure wheels",
+"turn-conditional",
+2,
+10,
+"forward"
+],
+[
+"even carrying levers",
+"warn window",
+2,
+10,
+""
+],
+[
+"even unwarning axes",
+"lift",
+11,
+11,
+"-.34"
+],
+[
+"even carrying levers",
+"lift",
+11,
+11,
+"-.34"
+],
+[
+"even figure wheels",
+"turn-conditional",
+12,
+25,
+"forward"
+],
+[
+"even carrying levers",
+"turn-conditional",
+12,
+25,
+"forward"
+],
+[
+"even carry axes",
+"turn",
+11,
+25,
+"forward"
+],
+[
+"odd sector axes",
+"lift",
+1,
+1,
+"-.68"
+],
+[
+"odd sectors",
+"lift",
+1,
+1,
+"-.68"
+],
+[
+"odd figure wheel axes",
+"lift",
+1,
+1,
+"-.3"
+],
+[
+"odd unwarning axes",
+"lift",
+1,
+1,
+"+.34"
+],
+[
+"odd carrying levers",
+"lift",
+1,
+1,
+"+.34"
+],
+[
+"odd sectors",
+"turn-conditional",
+2,
+10,
+"forward"
+],
+[
+"odd figure wheel axes",
+"turn",
+2,
+10,
+"back"
+],
+[
+"odd figure wheels",
+"turn-conditional",
+2,
+10,
+"back"
+],
+[
+"odd sector axes",
+"lift",
+11,
+11,
+"+.34"
+],
+[
+"odd sectors",
+"lift",
+11,
+11,
+"+.34"
+],
+[
+"odd figure wheel axes",
+"lift",
+11,
+11,
+"+"
+],
+[
+"odd sector axes",
+"turn",
+17,
+25,
+"back"
+],
+[
+"odd sectors",
+"turn-conditional",
+17,
+25,
+"back"
+],
+[
+"odd figure wheel axes",
+"turn",
+17,
+25,
+"forward"
+],
+[
+"odd figure wheels",
+"turn-conditional",
+17,
+25,
+"forward"
+],
+[
+"odd unwarning axes",
+"turn",
+17,
+20,
+"forward"
+],
+[
+"odd carrying levers",
+"turn",
+17,
+20,
+"forward"
+],
+[
+"odd unwarning axes",
+"turn",
+21,
+24,
+"back"
+],
+[
+"odd carrying levers",
+"turn",
+21,
+24,
+"back"
+],
+[
+"odd carry axes",
+"turn",
+11,
+25,
+"forward"
+],
+[
+"odd sector axes",
+"lift",
+26,
+26,
+"+.34"
+],
+[
+"odd sectors",
+"lift",
+26,
+26,
+"+.34"
+],
+[
+"odd sector axes",
+"turn",
+27,
+35,
+"forward"
+],
+[
+"odd figure wheels",
+"turn-conditional",
+27,
+35,
+"forward"
+],
+[
+"odd carrying levers",
+"warn window",
+27,
+35,
+""
+],
+[
+"odd unwarning axes",
+"lift",
+36,
+36,
+"-.34"
+],
+[
+"odd carrying levers",
+"lift",
+36,
+36,
+"-.34"
+],
+[
+"odd figure wheels",
+"turn-conditional",
+37,
+50,
+"forward"
+],
+[
+"odd carrying levers",
+"turn-conditional",
+37,
+50,
+"forward"
+],
+[
+"odd carry axes",
+"turn",
+36,
+50,
+"forward"
+],
+[
+"even sector axes",
+"lift",
+26,
+26,
+"-.68"
+],
+[
+"even sectors",
+"lift",
+26,
+26,
+"-.68"
+],
+[
+"even figure wheel axes",
+"lift",
+26,
+26,
+"-.3"
+],
+[
+"even unwarning axes",
+"lift",
+26,
+26,
+"+.34"
+],
+[
+"even carrying levers",
+"lift",
+26,
+26,
+"+.34"
+],
+[
+"even sectors",
+"turn-conditional",
+27,
+35,
+"forward"
+],
+[
+"even figure wheel axes",
+"turn",
+27,
+35,
+"back"
+],
+[
+"even figure wheels",
+"turn-conditional",
+27,
+35,
+"back"
+],
+[
+"even sector axes",
+"lift",
+36,
+36,
+"+.34"
+],
+[
+"even sectors",
+"lift",
+36,
+36,
+"+.34"
+],
+[
+"even figure wheel axes",
+"lift",
+36,
+36,
+"+"
+],
+[
+"even sector axes",
+"turn",
+42,
+50,
+"back"
+],
+[
+"even sectors",
+"turn-conditional",
+42,
+50,
+"back"
+],
+[
+"even figure wheel axes",
+"turn",
+42,
+50,
+"forward"
+],
+[
+"even figure wheels",
+"turn-conditional",
+42,
+50,
+"forward"
+],
+[
+"even unwarning axes",
+"turn",
+42,
+45,
+"forward"
+],
+[
+"even carrying levers",
+"turn",
+42,
+45,
+"forward"
+],
+[
+"even unwarning axes",
+"turn",
+46,
+49,
+"back"
+],
+[
+"even carrying levers",
+"turn",
+46,
+49,
+"back"
+],
+[
+"even carry axes",
+"turn",
+36,
+50,
+"forward"
+]
+],
+"lock_marks": {
+"even": {
+"F": [
+1,
+11,
+26,
+41
+],
+"L": [
+10,
+25,
+35,
+50
+]
+},
+"odd": {
+"F": [
+1,
+16,
+26,
+36
+],
+"L": [
+10,
+25,
+35,
+50
+]
+}
+}
+}

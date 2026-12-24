@@ -1,0 +1,116 @@
+[
+[
+199,
+1,
+2,
+"lock leaves 8 deg late",
+"the first carry turns a wheel the lock still holds, crank 81.00"
+],
+[
+199,
+1,
+2,
+"arms start 8 deg of crank early",
+"the first carry turns a wheel the lock still holds, crank 73.00"
+],
+[
+199,
+1,
+2,
+"warning axis never drops",
+[
+[
+"190",
+"001"
+],
+[
+"191",
+"001"
+]
+]
+],
+[
+200,
+5,
+2,
+"sectors never lift halfway",
+[
+[
+"200",
+"005"
+],
+[
+"200",
+"005"
+]
+]
+],
+[
+0,
+99,
+3,
+"levers never reset",
+"carry on a wheel still joined to the sectors, crank 69.0"
+],
+[
+0,
+9,
+1,
+"giving starts before the lock is out",
+"odd wheel driven while its lock is still in, crank 0.75"
+],
+[
+0,
+9,
+1,
+"giver lock leaves 10 deg late",
+"odd wheel driven while its lock is still in, crank 6.75"
+],
+[
+200,
+5,
+1,
+"giver lock never opens for restoring",
+"odd wheel driven while its lock is still in, crank 142.00"
+],
+[
+0,
+5,
+2,
+"number never restored",
+[
+[
+"005",
+"000"
+],
+[
+"005",
+"000"
+]
+]
+],
+[
+199,
+1,
+1,
+"CONTROL one carry turn, not two",
+[
+[
+"200",
+"001"
+]
+]
+],
+[
+199,
+1,
+1,
+"CONTROL true timing",
+[
+[
+"200",
+"001"
+]
+]
+]
+]
