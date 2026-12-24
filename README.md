@@ -22,7 +22,7 @@ If you know this engine and see something wrong, please open an issue.
 |---|---|
 | `site/` | The web pages, the engine they run and its tests. There's nothing to build |
 | `site/*.json` | The traced shapes, their heights and their timing |
-| `readings/` | How two AI models measured the drawings: their notes, outlines and scripts, each made on its own, and a comparison |
+| `readings/` | How two AI models measured the drawings: their notes, outlines and scripts, and a comparison. Astra 6.3 read the sheets without seeing Claude's readings. Claude had read notes on the earlier attempts first |
 | [`model/difference-engine-no-2.glb`](model/difference-engine-no-2.glb) | The whole engine as one 3D file, 17 MB, in metres, with named parts. For Blender and other 3D programs. It doesn't move |
 
 The recorded narration isn't included. Without it, the story shows its words as captions. Pictures that show pieces of the museum's scans are left out too, so some links in the notes lead nowhere. The scripts that measure the drawings need the scans from the museum's [collection site](https://collection.sciencemuseumgroup.org.uk/).
