@@ -1,0 +1,7 @@
+// The page's "Change the metal" list, run in the page's own engine. Expected sums were first found with clean/claude/change_the_metal.mjs. node metal_test.mjs [i/n]
+import fs from 'fs'; import { makeEngine, Jam, read } from './engine.js'; import { METAL, altered } from './metal.js'; import { linked } from './links.js';
+const J = n => JSON.parse(fs.readFileSync(new URL(n+'.json',import.meta.url))), D = J('engine-data'), CAMS = linked(D,J('drive'),J('links')), MODEL = JSON.parse(fs.readFileSync(new URL('model.json',import.meta.url)));
+const WANT = { '': '200/001 162/037', nib: '190/001 152/037', eight: '200/001 164/037', pad: '190/001 152/037', glug: '199/001 125/037', plus: '311/001 273/037', minus: '189/001 051/037', slug: '200/000 162/000', teeth: '199/000 125/000' }; let bad = 0; const part = process.argv[2]?.split('/').map(Number) ?? [0,1];
+for (const [id,x] of Object.entries(METAL).filter((_,i) => i%part[1] === part[0])) { const { Machine } = makeEngine(altered(D,id)), got = (id === 'eight' ? [[177,1],[125,37]] : [[199,1],[125,37]]).map(([a,b]) => { const m = new Machine(a,b,{ timing: CAMS }); try { m.turnTo(1); return [read(m.l,-1,x.base),read(m.g,1,x.base)].join('/'); } catch (e) { if (!(e instanceof Jam)) throw e; return 'jam '+m.crank; } }).join(' ');
+  const parts = x.body ? Object.keys(MODEL.bodies).filter(n => x.body.test(n)).length : 0; if (got !== WANT[id]) bad++; console.log(got === WANT[id] ? 'ok ' : 'NOT', x.name.padEnd(44), got, parts, 'solids'); }
+process.exitCode = bad ? 1 : 0;

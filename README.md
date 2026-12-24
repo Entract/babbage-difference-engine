@@ -1,0 +1,63 @@
+# Babbage's Difference Engine No. 2, read from his drawings
+
+![The whole engine, computer model](site/img/card.jpg)
+
+Charles Babbage designed Difference Engine No. 2 between 1846 and 1849, to work out tables of numbers and print them. He never saw it built. This is a computer model of it that adds. Claude, an AI model, made it by measuring the parts on scans of Babbage's own drawings.
+
+**[Turn it in your browser](https://guyentract.com/babbage/)** · [Try to break it](https://guyentract.com/babbage/workshop.html) · [How it was made and checked](https://guyentract.com/babbage/making.html)
+
+The program isn't given the sum. It moves the crank a quarter of a degree at a time, finds where the adding parts touch and works out what they push. The answer is read from where the wheels stop. File off the nibs that start a carry, and 199 plus 1 gives 190.
+
+## What it doesn't show
+
+- **That a real one would run.** There is no friction, force or wear in the model. The Science Museum in London has built this engine for real.
+- **That the drawings were enough.** The model leans heavily on the museum's published account of the engine. Some shapes were adjusted until they ran, and small errors in the parts can jam it.
+- **Every part.** 22 parts that Babbage draws are still missing. The [parts list](https://guyentract.com/babbage/register.html) says which.
+
+If you know this engine and see something wrong, please open an issue.
+
+## What's here
+
+| Folder | What it holds |
+|---|---|
+| `site/` | The web pages, the engine they run and its tests. There's nothing to build |
+| `site/*.json` | The traced shapes, their heights and their timing |
+| [`model/difference-engine-no-2.glb`](model/difference-engine-no-2.glb) | The whole engine as one 3D file, 17 MB, in metres, with named parts. For Blender and other 3D programs. It doesn't move |
+
+The recorded narration isn't included. Without it, the story shows its words as captions.
+
+## Run it on your computer
+
+You need Python for the small web server, and Node 18 or later for the rest.
+
+```
+node get-pictures.mjs      # the museum's five pictures, from the live site
+python site/serve.py       # then open http://127.0.0.1:8171/
+```
+
+## Tests
+
+Each test runs on its own, and its first line says what it asks. Some take `i/n`, so a long one can be split across several processes.
+
+```
+cd site
+node stress_test.mjs pairs 0/49    # about 200 of all 10,000 two-figure sums
+node metal_test.mjs                # damaged engines must go wrong in the expected way
+node columns_test.mjs 0/8          # up to eight columns of 31 figures, against ordinary arithmetic
+```
+
+`blind.py` is a second engine, written separately. It knows nothing of digits or carrying, only that two solids can't share a space. `blind.py`, `overlap_check.py` and `tracing_error.py` need `numpy` and `shapely`.
+
+Some comments mention files under `plan/`. Those are working notes and aren't included.
+
+## Who made it
+
+Built with Claude Opus 5.6 at medium effort, in Claude Code, and checked with the same model at xhigh effort. Astra 6.3, in Codex, read the adding parts and most of the cams again without seeing the first readings. Guy Entract chose the project, warned about earlier mistakes and spotted faults by eye.
+
+## Licences
+
+- **Code** (`.js`, `.mjs`, `.py`, `.html`, `.css`): [MIT](LICENSE).
+- **The 3D model, the traced shapes (`site/*.json`) and the picture above:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), like the scans they were measured from. You can share and change them if you give credit, don't sell them and keep the same licence. The full text is in [LICENSE-CC-BY-NC-SA-4.0.txt](LICENSE-CC-BY-NC-SA-4.0.txt).
+- **Third-party files:** three.js in `site/vendor/` is MIT, and the Besley typeface in `site/fonts/` is under the SIL Open Font License.
+
+**Credit:** drawings by Charles Babbage, from the Science Museum Group's Babbage archive. Images © The Board of Trustees of the Science Museum, CC BY-NC-SA 4.0. History, timing and many explanations come from Doron Swade's *Technical Description* of the engine.

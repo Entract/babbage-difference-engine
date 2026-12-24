@@ -1,0 +1,10 @@
+// Does the clutch let go of the engine by contact, once, and only when the wire pulls? node clutch_test.mjs [none | half | short | thin]   (the four must fail)
+import fs from 'fs'; import { Jam } from './engine.js'; import { makeClutch, LAST } from './clutch.js';
+const mode = process.argv[2], K = JSON.parse(fs.readFileSync(new URL('clutch.json',import.meta.url))), full = Math.sin(K.home*Math.PI/180)*K.scoop, bad = [];
+if (mode === 'thin') K.lozenge = K.lozenge.map(([x,y]) => [Math.min(x,K.lozenge[4][0]+2),y]);      // a lozenge too thin to push the bolt clear
+const C = makeClutch(K,{ home: mode === 'short' ? K.home*.75 : K.home }), { at, first } = C.lets, psi = th => at+LAST-th, c = new C(); let spare = 1e9;
+if (at !== null) console.log(`the lever goes ${K.home} degrees, the wire ${full.toFixed(1)} mm. Bolt meets lozenge ${first.toFixed(1)} degrees before its lowest point, is free at ${at.toFixed(1)}: ${((first-at)/7.2).toFixed(2)} of his units (he wrote 2)`), console.log(`free of the lug at a tilt of ${C.free.toFixed(2)}, tipped to ${C.lets.tilt.toFixed(2)}, can go to ${C.most.toFixed(2)} before it meets the body`);
+try { for (let th = 0; th < 360*20; th += .25) { c.step(psi(th),0); if (c.tilt || c.out || c.lever) throw new Jam('the clutch moved with no pull on the wire'); if (C.touches(psi(th),c)) throw new Jam('the bolt brushes the lozenge on an ordinary turn'); }
+  let let_go = null; for (let th = 300; th < 360*3+300; th += .25) { c.step(psi(th),mode === 'none' ? 0 : Math.min(mode === 'half' ? full*.6 : full,Math.max(0,(th-308)*8))); if (c.out && let_go === null) let_go = th; if (c.out && th > let_go+30 && C.touches(psi(th),c)) throw new Jam('the bolt strikes the lozenge as the crank runs free'); }
+  if (let_go === null) bad.push('it never lets go'); else { console.log('lets go at crank',let_go); if (Math.abs(let_go-LAST) > .5) bad.push('at the wrong moment'); } c.renew(); if (c.out) bad.push('it does not take hold again'); } catch (e) { if (!(e instanceof Jam)) throw e; bad.push(e.message); }
+console.log(bad.length ? 'WRONG: '+bad.join('; ') : 'right'); process.exit(+!!bad.length);

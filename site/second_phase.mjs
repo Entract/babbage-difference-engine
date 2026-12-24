@@ -1,0 +1,6 @@
+// How far may the sector turn in the teeth of each wheel, both wheels locked? First adder as built, then the second, to find rho and psi. node second_phase.mjs
+import fs from 'fs'; import { overlap, toShape } from './engine.js'; import { second } from './second.js';
+const D = JSON.parse(fs.readFileSync(new URL('engine-data.json',import.meta.url))), RAD = Math.PI/180, T = (r,a,c) => { const o = new Float64Array(r.length), k = Math.cos(a*RAD), s = Math.sin(a*RAD); for (let i = 0; i < r.length; i += 2) { o[i] = k*r[i]-s*r[i+1]+c[0]; o[i+1] = s*r[i]+k*r[i+1]+c[1]; } return o; };
+const place = (rs, a, c) => toShape(rs).map(r => T(r,a,c)); const window = (E, which) => { const w = which === 'left' ? place(E.shapes.teeth,0,[0,0]) : place(E.shapes.g_teeth,0,E.RC), hit = s => overlap(w,place(E.shapes.s_all,s,E.SC)) > .03, free = []; for (let s = -4.5; s < 4.5; s += .1) if (!hit(s)) free.push(+s.toFixed(1)); return free; };
+const show = (n, E) => console.log(n, 'receiver', JSON.stringify(window(E,'left')), 'giver', JSON.stringify(window(E,'right')));
+if (process.argv[2]) show(process.argv[2]+' '+process.argv[3], second(D,+process.argv[2],+process.argv[3])); else { show('first adder',D); show('second, 0 0',second(D,0,0)); }

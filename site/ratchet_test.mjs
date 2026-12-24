@@ -1,0 +1,13 @@
+// Does the handle drive the engine one way only, by contact? node ratchet_test.mjs [nospring | blunt | turned]    the three must fail
+import fs from 'fs'; import { Jam } from './engine.js'; import { makeRatchet } from './ratchet.js';
+const mode = process.argv[2], K = JSON.parse(fs.readFileSync(new URL('ratchet.json',import.meta.url))), bad = [];
+if (mode === 'blunt') K.wheel = K.wheel.map(p => p.map(r => r.map(([x,y]) => { const s = Math.min(1,51/Math.hypot(x,y)); return [x*s,y*s]; })));      // the teeth filed down
+if (mode === 'turned') K.wheel = K.wheel.map(p => p.map(r => r.map(([x,y]) => [-x,y])));      // the wheel put on back to front
+try { const R = makeRatchet(K,{ spring: mode !== 'nospring' }), r = new R(); if (mode === 'nospring') r.tilt = 6;      // swung out, and nothing to bring it back
+  r.move(15); const lost = 15-r.shaft; console.log(`handle 15 degrees forward: the shaft turns ${r.shaft.toFixed(2)}, ${lost.toFixed(2)} lost before the pawl pushes`); if (r.shaft < 5) bad.push('the handle does not drive the shaft');
+  const s = r.shaft; let out = 0; for (let i = 0; i < 361; i++) { r.move(-1); out = Math.max(out,r.tilt); } console.log(`a full turn back: the shaft turns ${(r.shaft-s).toFixed(2)}, the pawl clicks ${r.clicks} times (28 teeth), swings out ${out.toFixed(1)} of the ${R.most.toFixed(1)} degrees it has`); if (Math.abs(r.shaft-s) > .01) bad.push('it turns the engine backwards'); if (r.clicks !== 28) bad.push(`${r.clicks} clicks`);
+  let worst = 0; for (let k = 0; k < 26; k++) { r.move(-20.3); const a = r.shaft; r.move(20); worst = Math.max(worst,20-(r.shaft-a)); } console.log(`pulled back and pushed on, 26 times: at most ${worst.toFixed(1)} degrees before it bites (one tooth is 12.86)`); if (worst > 13.2) bad.push('it slips past a tooth');
+} catch (e) { if (!(e instanceof Jam)) throw e; bad.push(e.message); }
+// does the push hold the pawl in, or throw it out? The tooth presses at right angles to the pawl's end
+{ const p = K.pawl[0][0], [px,py] = K.pivot, d = (a) => Math.hypot(a[0],a[1]), tip = p.reduce((m,v) => v[1] > 15 && d(v) < d(m) ? v : m,[99,99]), heel = p.reduce((m,v) => d(v) > d(m) && v[1] > 20 ? v : m,[0,0]), e = [heel[0]-tip[0],heel[1]-tip[1]], L = d(e), f = [e[1]/L,-e[0]/L], F = f[1] < 0 ? f : f.map(v => -v), c = [tip[0]+e[0]*.1,tip[1]+e[1]*.1], arm = (c[0]-px)*F[1]-(c[1]-py)*F[0]; console.log(`the tooth's push passes ${Math.abs(arm).toFixed(1)} mm from the pawl's pin, on the side that ${arm > 0 ? 'holds it in' : 'throws it out'}`); if (arm <= 0) bad.push('the push throws the pawl out'); }
+console.log(bad.length ? 'WRONG: '+bad.join('; ') : 'right'); process.exit(+!!bad.length);

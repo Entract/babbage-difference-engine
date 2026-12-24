@@ -1,0 +1,12 @@
+// Setting-up gear, by contact. node setup_test.mjs [nopull | short | low]   the three must fail
+import fs from 'fs'; import { Jam } from './engine.js'; import { makeSetup } from './setup.js';
+const J = n => JSON.parse(fs.readFileSync(new URL(n+'.json',import.meta.url))), mode = process.argv[2], S = J('setup'), K = J('links'), D = J('drive'), bad = [];
+if (mode === 'short') S.sleeves.even.tip = S.sleeves.even.tip.map(([x,z]) => [Math.min(x,S.pivot[0]+48),z]); if (mode === 'low') S.sleeves.odd.jaws = S.sleeves.odd.jaws.map((j,i) => i ? [j[0],j[1],j[2]+6,j[3]+6] : j);
+try { const M = makeSetup(S,K,D), s = new M(0); console.log('crank at 0. Sectors stand below their top by',Object.keys(M.Q).map(k => `${k} ${s.down(k).toFixed(2)}`).join(', '),'mm');
+  if (mode !== 'nopull') { const e = new M(0), d = e.lift('even',9)||e.lift('even',-9); console.log(`handle of the even ones, lever not pulled: moves ${Math.abs(d).toFixed(2)} degrees and stops`); if (Math.abs(d) > 1) bad.push('the handle moves although the arm is in the bar'); s.pull(M.TURN); }
+  console.log(`lever pulled ${s.a.toFixed(1)}: arms up`,Object.entries(s.h).map(([k,v]) => `${k} ${v.toFixed(1)} mm${s.free(k) ? ', clear' : ', NOT clear'}`).join('; '),`(room ${M.room.toFixed(1)}); spring at ${s.bend.toFixed(1)}`);
+  for (const k of ['even','odd']) { const from = s.down(k); let d = 0; for (const g of [1,-1]) { const t = s.t[k]; d = s.lift(k,12*g); if (s.down(k) <= from+1e-6) break; s.t[k] = t; } console.log(`${k} handle: turned ${d.toFixed(1)} degrees, sectors from ${from.toFixed(2)} to ${s.down(k).toFixed(2)} mm below the top`); if (s.down(k) > .2) bad.push(`the ${k} sectors are not at their highest`); }
+  if (mode !== 'nopull') { const t = s.state; let stuck = false; try { s.pull(-M.TURN); } catch (e) { if (!(e instanceof Jam)) throw e; stuck = true; } console.log('lever let back too early:',stuck ? 'the even arm stands on its bar, the lever stops' : `arms at ${s.h.odd.toFixed(1)} and ${s.h.even.toFixed(1)} mm`); if (!stuck && s.h.even < 1) bad.push('the arm went down into solid metal');
+    const r = new M(0); r.pull(M.TURN); const home = r.t.even; r.lift('even',12); r.lift('even',-12); r.t.even = home; r.pull(-M.TURN); console.log(`put back in the right order: arms at ${r.h.odd.toFixed(2)} and ${r.h.even.toFixed(2)} mm`); if (r.h.odd > .1 || r.h.even > .1) bad.push('the arms do not go home'); }
+} catch (e) { if (!(e instanceof Jam)) throw e; bad.push(e.message); }
+console.log(bad.length ? 'WRONG: '+bad.join('; ') : 'right'); process.exit(+!!bad.length);

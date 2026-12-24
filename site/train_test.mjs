@@ -1,0 +1,8 @@
+// Three columns: every turn the seventh is added to the sixth, then the sixth to the fifth. node train_test.mjs [i/n] ; the answers are checked with ordinary arithmetic, outside the machine
+import fs from 'fs'; import { Jam } from './engine.js'; import { makeTrain } from './train.js'; import { linked, linked2 } from './links.js';
+const J = n => JSON.parse(fs.readFileSync(new URL(n+'.json',import.meta.url))), D = J('engine-data'), part = process.argv.find(x => /^\d+\/\d+$/.test(x))?.split('/').map(Number) ?? [0,1], N = process.argv.includes('museum') ? D.museum : linked(D,J('drive'),J('links')), N2 = process.argv.includes('museum') ? D.museum : linked2(D,J('drive'),J('links')), Train = makeTrain(D);
+const RUNS = [[1,1,2,4,'squares'],[81,17,2,3,'squares from 9'],[1,2,1,3,'counting up'],[985,98,3,3,'long carries'],[999,999,1,3,'all nines'],[345,678,901,3,'any three'],[0,0,0,1,'nothing'],[507,295,777,3,'any three']]; let ok = 0, tot = 0;
+for (const [k,[a,b,c,n,name]] of RUNS.entries()) { if (k%part[1] !== part[0]) continue; const t = performance.now(), m = new Train(a,b,c,{ timing: N, timing2: N2 }), got = []; let x = a, y = b, good = 0;
+  try { for (let i = 1; i <= n; i++) { while (m.i < i*1440) m.step(); y = (y+c)%1000; x = (x+y)%1000; const r = m.read; got.push(r.join(' ')); good += +r[0] === x && +r[1] === y && +r[2] === c; } } catch (e) { if (!(e instanceof Jam)) throw e; got.push(`JAM at ${m.i/4-3}: ${e.message} ${JSON.stringify(e.where)}`); }
+  ok += good; tot += n; console.log(good === n ? 'ok ' : 'NOT', name.padEnd(16), a, b, c, '|', got.join(' | '), `(${(performance.now()-t|0)} ms)`); }
+console.log(`turns right ${ok} of ${tot}`); process.exitCode = ok === tot ? 0 : 1;
