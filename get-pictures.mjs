@@ -6,4 +6,4 @@ await Promise.all(['img/a163.jpg', 'img/a170-cams.webp', 'img/a171-adder.webp', 
   const r = await fetch(`${from}${name}?${Date.now()}`); if (!r.ok) throw new Error(`${r.status} for ${from + name}`);
   await writeFile(new URL('site/' + name, import.meta.url), Buffer.from(await r.arrayBuffer())); console.log('site/' + name);
 }));
-console.log('Images © The Board of Trustees of the Science Museum, CC BY-NC-SA 4.0. The drawings are cleaned, and most of those for the walls have darker lines. On the a171 pictures in site/img and on hang-gaps, shapes or outlines are added.');
+console.log('Images © The Board of Trustees of the Science Museum, CC BY-NC-SA 4.0. The drawings are cleaned, and most of those for the walls have darker, slightly thicker lines. On the a171 pictures in site/img and on hang-gaps, shapes or outlines are added.');

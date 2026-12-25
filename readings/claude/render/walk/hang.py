@@ -11,11 +11,11 @@ PICTURES = {
     'woodcut': ('pictures/first-engine-woodcut.jpg', (0, .02, 1, .975), 2200, .035, 'The part that was finished', 'Difference Engine No. 1, woodcut of 1853. From his memoirs, 1864'),
     'refusal': ('pictures/passages-page-107.jpg', (.02, .05, .98, .95), 2600, .025, 'The answer of the government, 1852', 'From his memoirs, 1864, page 107'),
     'a163': ('ready/a163-elevation-*.jpg', (150, 150, 236, 4522, 7062, 4562, 7068, 240), 2400, 0, 'The whole engine from the front, drawn between 1846 and 1849', 'Sheet A/163. '+MUSEUM+'. Cleaned and straightened'),
-    'a171': ('ready/a171-addition-carriage-driving-axes-9679663166.jpg', (.036, .085, .966, .958), 2150, 0, 'The parts that add and carry', 'Sheet A/171. '+MUSEUM+'. Cleaned, the lines made darker'),
-    'a159': ('ready/a159-cams-*.jpg', (.0290, .0980, .9710, .9600), 1450, 0, 'The cams and the levers that they move, from above', 'Sheet A/159. '+MUSEUM+'. Cleaned, the lines made darker'),
-    'a172': ('ready/a172-end-view-*.jpg', (.0205, .0790, .9755, .9620), 1450, 0, 'The printer, from the end of the engine', 'Sheet A/172. '+MUSEUM+'. Cleaned, the lines made darker'),
-    'a176': ('ready/a176-plan-calculating-*.jpg', (.0165, .0755, .9815, .9660), 1450, 0, 'The columns of number wheels, from above', 'Sheet A/176. '+MUSEUM+'. Cleaned, the lines made darker'),
-    'a178': ('ready/a178-general-notation-*.jpg', (.0215, .0800, .9735, .9685), 1450, 0, 'Which part moves which, in his own signs. August 1848', 'Sheet A/178. '+MUSEUM+'. Cleaned, the lines made darker'),
+    'a171': ('ready/a171-addition-carriage-driving-axes-9679663166.jpg', (.036, .085, .966, .958), 1500, 0, 'The parts that add and carry', 'Sheet A/171. '+MUSEUM+'. Cleaned, the lines made darker and thicker'),
+    'a159': ('ready/a159-cams-*.jpg', (.0290, .0980, .9710, .9600), 1450, 0, 'The cams and the levers that they move, from above', 'Sheet A/159. '+MUSEUM+'. Cleaned, the lines made darker and thicker'),
+    'a172': ('ready/a172-end-view-*.jpg', (.0205, .0790, .9755, .9620), 1450, 0, 'The printer, from the end of the engine', 'Sheet A/172. '+MUSEUM+'. Cleaned, the lines made darker and thicker'),
+    'a176': ('ready/a176-plan-calculating-*.jpg', (.0165, .0755, .9815, .9660), 1450, 0, 'The columns of number wheels, from above', 'Sheet A/176. '+MUSEUM+'. Cleaned, the lines made darker and thicker'),
+    'a178': ('ready/a178-general-notation-*.jpg', (.0215, .0800, .9735, .9685), 1450, 0, 'Which part moves which, in his own signs. August 1848', 'Sheet A/178. '+MUSEUM+'. Cleaned, the lines made darker and thicker'),
     'museum': ('pictures/museum-engine-2006.jpg', (0, 0, 1, 1), 2000, .035, 'The engine that the Science Museum built, London', 'Photograph by Marcin Wichary, 2006, CC BY 2.0'),
     'gilt-label': (None, None, 2600, 0, None, None),
     'bust-label': (None, None, 2600, 0, None, None),
@@ -42,9 +42,9 @@ def panel(w, h, per=2100):
     y += mm(6); d.rectangle((m, y-mm(26), W-m, y-mm(25)), fill=(92, 108, 98)); y += mm(24); x = m+mm(166)
     for year, t in DATES: d.text((m, y), year, font=font(520, mm(29)), fill=gold, anchor='ls'); y = flow(t, x, y, mm(27), 400, cream, W-m-x, 1.36)+mm(13)
     d.text((m, H-mm(44)), 'Dates after the Oxford Dictionary of National Biography and the Science Museum', font=font(400, mm(15)), fill=soft, anchor='ls'); print('the text ends', round(1000*(y/per)), 'mm down, the panel has', round(1000*h)); return out
-# his lines are thin and pale. From where one stands in a room they would hardly be seen: what is darker than the paper round it gets darker still, the paper stays as it is
-def ink(a, power=2.1):
-    small = a.resize((max(1, a.width//6), max(1, a.height//6)), Image.BOX).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(7)); paper = np.asarray(small.resize(a.size, Image.BICUBIC), np.float32)+1; v = np.asarray(a, np.float32)+1; k = np.clip(v/paper, 0, 1).min(2, keepdims=True); return Image.fromarray(np.clip(v*k**(power-1)-1, 0, 255).astype(np.uint8))
+# his lines are thin and pale. From where one stands in a room they would hardly be seen: they get up to one point wider on each side, and what is darker than the paper round it gets darker still. The paper stays as it is
+def ink(a, power=2.6, wider=.5):
+    a = Image.blend(a, a.filter(ImageFilter.MinFilter(3)), wider); small = a.resize((max(1, a.width//6), max(1, a.height//6)), Image.BOX).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(7)); paper = np.asarray(small.resize(a.size, Image.BICUBIC), np.float32)+1; v = np.asarray(a, np.float32)+1; k = np.clip(v/paper, 0, 1).min(2, keepdims=True); return Image.fromarray(np.clip(v*k**(power-1)-1, 0, 255).astype(np.uint8))
 def make(id, w, h):
     if id == 'babbage': return panel(w, h)
     if id in ('gilt-label', 'bust-label'):
@@ -56,7 +56,7 @@ def make(id, w, h):
         k = min((W-2*round(.055*per))/a.width, (H-2*round(.055*per))/a.height); b = a.resize((round(a.width*k), round(a.height*k)), Image.LANCZOS); out = Image.new('RGB', (W, H), (226, 219, 203)); x, y = (W-b.width)//2, (H-b.height)//2; ImageDraw.Draw(out).rectangle((x-3, y-3, x+b.width+2, y+b.height+2), fill=(150, 142, 126)); out.paste(b, (x, y)); return out
     if not title: return a.resize((W, H), Image.LANCZOS)
     strip = round((.088 if id == 'a163' else .079)*per); e = round(edge*per); room = (W-2*e, H-strip-e); k = min(room[0]/a.width, room[1]/a.height) if edge else max(room[0]/a.width, room[1]/a.height); b = a.resize((round(a.width*k), round(a.height*k)), Image.LANCZOS); out = Image.new('RGB', (W, H), CARD)
-    if id[0] == 'a' and id != 'a163': b = ink(b)
+    if id[0] == 'a' and id != 'a163': b = ink(b, 2.3, .2) if id == 'a159' else ink(b)      # the paper of A/159 has many stains, and they would grow too
     if not edge: x, y = (b.width-room[0])//2, (b.height-room[1])//2; b = b.crop((x, y, x+room[0], y+room[1]))
     x0 = (W-b.width)//2; y0 = e+(room[1]-b.height)//2 if edge else 0; out.paste(b, (x0, y0)); d = ImageDraw.Draw(out); left = max(round(.022*per), x0); big, low = round(.0215*per), round(.0135*per); room_w = W-left-round(.015*per)
     for weight, px, text, y, colour in ((520, big, title, .025, INK), (400, low, credit, .055, SOFT)):
