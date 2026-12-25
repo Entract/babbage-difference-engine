@@ -180,7 +180,7 @@ export async function workshop(gl, say = () => {}) {
   const plainOf = (m, slot) => m.plain.filter(n => m.MV[n] === slot);
   // ---- what the page and the headset need to know
   const last = H.moves.turns*360, main = machine({ gl, H, at, still, lineSheet, shared, lights: [volume(Q.volume,H.grid.map(g => at(Uint8Array,g)))] }), { MV, NA, MA, mid, plain, chunks } = main, crank = MV[NA.findIndex(k => H.cards[k][0] === 'Arm of the crank')], C = main.list[crank], grip = (() => { let best = null, out = -9; for (const n of plain) if (MV[n] === crank && H.mats[MA[n]].metal < .1 && mid[n][0] > out) { out = mid[n][0]; best = n; } return best; })(), eye = new T.Vector3(); let shown = -1;
-  scene.add(main.group); main.place(0); return { scene, engine: main.group, hall, chunks, live: main.live, head: H, exposure: U.uExp, slate, chalk, last, corners: main.corners, low: Q.low, box: Q.box, stands: Q.engine, board: B, show: Q.show, air, carried: false, furnish,
+  scene.add(main.group); main.place(0); return { scene, engine: main.group, hall, chunks, live: main.live, head: H, exposure: U.uExp, slate, chalk, last, corners: main.corners, low: Q.low, box: Q.box, stands: Q.engine, board: B, show: Q.show, air, carried: false, furnish, pick: main.pick,
     handle: { at: vec(mid[grip]), hub: new T.Vector3(mid[grip][0],C.p[1],C.p[2]), angle: deg => (C.t[0] < 0 ? 0 : deg*RAD*Math.sign(main.tracks[C.t[0]][2] ?? 1))*C.a[0] },
     set(deg) { deg = Math.max(0,Math.min(last,deg)); if (Math.abs(deg-shown) < 1e-4) return; shown = deg; main.place(deg); main.print(deg); }, get at() { return shown; },
     // finer from close by: a surface may be off by about as much as one point of the picture covers
