@@ -4,15 +4,17 @@
 
 Charles Babbage designed Difference Engine No. 2 between 1846 and 1849, to work out tables of numbers and print them. He never saw it built. This is a computer model of it that adds. Claude, an AI model, made it by measuring the parts on scans of Babbage's own drawings.
 
-**[Turn it in your browser](https://guyentract.com/babbage/)** · [Try to break it](https://guyentract.com/babbage/workshop.html) · [How it was made and checked](https://guyentract.com/babbage/making.html)
+**[Turn it in your browser](https://guyentract.com/babbage/)** · [Stand in front of it, on a screen or in VR](https://guyentract.com/babbage/vr.html) · [Try to break it](https://guyentract.com/babbage/workshop.html) · [How it was made and checked](https://guyentract.com/babbage/making.html)
 
 The program isn't given the sum. It moves the crank a quarter of a degree at a time, finds where the adding parts touch and works out what they push. The answer is read from where the wheels stop. File off the nibs that start a carry, and 199 plus 1 gives 190.
+
+The page that shows the engine at its real size plays back forty turns, worked out the same way beforehand. All 248 wheels take too long to work out while you watch in a headset.
 
 ## What it doesn't show
 
 - **That a real one would run.** There is no friction, force or wear in the model. The Science Museum in London has built this engine for real.
 - **That the drawings were enough.** The model leans heavily on the museum's published account of the engine. Some shapes were adjusted until they ran, and small errors in the parts can jam it.
-- **Every part.** 22 parts that Babbage draws are still missing. The [parts list](https://guyentract.com/babbage/register.html) says which.
+- **Every part.** The museum's account names 323 parts that Babbage drew or may have drawn. Nine of them are missing here and 12 are simplified. The [parts list](https://guyentract.com/babbage/register.html) says which.
 
 If you know this engine and see something wrong, please open an issue.
 
@@ -23,6 +25,8 @@ If you know this engine and see something wrong, please open an issue.
 | `site/` | The web pages, the engine they run and its tests. There's nothing to build |
 | `site/*.json` | The traced shapes, their heights and their timing |
 | `readings/` | How two AI models measured the drawings: their notes, outlines and scripts, and a comparison. Astra 6.3 read the sheets without seeing Claude's readings. Claude had read notes on the earlier attempts first |
+| `readings/claude/held/` | A test that asks of every solid part what holds it up |
+| `readings/claude/render/walk/` | The scripts that make the data for the page at real size |
 | [`model/difference-engine-no-2.glb`](model/difference-engine-no-2.glb) | The whole engine as one 3D file, 17 MB, in metres, with named parts. For Blender and other 3D programs. It doesn't move |
 
 The recorded narration isn't included. Without it, the story shows its words as captions. Pictures that show pieces of the museum's scans are left out too, so some links in the notes lead nowhere. The scripts that measure the drawings need the scans from the museum's [collection site](https://collection.sciencemuseumgroup.org.uk/).
@@ -49,6 +53,13 @@ node columns_test.mjs 0/8          # up to eight columns of 31 figures, against 
 
 `blind.py` is a second engine, written separately. It knows nothing of digits or carrying, only that two solids can't share a space. `blind.py`, `overlap_check.py` and `tracing_error.py` need `numpy` and `shapely`.
 
+One more test looks for parts that hang in the air, empty holes and parts that run into each other. It also needs the .NET 9 SDK, and takes a few minutes.
+
+```
+cd readings/claude/render && npm install
+cd ../held && node check.mjs
+```
+
 The notes and comments use the folder names of the original project: `artifacts/de2-clean/web` is `site/` here, and `plan/sources/de2/clean` is `readings/`. Other files they mention under `plan/` aren't included.
 
 ## Who made it
@@ -58,7 +69,7 @@ Built with Claude Opus 5.6 at medium effort, in Claude Code, and checked with th
 ## Licences
 
 - **Code** (`.js`, `.mjs`, `.py`, `.html`, `.css`): [MIT](LICENSE).
-- **The 3D model, the traced shapes (`site/*.json`), the notes and outlines in `readings/`, and the picture above:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), like the scans they were measured from. You can share and change them if you give credit, don't sell them and keep the same licence. The full text is in [LICENSE-CC-BY-NC-SA-4.0.txt](LICENSE-CC-BY-NC-SA-4.0.txt).
-- **Third-party files:** three.js in `site/vendor/` is MIT, and the Besley typeface in `site/fonts/` is under the SIL Open Font License.
+- **The 3D model, the traced shapes (`site/*.json` and `site/vr/engine.pack`), the notes and outlines in `readings/`, and the picture above:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), like the scans they were measured from. You can share and change them if you give credit, don't sell them and keep the same licence. The full text is in [LICENSE-CC-BY-NC-SA-4.0.txt](LICENSE-CC-BY-NC-SA-4.0.txt).
+- **Third-party files:** three.js in `site/vendor/` is MIT, and the Besley typeface in `site/fonts/` is under the SIL Open Font License. The boards and the plaster in `site/vr/` come from Poly Haven photographs, CC0.
 
 **Credit:** drawings by Charles Babbage, from the Science Museum Group's Babbage archive. Images © The Board of Trustees of the Science Museum, CC BY-NC-SA 4.0. History, timing and many explanations come from Doron Swade's *Technical Description* of the engine.

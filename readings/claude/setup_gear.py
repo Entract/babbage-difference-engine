@@ -32,7 +32,7 @@ for key, L, c, e, j1, jaw, jz, a2, eye in (('odd',K['lifts']['sz'],C5,E5,[(5955,
     ringr = Point(O).buffer(16.3,24); bore = Point(O).buffer(rb+.1,24); arm = U([Polygon(r[0],r[1:]).buffer(0) for r in [L['arm']]]).difference(bore); a1 = U([Polygon(off(c,j1)).buffer(0),circ(c,eye,e),ringr]).difference(U([bore,circ(c,52+1.2,e)])); lug = U([Polygon(off(c,jaw)).buffer(0)]).difference(Point(O).buffer(16.2,24))
     # his tip, cut to the bar's width: it must drop into the bar's slot
     sl = [[rings(ringr.difference(bore)),h(10157),h(10750)],[rings(a1.difference(ringr)),h(10165),h(10290)],[rings(arm.difference(ringr)),h(a2[0]),h(a2[1])]]+[[rings(lug),h(a),h(b)] for a, b in jz]
-    solid = Point(O).buffer(rb,24); low = [[rings(ringr.difference(solid)),h(9203),h(10150)],[rings(solid),1.,h(10907)]]; peg = circ(c,51,e)
+    solid = Point(O).buffer(rb,24); low = [[rings(ringr.difference(solid)),h(9203),h(10150)],[rings(solid.difference(Point(O).buffer(7.85,24))),1.,h(10907)]]; peg = circ(c,51,e)
     if key == 'odd': low += [[rings(U([circ(c,127,e),Point(O).buffer(105/PX)]).convex_hull.difference(ringr)),h(9878),h(10002)],[rings(circ(c,102,e)),h(10002),h(10135)],[rings(peg),h(10135),h(10465)]]
     else: low += [[rings(peg),h(10140),h(10465)]]
     SL[key] = dict(peg=[round((e[i]-c[i])/PX,3) for i in (0,1)],sleeve=sl,low=low,under=round(zz(a2[0]),3),over=round(zz(a2[1]),3),tip=rings(Polygon(side(tip5 if key == 'odd' else tip6)))[0][0],jaws=[[round(FACE+(2340-1500 if key == 'odd' else 2442-1500)/PX,3),round(FACE+(2412-1500 if key == 'odd' else 2512-1500)/PX,3),round(zz(a),3),round(zz(b),3)] for a, b in jz],arm=rings(arm))

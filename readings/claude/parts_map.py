@@ -8,9 +8,9 @@ H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(H,'../../../
 MAP = '''
 1 S|Arm of the crank|
 2 S|Cam 1A to Cam 28A|
-3 S|Long shaft to the printer, 4C|
+3 S|Long shaft to the printer, 4C|Three thicknesses, from A/163 and A/165
 4 S|Receiving wheel|248 of them, one for each figure
-5 ?||The pointer over each wheel. We read the wheels by their angle
+5 ?||Our red pointers are only a help to read by
 6 S|Printer cam 2A2 to 2A16|
 7 S|Bevel wheel under the cams; Bevel wheel of the long shaft|The number of teeth is ours
 8 S|Tray for the large type|
@@ -31,25 +31,25 @@ MAP = '''
 23 S|Shafts in the sectors’ collars|
 24 S|Guide post|Its height is ours
 25 S|Zero stop|
-26 x||
-27 x||
-28 ?||
+26 S|Yoke of the zero stops|
+27 S|Collars of the left wheels’ shaft; Collars of the right wheels’ shaft|
+28 S|Slider block of the zero stops|A/176 shows the opening in the plate that such a block needs. The blocks’ own shape is ours
 29 S|Restoring arms|
 30 S|Sector stop|Its height is ours
 31 S|Left lock|Height and travel are ours
-32 ?||The lock moves between its two drawn places. The guide itself is not modelled
+32 ?||The lock’s foot slopes, as he draws it. The slot it slides in is not modelled, so the sideways travel is a rule
 33 S|Toothed segments on the shafts|
 34 S|Carry lever|210 of them
 35 S|Latch|210 of them
-36 s|Latch|The spring is a rule in the program, not a solid
+36 S|Spring of the latch|A/171 shows it. That the latch falls into the nearest notch is still a rule in the program
 37 S|Latch support|
 38 S|Reset stops|
 39 S|Carry arm|210 of them
-40 ?||
-41 ?||
-42 ?||
+40 S|Latch support|A/171 letters the boss as part of the arm. The carry lever turns on it
+41 S|Spring box of the latch, 3N|A/171 shows it from above and from the side
+42 S|Screw of the rail|A/171 shows one of them. How many a rail has is ours
 43 S|Table frame|
-44 s|Leg of the table; Plinth|He shows them from the front only. Their depth is ours
+44 s|Leg of the table|He shows them from the front only. Their depth is ours. They stand on the floor, outside the rails
 45 S|Sideways rack|
 46 S|Spindle|
 47 S|Tall rack; Teeth of a tall rack|
@@ -120,7 +120,7 @@ MAP = '''
 112 S|Arms of the paper; Shaft of the paper’s arms|
 113 ?||
 114 S|Printer cam 2A16|
-115 s|Barrel of the ink spring; Plunger|The spring itself is out of sight and not modelled
+115 S|Ink spring, 1F; Barrel of the ink spring; Plunger of the ink spring|How many turns the spring has is ours
 116 l||
 117 l||
 118 l||
@@ -139,12 +139,12 @@ MAP = '''
 131 S|Ratchet of the paper|
 132 S|Gear of the ratchet|
 133 S|Gear of the paper’s drum|
-134 x||The card says it is there, but the spring is not a solid
-135 x||
+134 S|Clock spring of the paper|Its seven turns are ours
+135 S|Take-up drum; End plate of the take-up drum|
 136 S|Bracket of the fixed pawl|
-137 x||
+137 S|Spring of the arm’s pawl|
 138 S|Release cam of the paper’s pawl|
-139 x||
+139 S|Spring of the fixed pawl|
 140 l||
 141 l||
 142 l||
@@ -187,8 +187,8 @@ MAP = '''
 179 S|Lever of the large punches; Second fork|
 180 S|Stud of the ink lever|
 181 S|Frame of the stereotype racks|
-182 s|Cross bars of the stereotype racks|
-183 S|Base rail|
+182 s|Cross bars of the stereotype racks|Plain bars
+183 S|Base rail|With the thicker seats under every stand
 184 S|Stop weight|
 185 S|Trough of the stop weight|
 186 S|Wire to the crank|
@@ -200,9 +200,9 @@ MAP = '''
 192 S|Rack of the small tray|
 193 S|Wheel under the small tray|
 194 S|Shaft that moves the trays|
-195 x||
-196 x||The wheels slide along the shaft and turn with it, but no key is modelled
-197 ?||
+195 S|Sleeve of the tray wheels|One piece, as he draws it
+196 S|Key of the tray wheels|One long key, as he draws it
+197 S|Sleeve of the tray wheels|He draws the sleeve going on past both big wheels, and we follow him
 198 l||
 199 l||
 200 l||
@@ -211,8 +211,8 @@ MAP = '''
 203 S|Column shaft|
 204 S|Lower bar|
 205 S|Upper bar|
-206 x||
-207 x||
+206 S|Lower bar|The guides stand on the lower bar
+207 S|Keeper pin of the upper bar|
 208 S|Peg that lets a line go|
 209 S|Lever of the bars|
 210 S|Shaft of the lever|
@@ -221,7 +221,7 @@ MAP = '''
 213 S|Line rocker|
 214 S|Catch for the lines|
 215 s|Catch for the lines|One piece with the catch
-216 x||
+216 S|Leaf spring of the line catch|
 217 S|Shaft of the catches|
 218 S|Shaft of the line pattern wheels|
 219 S|Shaft of the column pattern wheels|
@@ -234,32 +234,32 @@ MAP = '''
 226 S|Column rocker|
 227 S|Stop for the rocker’s foot|
 228 S|Catch for the columns|
-229 x||
+229 S|Leaf spring of the column catch|
 230 m|Second catch for the lines|Our own outline
 231 l||
 232 m|Peg that lets a line go|One peg does both
-233 ?||
-234 x||
+233 s|Screw of a catch|Two of the four
+234 S|End support of the lower bar; Cap of the end support|
 235 s|Catch for the columns|One piece with the catch
 236 m|Second catch for the columns|Our own outline
 237 m|Peg that lets a column go|One peg does both
 238 l||
 239 S|Shaft of the catches|
 240 S|Arm for the end of a page|
-241 S|Winding clutch|
+241 S|Winding clutch|Babbage’s own. The museum found that it did not let go under load, and rebuilt it. Our model knows no friction, so it cannot show this
 242 S|Bevel wheel of the column shaft; of the column pattern wheels|
-243 S|Winding clutch|
+243 S|Winding clutch|Its arm with four lugs. Two of the lugs are wedges
 244 S|Peg that lets a column go|
-245 x||
+245 S|Key of the winding clutch|The museum left it out, because it made the clutch stick
 246 S|Wheel of the winding clutch|The number of teeth is ours
 247 S|Winding wheel|The number of teeth is ours
-248 x||
-249 x||
+248 S|Drop latch, 2Z|
+249 S|Shaft of the winding wheel|Its two grooves are the slots the drop latch falls into
 250 S|Shaft of the winding wheel|
-251 S|Clutch lever|
+251 S|Clutch lever|The taper of its fork is ours
 252 S|Pin of the clutch lever|
 253 S|Arm for the last column|
-254 S|Upper bar|The wedge is part of the bar
+254 S|Ring of the winding clutch|The ring and the shape of its ramps are drawn on A/165
 255 l||
 256 l||
 257 l||
@@ -267,7 +267,7 @@ MAP = '''
 259 S|Cord of the stop weight|
 260 S|Stop pulley|
 261 S|Lozenge|
-262 ?||
+262 ?||A/163 shows this lever whole, with its trough and both arms, and no weight on it. So the weight may be the museum’s
 263 S|Stop pulley|Its two arms
 264 S|Line trip; Column trip|
 265 S|Shaft of the trips|
@@ -294,11 +294,11 @@ MAP = '''
 286 l||
 287 l||
 288 l||
-289 S|Bearing of the long shaft|
+289 S|Stand of the long shaft; Bearing of the long shaft; Cap of the long shaft’s bearing|
 290 l||
 291 l||
 292 l||
-293 x||
+293 S|Bolt of the printer|Their bosses and heads are ours
 294 l||
 295 l||
 296 l||
@@ -312,7 +312,7 @@ MAP = '''
 304 S|Cams 23A and 24A|
 305 S|Cams 25A and 26A|
 306 S|Cams 27A and 28A|
-307 ?||
+307 ?||No drawing shows where the keys sit. Our cams are fixed to their shaft
 308 S|Crank bearing|
 309 S|Ratchet wheel|
 310 S|Case of the ratchet|
@@ -329,7 +329,7 @@ MAP = '''
 321 S|Rocker of the right wheels’ shaft; of the left|
 322 S|The four uprights|
 323 S|Arm of the crank|The wooden grip
-324 ?||
+324 S|Arm of the crank|A thin disc at the end of the grip on A/163. We read it as this washer
 325 S|Pawl|
 326 S|Leaf spring of the pawl|
 327 S|Arm of the crank|The rod in the grip
@@ -367,12 +367,12 @@ MAP = '''
 359 x||His drawing has them. The seventh difference never receives a carry, so they would do nothing. The museum left them out too
 360 S|Carry pinion, 2F|The nose on it
 361 S|Detent roller, 6J|Found missing on 24 December and added
-362 s|Spring case of the detent, 3S|Found missing on 24 December and added. The spring inside is not modelled
+362 S|Spring case of the detent, 3S|Found missing on 24 December and added. The spring inside it is ours
 363 S|Detent arm, 4G|Found missing on 24 December and added
-364 x||
+364 S|Carry wheel, 7N; Carry pinion, 2F|Sunk screws
 365 l||
-366 x||
-367 x||
+366 S|Bearing of the crank shaft; Cap of the crank shaft’s bearing|A/167 shows it
+367 S|Carry wheel, 7N|One long key, as he draws it. The bevel wheel’s is ours
 368 S|Bar of the sectors, 23E; Bar of the third column’s sectors, 24E|
 369 S|Cams 1A and 2A|Cut by us to his follower and his times; one short piece is his
 370 S|Cams 3A and 4A|
@@ -401,7 +401,7 @@ MAP = '''
 393 ?||
 394 S|Rocker axle|
 395 S|Foot plate|
-396 s|Pins of the locks’ bell cranks|
+396 S|Rocker axle|Each lock crank has its own axle
 397 S|Link of the left locks, 4X; of the right locks|
 398 S|Lifting handles 5E5 and 5E6|
 399 S|Rocker axle|
@@ -424,21 +424,21 @@ MAP = '''
 416 l||
 417 l||
 418 l||
-419 ?||
+419 ?||Our cams are fixed to their shaft, each pair as one
 420 l||
 421 S|Upper tray|
 422 S|Upper tray; Lower tray|
 423 S|Upper tray; Lower tray|
-424 S|Stand of the long shaft; Bearing of the long shaft|
+424 S|Stand of the long shaft; End arch; Bearing of the long shaft|
 425 S|Cam stack pillar|
 426 S|Upper bearing plate; Lower bearing plate|
 427 l||
 428 l||
 429 l||
 430 l||
-431 s|Bracket of the pulley|
-432 ?||
-433 x||
+431 s|Bracket of the pulley|One bracket. Its shape is ours
+432 ?||As he draws them on A/167, the pillars’ bolts end 1 mm below the rails
+433 S|Bolt of the pillar|
 434 l||
 435 l||
 436 l||
@@ -479,8 +479,8 @@ def write(out, M):
     assert num['modelled']+num['simple']+num['missing']+num['unclear'] == num['own'] and num['taken']+num['left'] == num['museum'], num
     G = {k: dict(name=v[0],read=v[1],tested=v[2]) for k, v in GROUPS.items()}; assert set(o['group'] for o in out) == set(G), set(o['group'] for o in out)^set(G)
     rows = [dict(o,origin=SHORT.get(o['origin'],o['origin'])) for o in out]
-    json.dump(dict(date='2026-12-24',numbers=num,groups=G,rows=[{k: v for k, v in o.items() if v not in ('',[],None)} for o in rows],model=[{k: m[k] for k in ('name','solids','source','ours') if m.get(k)} for m in M]),open(os.path.join(ROOT,'artifacts/de2-clean/web/register.json'),'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
-    sh = lambda o: ', '.join(o['sheets']) or ', '.join(o['marks']); L = ['---','category: feature','---','','# Difference Engine No. 2: parts register','',f"Written by `plan/sources/de2/clean/claude/parts_map.py` on 24 December 2026. The same list, with a search box, is the page `register.html`.",'',
+    json.dump(dict(date='2026-12-25',numbers=num,groups=G,rows=[{k: v for k, v in o.items() if v not in ('',[],None)} for o in rows],model=[{k: m[k] for k in ('name','solids','source','ours') if m.get(k)} for m in M]),open(os.path.join(ROOT,'artifacts/de2-clean/web/register.json'),'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+    sh = lambda o: ', '.join(o['sheets']) or ', '.join(o['marks']); L = ['---','category: feature','---','','# Difference Engine No. 2: parts register','',f"Written by `plan/sources/de2/clean/claude/parts_map.py` on 25 December 2026. The same list, with a search box, is the page `register.html`.",'',
      f"Doron Swade’s published *Technical Description* names or describes {num['book']} parts. This register sets each of them against our model. It isn’t a count of all 8,000 pieces: the museum’s own parts lists aren’t public, so we have nothing to check that number against.",'','| | Parts |','|---|---|',f"| Drawn by Babbage, or not said to be added | {num['own']} |",f"| … in our model | {num['modelled']} |",f"| … in our model, but simplified | {num['simple']} |",f"| … he draws it and we **don’t** have it | {num['missing']} |",f"| … not in our model, and the book doesn’t say who drew it | {num['unclear']} |",f"| Added by the museum | {num['museum']} |",f"| … taken over by us | {num['taken']} |",f"| … left out on purpose | {num['left']} |",'',
      f"Our model has {num['names']} named kinds of part and {num['solids']:,} solids.",'','Who drew a part is partly a judgement: we read it out of the book’s wording.','','## He draws it and we don’t have it','','None of these changes a figure in the model.','','| Part | Sheet | Note |','|---|---|---|']
     L += [f"| {o['book']} | {sh(o)} | {o['note']} |" for o in out if o['status'] == 'x']+['','## In the model, but simplified','','| Part | Our name | How |','|---|---|---|']+[f"| {o['book']} | {o['ours']} | {o['note']} |" for o in out if o['status'] == 's']+['','## How each group was read and tested','','| Group | Read | Tested |','|---|---|---|']+[f"| {g['name']} | {g['read']} | {g['tested']} |" for g in G.values()]+['','## Every part','']

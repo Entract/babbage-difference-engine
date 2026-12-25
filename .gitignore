@@ -3,3 +3,6 @@ site/audio/
 site/img/a163.jpg
 site/img/a170-cams.webp
 site/img/a171-*.webp
+node_modules/
+bin/
+obj/

@@ -1,0 +1,1 @@
+{ "private": true, "description": "Only for export_scene.mjs: a canvas for Node, so that the digits, the printed lines and the marks in the plaster can be painted outside a browser", "dependencies": { "@napi-rs/canvas": "1.2.1" } }

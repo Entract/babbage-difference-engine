@@ -49,7 +49,8 @@ def plate(a,b):                                              # a, b: rear and fr
 PIN=dict(units=61.35+27.05-49.70,tens=61.35-27.05-49.70)      # the spindles' y about the sector shaft: middle from A/176 and A/172, 54.1 apart (A/172)
 small=lambda y: [y-p*i+p*2 for i in range(20)]                 # small teeth from two teeth in front of the pinion to 9 digits behind it
 O['bar']=polys(bar); O['plate']={k:polys(plate(*{'units':(Y(320),Y(1337)),'tens':(Y(45),Y(1067))}[k])) for k in PIN}
-guide=Polygon([(X(a),Y(b)) for a,b in ((397,308),(865,308),(865,390),(650,390),(650,1413),(875,1413),(875,1497),(397,1497))]).difference(Point(0,0).buffer(56.5,90)); O['guide']=dict(tongue=polys(guide.intersection(box(-70,-200,X(570),200))),body=polys(guide.intersection(box(X(570),-200,50,200))))
+SCREWS=[(x,y) for x in (-60.3,-29.) for y in (-78.5,79.7)]      # the casting P stands on the results column's lower bearing plate with a broad foot and four slotted screws: A/161, A/174 (14.1 thick), A/176
+guide=Polygon([(X(a),Y(b)) for a,b in ((397,308),(865,308),(865,390),(650,390),(650,1413),(875,1413),(875,1497),(397,1497))]).difference(Point(0,0).buffer(56.5,90)); O['guide']=dict(tongue=polys(guide.intersection(box(-70,-200,X(570),200))),body=polys(guide.intersection(box(X(570),-200,50,200))),foot=polys(box(-73.8,-91.6,-15.4,92.1).difference(Point(0,0).buffer(23.5,48)).difference(shapely.union_all([Point(p).buffer(4.2,24) for p in SCREWS]))),screws=[list(p) for p in SCREWS])
 # heights about the bottom of a digit's own wheel (A/174, y1 crop: .16334 mm a px)
 z=lambda y: 20.583-(y-835)*.16334
 O['z']=dict(sector=[7.85,21.69],bar=[z(980),z(905)],pinion=dict(units=z(906),tens=z(848.5)-25.4),plate=dict(units=[z(906)-14.77-5.4,z(906)-14.77],tens=[z(848.5)-25.4+14.77,z(848.5)-25.4+14.77+5.4]),tab=[18.17,21.42],finger=[18.28,21.3],block=[-5.3,32.7],lug=[21.42-3.25-3,21.42],tongue=[z(890),z(860)])
@@ -79,6 +80,7 @@ def edge(g):                                                 # the notches for t
     for i in range(10): c=-308.8+74.27+P0*i; g=g.difference(Polygon([(U(145)-.1,c-P0/2),(7.35,c),(U(145)-.1,c+P0/2)]))
     return g
 body=box(mid-9.2,V(1700),mid+9.2,V(1700)+1e-3); O['tall']=dict(lower=polys(edge(box(U(145),V(1750),wtip-3.2+.02,V(536))).union(swap(rack(p,wtip-3.2,wtip,dz),lambda u,v:(v,u))).difference(box(U(343),V(1660),U(421),V(635)))),bar=[U(343)+.1,V(1640),U(421)-.1,V(1495)],strip=polys(swap(rack(p,12.28,15.55,small(0)),lambda u,v:(v,-u)).union(box(9.2,-2.6*p,12.3,17.8*p))),depth=9.2,foot=V(560),top=0.)
+O['z']['plates']=[round(v,3) for v in json.load(open(os.path.join(W,'frame.json'),encoding='utf8'))['face']]      # between these two the engine's bearing plates leave room
 json.dump(O,open(os.path.join(W,'printer.json'),'w'),separators=(',',':')); O['_']=0
 for k in ('z','x','spin','mid','wheel'): print(k,{a:b for a,b in O[k].items() if a!='polys'} if isinstance(O[k],dict) else O[k])
 print('wheel tip clearance to tall rack root',round(Yw-98.07-(wtip-3.2),2),'pieces of wheel',len(O['wheel']['polys']),'tall lower',len(O['tall']['lower']),'root/tip off the ink',round(root,2),round(tip,2),'used',round(wtip-3.2,2),round(wtip,2))

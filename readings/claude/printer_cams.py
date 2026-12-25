@@ -149,22 +149,26 @@ def gear(N,pitch,bore,ph,web=None):
         g=g.difference(w.buffer(-4).buffer(4))
     return g
 HP=12.7; N1,N2=50,108; R1,R2=N1*HP/2/np.pi,N2*HP/2/np.pi; y4,z4=-85.47,None; dist=2*(R1+R2)+.25; dy=S[0]-y4; z4=S[1]-np.sqrt(dist**2-dy**2); al=np.degrees(np.arctan2(dy,np.sqrt(dist**2-dy**2)))      # 4C lies under the engine's cam shaft, 151 mm below the lower plate: A/167 puts it at -948.1
-out['gears']=dict(cam=polys(gear(N1,HP,BORE,0,(34,86,5))),idler=polys(gear(N2,HP,12.05,0,(40,204,6))),shaft=polys(gear(N1,HP,17.45,0,(34,86,5))),n=[N1,N2],line=al,at=[[(S[0]+y4)/2,(S[1]+z4)/2],[y4,z4]]); print('4C at',round(z4,1),'(A/167: -948.1); idler radius',round(R2,1))
+out['gears']=dict(cam=polys(gear(N1,HP,BORE,0,(34,86,5))),idler=polys(gear(N2,HP,12.05,0,(40,204,6))),shaft=polys(gear(N1,HP,15.05,0,(34,86,5))),n=[N1,N2],line=al,at=[[(S[0]+y4)/2,(S[1]+z4)/2],[y4,z4]]); print('4C at',round(z4,1),'(A/167: -948.1); idler radius',round(R2,1))
 # ---- the frame, A/172, A/173, A/174, A/163. One list of flat pieces: axis x = seen from the end (y, z), axis z = plan (x, y), axis y = seen from the front (x, z)
 F=[]; src='Babbage’s drawings A/172 and A/173'
-def add(name,g,lo,hi,axis='x',note='',s=src):
+def add(name,g,lo,hi,axis='x',note='',s=src,**more):
     if axis=='x': pp=polys(g,lambda x,y: (x+S[0],S[1]-y))
     else: pp=polys(g,lambda x,y: (x,y))
-    F.append(dict(name=name,note=note,src=s,axis=axis,polys=pp,span=[round(lo,2),round(hi,2)]))
+    F.append(dict(name=name,note=note,src=s,axis=axis,polys=pp,span=[round(lo,2),round(hi,2)],**more))
 XP=lambda p: -(p+143.4)                                       # A/173: p mm down the plan from the printer's outer flange line
 T0,T1,X0=-216.,136.7,356.; win=box(-306,-166,306,85.5)
 strut=shapely.union_all([box(-94,-167,94,-97).difference(Point(-60,-97).buffer(.1)),box(-21.5,-98,21.5,86),Point(0,0).buffer(38,48),Polygon(arc(38,125,55)+[(21.5,-97),(-21.5,-97)]).buffer(0),Point(139.1,-180.2).buffer(26),Point(84.2,104.3).buffer(34),Point(107.2,89.1).buffer(26)])
 strut=strut.buffer(-10).buffer(10).union(box(-21.5,-98,21.5,86)); web=box(-X0,T0,X0,T1).difference(win.difference(strut.union(Point(295.9,-156.4).buffer(23)))).buffer(-7,quad_segs=6).buffer(7,quad_segs=6)
 ears=shapely.union_all([Point(380.3,53.3).buffer(27),box(340,26,380,80),Polygon([(340,-206),(452,-206),(468,-194),(468,-172),(436,-112),(340,-112)])]).buffer(-5).buffer(5); web=web.union(ears)      # A/173 shows the sides running on to the front, to carry the paper's shaft. The upper ears, for the ink rollers, are the museum's way
+FIX=[(x,y) for x in (186.3,-194.7) for y in (-187.,101.8)]      # the four bolts into the engine's left uprights: their heights from the cross ticks on A/163, each in the middle of its upright. He draws no bolt; bosses, thickness and heads are ours
 for n,(a,b),out_ in (('right',(12.5,25.5),(-25.35,12.5)),('left',(457.5,470.5),(470.5,510.5))):
-    h=[Point(0,0).buffer(14.4,48),Point(380.3,53.3).buffer(11.15,32),Point(295.9,-156.4).buffer(8.05,32)]+[Point(p).buffer(5.25,32) for p in ((381.6,-155.6),(413.,-132.4))]+[Point(428.6,-168.4).buffer(6.05,32),Point(P['P']).buffer(8.15,32),Point(66.2,-123.9).buffer(10.95,32),Point(-66.2,-123.9).buffer(10.95,32),Point(P['T']).buffer(8.05,32)]+([Point(P['V']).buffer(6.75,32)] if n=='right' else [])+([Point(107.3,89.).buffer(10.,32)] if n=='right' else []); note='Two of these carry the printer’s shafts. The openings are his, dashed on A/172.'
+    h=[Point(0,0).buffer(14.4,48),Point(380.3,53.3).buffer(11.15,32),Point(295.9,-156.4).buffer(8.05,32)]+[Point(p).buffer(5.25,32) for p in ((381.6,-155.6),(413.,-132.4))]+[Point(428.6,-168.4).buffer(6.05,32),Point(P['P']).buffer(8.15,32),Point(66.2,-123.9).buffer(10.95,32),Point(-66.2,-123.9).buffer(10.95,32),Point(P['T']).buffer(8.05,32)]+([Point(P['V']).buffer(6.75,32)] if n=='right' else [])+([Point(107.3,89.).buffer(10.,32)]+[Point(p).buffer(6.6,24) for p in FIX] if n=='right' else []); note='Two of these carry the printer’s shafts. The openings are his, dashed on A/172.'
     add('Printer frame, side',web.difference(shapely.union_all(h)),XP(b),XP(a),note=note)
     rim=box(-X0,T0,X0,T1).difference(box(-X0+13,T0+12.5,X0-13,T1-12.5)); add('Printer frame, side',rim,XP(out_[1]),XP(out_[0]),note=note)
+    if n=='right':
+        s_='Babbage’s drawing A/163'; ours='He marks the four places with a stroke each. Bosses, thickness and heads are ours.'; add('Printer frame, side',shapely.union_all([Point(p).buffer(14.5,32).difference(Point(p).buffer(6.6,24)) for p in FIX]),XP(out_[1]),XP(out_[0]),note=note)
+        add('Bolt of the printer',shapely.union_all([Point(p).buffer(6.35,24) for p in FIX]),XP(b),XP(-41.15),s=s_,note='Four of these hold the printer to the engine’s frame. The two upper ones carry most of its weight.',more=ours,mat='steel'); add('Bolt of the printer',shapely.union_all([rotate(Point(p).buffer(11.3,quad_segs=1),45,origin=p) for p in FIX]),XP(b+8.5),XP(b),s=s_,note='Four of these hold the printer to the engine’s frame. The two upper ones carry most of its weight.',more=ours,mat='steel')
 for a,b,f0,f1 in ((-318.8,-305.8,-343.,-318.8),(305.8,318.8,318.8,343.)): add('Printer frame, end',shapely.union_all([box(a,T0+13,b,T1-13).difference(box(-1e3,-167.5,1e3,85.5)),box(f0,T0,f1,T0+12.5),box(f0,122.3,f1 if f1<0 else 356,T1)]),XP(457.5),XP(25.5),note='It ties the two sides together.'); 
 # two beams along the top, plates hung from them, and the two cheeks
 bm=lambda c: shapely.union_all([box(c-34.5,T0-14,c+34.5,T0),box(c-6,T0-40,c+6,T0-14)])

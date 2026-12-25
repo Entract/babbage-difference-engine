@@ -1,0 +1,250 @@
+24.29	Crank and main bevel wheels | Crank and main bevel wheels	294	0	still	585 36 -132
+20.13	Cam shaft | Crank and main bevel wheels	98	0	moves	586 32 -115
+18.88	Cam 9A | Cam shaft	49	535	moves	585 36 -658
+18.85	Cam 21A | Cam shaft	49	423	moves	586 36 -416
+18.85	Cam 20A | Cam shaft	49	0	moves	586 36 -420
+18.84	Cam 18A | Cam shaft	49	430	moves	586 36 -480
+18.80	Cam 23A | Cam shaft	49	378	moves	585 36 -342
+18.77	Cam 25A | Cam shaft	49	543	moves	585 36 -282
+18.75	Cam 17A | Cam shaft	49	0	moves	586 36 -523
+18.72	Cam 24A | Cam shaft	49	378	moves	585 36 -299
+18.72	Cam 6A | Cam shaft	49	445	moves	585 36 -696
+18.71	Cam 27A | Cam shaft	49	385	moves	585 36 -222
+18.71	Cam 15A | Cam shaft	49	378	moves	586 36 -567
+18.71	Cam 19A | Cam shaft	49	520	moves	585 36 -464
+18.71	Cam 13A | Cam shaft	49	595	moves	586 36 -583
+18.70	Cam 14A | Cam shaft	49	385	moves	586 36 -570
+18.70	Cam 16A | Cam shaft	49	370	moves	585 36 -554
+18.52	Cam 11A | Cam shaft	49	535	moves	586 35 -620
+18.07	Cam 10A | Cam shaft	49	715	moves	586 36 -643
+18.07	Cam 12A | Cam shaft	49	505	moves	586 36 -605
+18.07	Cam 22A | Cam shaft	49	475	moves	586 35 -359
+18.07	Cam 4A | Cam shaft	49	0	moves	585 35 -730
+18.07	Cam 5A | Cam shaft	49	0	moves	585 35 -717
+18.07	Cam 7A | Cam shaft	49	0	moves	586 36 -692
+18.07	Cam 8A | Cam shaft	49	0	moves	586 36 -680
+18.07	Cam 26A | Cam shaft	49	0	moves	585 35 -250
+18.07	Cam 28A | Cam shaft	49	0	moves	586 36 -202
+17.78	Bevel wheel of the long shaft | Long shaft to the printer, 4C	98	0	moves	673 43 -961
+17.76	Bevel wheel under the cams | Cam shaft	49	0	moves	598 45 -860
+16.80	Bevel wheel under the cams | Foot of the cam shaft	49	363	moves	600 45 -861
+15.53	Cam 3A | Cam shaft	49	0	moves	589 34 -733
+14.79	Long shaft to the printer, 4C | Pin of the collar	49	505	moves	-2045 36 -948
+14.75	Long shaft to the printer, 4C | Pin of the two cams	49	460	moves	-1932 36 -948
+14.34	Bearing of the long shaft | Bolt of the long shaft’s bearing	882	0	still	731 3 -962
+14.00	Carry pinion, 2F | Carry shafts’ bevel wheels	294	490	moves	328 152 -216
+13.89	Carry pinion, 2F | Carry pinion, 2F	196	0	still	331 152 -217
+13.70	Carry pinion, 2F | Register disc, 2D	98	0	still	351 152 -217
+13.40	Carry shafts’ bevel wheels | Carry shafts’ bevel wheels	1274	0	still	63 153 -217
+13.40	Carry shafts’ bevel wheels | Long shaft of the carry arms, 2B	686	0	still	-292 153 -217
+13.01	Upper tray | Upper tray	49	0	still	292 251 747
+12.17	Bevel wheel of the column shaft | Column shaft	49	0	still	-1674 308 -664
+12.03	Spring of the first difference’s column | drive_l	49	0	still	-887 1 755
+11.85	Spring of the first difference’s column | Spring of the first difference’s column	49	0	still	-887 -1 811
+11.79	Gear of the printer’s cam shaft | Sleeve of the cam shaft	49	0	still	-1343 29 -329
+11.79	Bar of the wheel between | Pin of the wheel between	49	0	still	-1285 34 -628
+11.77	Lower end of the carry levers’ shaft | Toothed segment of the carry levers’ reset	196	700	moves	-3 88 -342
+11.77	Lower end of the third column’s carry levers’ shaft | Toothed segment of the third column’s lever reset	147	520	moves	-528 89 -369
+11.77	Lower end of the sectors’ shaft | Toothed segment of the sectors’ restoring arms	196	498	moves	89 -49 -488
+11.77	Lower end of the third column’s sectors’ shaft | Toothed segment of the third column’s restoring arms	196	678	moves	-88 -50 -236
+11.23	Bevel wheel of the column pattern wheels | Shaft of the column pattern wheels	49	0	still	-1728 255 -664
+10.82	Arm of cams 15A and 16A | Follower of cams 15A and 16A	98	0	still	437 150 -567
+10.81	Arm of cams 5A and 6A | Arm of cams 5A and 6A	49	0	still	767 -9 -806
+10.80	Arm of cams 7A and 8A | Arm of cams 7A and 8A	49	0	still	496 -129 -806
+10.79	Arm of cams 1A and 2A | Follower of cams 1A and 2A	98	0	still	750 125 -768
+10.67	Arm of cams 3A and 4A | Follower of cams 3A and 4A	98	0	still	691 -118 -733
+10.65	Arm of cams 13A and 14A | Follower of cams 13A and 14A	98	0	still	650 211 -583
+10.37	Arm of cams 15A and 16A | Shaft of cams 15A and 16A	49	438	moves	438 151 -573
+10.37	Arm of cams 13A and 14A | Shaft of cams 13A and 14A	49	618	moves	650 211 -597
+10.36	Arm of cams 3A and 4A | Shaft of cams 3A and 4A	49	618	moves	692 -118 -748
+10.36	Arm of cams 1A and 2A | Shaft of cams 1A and 2A	49	438	moves	751 124 -774
+10.00	Carry shafts’ bevel wheels | Register disc, 2D	147	0	moves	349 149 -213
+9.85	comb_l | rail_screw	343	0	still	-1015 52 686
+9.25	Case of the ratchet | Case of the ratchet	49	0	still	844 62 -31
+9.07	Lower end of the carry levers’ shaft | warning_shaft	196	520	moves	-3 87 -87
+9.07	Lower end of the third column’s carry levers’ shaft | warning_shaft	147	588	moves	-174 87 -78
+8.50	Arm of cams 3A and 4A | Arm of cams 3A and 4A	49	0	still	693 -117 -806
+8.50	Arm of cams 13A and 14A | Arm of cams 13A and 14A	49	0	still	649 210 -806
+8.50	Arm of cams 15A and 16A | Arm of cams 15A and 16A	49	0	still	438 149 -806
+8.50	Arm of cams 1A and 2A | Arm of cams 1A and 2A	49	0	still	749 123 -806
+8.48	Rocker of the third column’s carry levers | Rocker of the third column’s carry levers	294	0	moves	-125 118 -739
+8.46	Rocker of the carry levers’ shaft | Rocker of the carry levers’ shaft	392	0	moves	-658 65 -739
+8.40	Rocker of the sectors | Rocker of the sectors	588	0	moves	-835 -69 -740
+8.40	Rocker of the third column’s sectors | Rocker of the third column’s sectors	588	0	moves	52 -106 -739
+8.31	Rocker of the left wheels’ shaft | Rocker of the left wheels’ shaft	392	0	moves	-1013 -18 -740
+8.31	Rocker of the right wheels’ shaft | Rocker of the right wheels’ shaft	392	0	moves	-480 32 -740
+7.85	Bell crank of the right locks | Bell crank of the right locks	392	0	still	209 24 -761
+7.85	Bell crank of the left locks | Bell crank of the left locks	392	0	still	31 24 -760
+7.82	Follower of cams 3A and 4A | Shaft of cams 3A and 4A	98	618	moves	691 -118 -733
+7.82	Follower of cams 7A and 8A | Shaft of cams 7A and 8A	98	475	moves	496 -129 -680
+7.79	Follower of cams 5A and 6A | Shaft of cams 5A and 6A	98	0	moves	767 -9 -708
+7.79	Follower of cams 15A and 16A | Shaft of cams 15A and 16A	98	543	moves	437 150 -558
+7.79	Follower of cams 13A and 14A | Shaft of cams 13A and 14A	98	663	moves	650 211 -583
+7.76	Bolt of the printer | Left back upright	49	0	still	-1264 220 -121
+7.76	Bolt of the printer | Left front upright	98	0	still	-1264 -161 -410
+7.72	Collars of the third column’s sectors | Lower end of the third column’s sectors’ shaft	392	0	moves	-798 -49 -732
+7.72	Collars of the carry levers’ shaft | Lower end of the carry levers’ shaft	392	438	moves	-713 90 -732
+7.72	Collars of the right wheels’ shaft | Lower end of the right wheels’ shaft	392	0	still	-532 1 -729
+7.72	Collars of the sectors | Lower end of the sectors’ shaft	392	0	still	89 -50 -737
+7.72	Collars of the third column’s carry levers | Lower end of the third column’s carry levers’ shaft	294	0	still	-174 88 -750
+7.72	Collars of the left wheels’ shaft | Lower end of the left wheels’ shaft	392	0	moves	0 -1 -742
+7.63	Follower of cams 1A and 2A | Shaft of cams 1A and 2A	98	370	moves	750 125 -758
+7.56	Toothed segment of the sectors’ restoring arms | Toothed segment of the sectors’ restoring arms	196	0	still	75 -61 -493
+7.56	Toothed segment of the right wheels’ drive arms | Toothed segment of the right wheels’ drive arms	196	0	still	191 12 -444
+7.56	Toothed segment of the left wheels’ drive arms | Toothed segment of the left wheels’ drive arms	196	0	still	-11 14 -262
+7.56	Toothed segment of the third column’s restoring arms | Toothed segment of the third column’s restoring arms	196	0	still	-101 -63 -211
+7.40	Body of the clutch | Screws of the bolt	98	0	still	698 9 -56
+7.21	Arms for the weights | Plate of the control	49	0	still	-2123 332 -539
+7.17	Plate of the control | Screw of the drop latch	49	0	still	-2123 6 -774
+6.75	End support of the lower bar | Screw of the cap	49	0	still	-2055 432 -523
+6.75	End support of the lower bar | End support of the lower bar	49	0	still	-1994 432 -612
+6.74	Bolt of the end support | End support of the lower bar	49	0	still	-2109 432 -621
+6.62	Printer frame, side | Stud of the ink lever	49	0	still	-1768 32 -153
+6.48	Bracket of the upper crank | Pin of an angle crank	49	0	still	-1305 -49 662
+6.46	Toothed segment of the carry levers’ reset | Toothed segment of the carry levers’ reset	196	0	still	-13 104 -322
+6.46	Toothed segment of the third column’s lever reset | Toothed segment of the third column’s lever reset	147	0	still	-164 104 -392
+6.31	Bar of the ink bath | Printer frame, side	98	0	still	-1316 -425 -119
+6.24	Screw of the slider block | Upper bearing plate	392	0	still	-988 40 757
+6.24	Lower bearing plate | Screw of the slider block	392	0	still	-988 40 -132
+6.24	Bolt of the long shaft’s bearing | Cap of the long shaft’s bearing	1176	0	still	731 3 -942
+6.22	Pin of an angle crank | Post of the first lock’s crank	49	0	still	-1305 -51 -13
+6.20	Lower bearing plate | Screw of the guide	49	0	still	-1214 25 -132
+6.14	Follower of cams 21A and 22A | Roller’s pin, cams 21A and 22A	196	0	moves	719 158 -366
+6.14	Bolt of the long shaft’s bearing | End arch	98	0	still	731 -12 -983
+6.14	Bolt of the long shaft’s bearing | Stand of the long shaft	196	0	still	-755 -12 -983
+6.14	Screw of a leaf spring | Table frame	49	0	still	-1980 -278 -612
+6.11	Follower of cams 17A and 18A | Roller’s pin, cams 17A and 18A	196	0	still	534 157 -502
+6.11	Follower of cams 19A and 20A | Roller’s pin, cams 19A and 20A	196	0	moves	460 -23 -448
+6.11	Follower of cams 25A and 26A | Roller’s pin, cams 25A and 26A	196	0	moves	418 -42 -266
+6.11	Follower of cams 23A and 24A | Roller’s pin, cams 23A and 24A	196	0	moves	540 209 -327
+6.11	Follower of cams 27A and 28A | Roller’s pin, cams 27A and 28A	196	0	still	533 159 -212
+6.07	Pin of a leaf spring | Table frame	49	0	still	-1980 -277 -620
+6.02	Printer cam 2A7 | Sleeve of the cam shaft	49	0	still	-1436 15 -297
+6.00	Arm of cams 5A and 6A | Shaft of cams 5A and 6A	49	0	moves	768 -14 -723
+6.00	Arm of cams 7A and 8A | Shaft of cams 7A and 8A	49	0	moves	497 -134 -698
+5.80	Shaft of cams 15A and 16A | Shaft of cams 15A and 16A	49	0	still	438 146 -539
+5.51	Carriage of the large punches | Pin of the large punches’ carriage	49	0	still	-1720 -189 -170
+5.41	Printer cam 2A9 | Sleeve of the cam shaft	49	0	still	-1469 19 -293
+5.37	Follower of cams 11A and 12A | Follower of cams 11A and 12A	196	0	still	419 -23 -612
+5.37	Follower of cams 11A and 12A | Roller’s pin, cams 11A and 12A	98	0	moves	416 54 -612
+5.36	Printer cam 2A10 | Sleeve of the cam shaft	49	0	still	-1484 19 -293
+5.36	Printer cam 2A4 | Sleeve of the cam shaft	49	0	still	-1393 19 -293
+5.32	Printer cam 2A8 | Sleeve of the cam shaft	49	0	still	-1452 19 -293
+5.28	Bell crank of the left locks | Rocker axle	588	430	moves	-1033 -94 -761
+5.28	Link to the right wheels’ drive arms | Rack of the right wheels’ drive arms	98	370	moves	408 62 -443
+5.28	Link to the left wheels’ drive arms | Rack of the left wheels’ drive arms	98	550	moves	335 62 -262
+5.28	Link to the third column’s lever reset | Rack of the third column’s lever reset	98	550	moves	348 153 -392
+5.28	Link to the sectors’ restoring arms | Rack of the sectors’ restoring arms	98	528	moves	204 -101 -506
+5.28	Link to the third column’s restoring arms | Rack of the third column’s restoring arms	98	363	moves	147 -101 -207
+5.28	Rack of the sectors’ restoring arms | Rack of the sectors’ restoring arms	588	0	still	146 -101 -507
+5.28	Rack of the right wheels’ drive arms | Rack of the right wheels’ drive arms	686	0	still	408 62 -452
+5.28	Rack of the third column’s lever reset | Rack of the third column’s lever reset	735	0	still	349 153 -392
+5.28	Rack of the carry levers’ reset | Rack of the carry levers’ reset	784	0	still	333 153 -331
+5.28	Link to the carry levers’ reset | Rack of the carry levers’ reset	98	370	moves	333 153 -331
+5.28	Rack of the left wheels’ drive arms | Rack of the left wheels’ drive arms	686	0	still	337 62 -271
+5.28	Rack of the third column’s restoring arms | Rack of the third column’s restoring arms	588	0	still	148 -101 -217
+5.23	Follower of cams 9A and 10A | Follower of cams 9A and 10A	196	0	still	408 17 -651
+5.23	Follower of cams 9A and 10A | Roller’s pin, cams 9A and 10A	98	0	still	417 91 -651
+5.20	Bell crank of the right locks | Rocker axle	588	468	moves	-500 -39 -762
+5.20	Link to the sectors’ restoring arms | Link to the sectors’ restoring arms	196	0	still	350 -102 -506
+5.20	Link to the right wheels’ drive arms | Link to the right wheels’ drive arms	196	0	still	534 55 -452
+5.20	Link to the third column’s lever reset | Link to the third column’s lever reset	196	0	still	648 152 -392
+5.20	Link to the carry levers’ reset | Link to the carry levers’ reset	196	0	still	632 152 -331
+5.20	Link to the left wheels’ drive arms | Link to the left wheels’ drive arms	196	0	still	464 55 -271
+5.20	Link to the third column’s restoring arms | Link to the third column’s restoring arms	196	0	still	352 -102 -216
+5.16	Rocker axle | Rocker of the third column’s sectors	588	558	moves	-303 -114 -739
+5.16	Rocker axle | Rocker of the sectors	588	430	moves	-125 -77 -739
+5.15	Rocker axle | Rocker of the left wheels’ shaft	588	618	moves	-303 -4 -739
+5.13	Rocker axle | Rocker of the third column’s carry levers	441	370	moves	-480 127 -739
+5.13	Rocker axle | Rocker of the right wheels’ shaft	588	370	moves	-125 2 -740
+5.12	Rocker axle | Rocker of the carry levers’ shaft	588	550	moves	52 65 -739
+4.90	Follower of cams 17A and 18A | Link to the sectors’ restoring arms	98	0	moves	351 -102 -497
+4.90	Follower of cams 19A and 20A | Link to the right wheels’ drive arms	98	0	moves	534 56 -443
+4.90	Follower of cams 21A and 22A | Link to the third column’s lever reset	98	0	moves	648 152 -383
+4.90	Follower of cams 23A and 24A | Link to the carry levers’ reset	98	0	moves	632 153 -322
+4.90	Follower of cams 25A and 26A | Link to the left wheels’ drive arms	98	0	moves	464 55 -261
+4.90	Follower of cams 27A and 28A | Link to the third column’s restoring arms	98	0	moves	353 -102 -207
+4.87	Bracket of the pulley | Pin of the pulley	98	0	still	113 -101 -1041
+4.76	Lower end of the sectors’ shaft | restorer	196	558	moves	-260 -46 -83
+4.76	Lower end of the third column’s sectors’ shaft | restorer	196	558	moves	-89 -58 -95
+4.75	Rack guide, 4K and 5K | Rack guide, 4K and 5K	294	0	still	-1246 183 -355
+4.64	Rack guide, 1H | Rack guide, 1H	294	0	still	-1251 -139 -527
+4.64	Rack guide, 1L | Rack guide, 1L	294	0	still	-1251 -139 -237
+4.38	Bell crank of the left locks | Link of the left locks, 4X	392	543	moves	-44 9 -769
+4.38	Bell crank of the right locks | Link of the right locks, 4X	392	445	moves	133 1 -769
+4.35	Link of the left locks, 4X | Link of the left locks, 4X	392	0	moves	-45 4 -756
+4.35	Link of the right locks, 4X | Link of the right locks, 4X	392	0	moves	133 4 -756
+4.35	Spindle | Spindle’s pinion	1470	0	still	-1636 -89 517
+4.29	Carriage of the small punches | Pin of the small punches’ carriage	49	0	still	-1720 249 -169
+4.21	Foot of the right lock | Link of the right locks, 4X	196	460	moves	137 4 -551
+4.21	Foot of the left lock | Link of the left locks, 4X	196	633	moves	-41 4 -550
+4.20	Pin of the upright link | Upright link of the first lock	98	0	moves	-1355 -79 -27
+4.13	Bar of the third column’s sectors, 24E | Rocker of the third column’s sectors	196	453	moves	62 -123 -590
+4.12	Bar of the sectors, 23E | Rocker of the sectors	245	370	moves	-488 -86 -590
+4.09	Printer cam 2A3 | Sleeve of the cam shaft	49	0	still	-1378 15 -307
+4.08	Printer cam 2A2 | Sleeve of the cam shaft	49	0	still	-1367 15 -307
+4.07	Printer cam 2A12 | Sleeve of the cam shaft	49	0	still	-1509 15 -307
+4.06	Printer cam 2A14 | Sleeve of the cam shaft	49	0	still	-1527 15 -307
+4.05	Printer cam 2A13 | Sleeve of the cam shaft	49	0	still	-1518 15 -307
+4.05	Printer cam 2A11 | Sleeve of the cam shaft	49	0	still	-1500 15 -307
+4.00	Rocker axle | Rocker beam	1568	0	still	208 -137 -762
+4.00	Printer cam 2A6 | Sleeve of the cam shaft	49	0	still	-1420 34 -292
+4.00	Detent arm, 4G | Detent arm, 4G	784	0	still	322 215 -288
+3.96	Printer cam 2A5 | Sleeve of the cam shaft	49	0	still	-1408 48 -311
+3.91	Rocker beam | Rocker beam	196	0	still	-419 -137 -780
+3.81	Bolt of the clutch | Bolt of the clutch	196	0	still	706 -2 -62
+3.78	Cap of the end support | Screw of the cap	49	0	still	-2055 432 -504
+3.75	zero_bar | zero_l	392	0	still	-593 27 25
+3.63	Collar beside the winding wheel | Pin of the collar	49	0	still	-2045 53 -952
+3.60	Bar of the first lock, 5L | Pin of the bar	98	0	still	-1270 -61 28
+3.27	Cam that brings them back | Pin of the two cams	49	0	still	-1930 41 -965
+3.00	Carriage for the columns | Rack for the columns	49	0	still	-1507 608 -565
+2.80	Bar of the ink bath | Cheek of the ink bath	49	0	still	-1561 -425 -122
+2.70	Cord of a weight | Weight that moves the lines	49	685	moves	-2104 -435 -371
+2.70	Cord of a weight | Weight that moves the columns	49	0	still	-2104 506 -344
+2.61	Fixed sleeve of the winding wheel | Screw of the washer	49	0	still	-2032 38 -930
+2.61	Catch for the lines | Screw of a catch	49	0	still	-2157 -278 -535
+2.61	Catch for the columns | Screw of a catch	49	0	still	-2157 346 -535
+2.59	Cord of the stop weight | Stop weight	49	0	still	-2039 -90 -1049
+2.32	Key of the winding clutch | Long shaft to the printer, 4C	49	558	moves	-2082 32 -936
+2.08	Lever of the ink pot | Pin of the ink pot’s pawl	49	0	still	-1817 -394 -167
+1.78	Rack of the small tray | Rack of the small tray	49	0	still	-1531 -58 -549
+1.73	box_screw | latch_box	10290	0	still	-824 56 295
+1.63	Bar bracket | Bar bracket	98	0	still	709 -37 -859
+1.59	Rocker beam | Screw	1470	0	still	-1065 148 -783
+1.45	Clock spring of the paper | Take-up drum	49	0	still	-1562 -385 -358
+1.45	Middle of the stereotype racks | Stereotype rack, wide end	1454	693	moves	-1650 -135 -358
+1.24	Clock spring of the paper | Sleeve of the ratchet	49	0	still	-1560 -370 -360
+1.07	Cord of the stop weight | Guide of the stop weight’s cord	98	0	still	-2039 -87 -812
+1.04	Shelf under the rack guide, I | Shelf under the rack guide, I	196	0	still	-1255 163 -484
+1.00	Spring case of the detent, 3S | Spring case of the detent, 3S	147	0	still	320 200 -378
+0.99	Rack guide, 2J | Rack guide, 2J	49	0	still	-1252 79 -474
+0.90	Screw of a catch | Shaft of the catches	98	0	still	-2155 -275 -537
+0.86	Trough of the stop weight | Wire to the crank	98	0	still	-1907 -85 -1062
+0.80	Bracket of the fixed pawl | Pin of the fixed pawl’s spring	49	0	still	-1690 -395 -417
+0.76	Arm of cams 11A and 12A | Bar of the third column’s sectors, 24E	49	505	moves	415 -115 -572
+0.74	Lever of the clutch | Wire to the crank	49	0	still	708 -131 -158
+0.70	Arm of cams 7A and 8A | Bar of the right locks, 13A	49	468	moves	498 -35 -824
+0.70	Wire to the crank | Wire to the crank	147	0	still	-1911 -97 -1062
+0.70	Middle of the stereotype racks | Stereotype rack, narrow end	458	573	moves	-1594 212 -358
+0.69	Arm of cams 9A and 10A | Bar of the sectors, 23E	25	430	moves	397 -80 -586
+0.66	Cam 13A | Follower of cams 13A and 14A	28	393	moves	561 199 -589
+0.60	Carry pinion, 2F | Carry wheel, 7N	10	715	moves	347 127 -179
+0.60	Angle crank of the first lock | Pin of the upright link	43	0	moves	-1359 -72 -21
+0.59	Cam 7A | Follower of cams 7A and 8A	1	0	still	578 -128 -690
+0.59	Leaf spring of the column trip | Screw of a leaf spring	49	0	still	-1990 54 -620
+0.59	Leaf spring of the line trip | Screw of a leaf spring	49	0	still	-1990 18 -620
+0.56	Cam 14A | Follower of cams 13A and 14A	9	700	moves	708 146 -578
+0.54	Bar of the ink bath | Ink bath	49	0	still	-1588 -426 -125
+0.53	Spring of the arm’s pawl | Spring of the arm’s pawl	49	0	moves	-1681 -393 -336
+0.44	Lower end of the right wheels’ shaft | drive_l	196	595	moves	178 -12 -78
+0.44	Lower end of the left wheels’ shaft | drive_l	196	415	moves	0 -12 -78
+0.42	detent0 | latch_spring	119	633	moves	-835 66 47
+0.41	Cam 15A | Follower of cams 15A and 16A	3	535	moves	437 52 -566
+0.40	Table frame | Table slides	49	0	still	-1383 601 -578
+0.39	reset_stops | stop_rail	343	0	still	-1011 68 701
+0.37	l0 | lever0	180	528	moves	-1088 41 85
+0.37	Crank and main bevel wheels | Lugs of the bevel wheel	98	0	still	691 31 -130
+0.37	Spring of the fixed pawl | Spring of the fixed pawl	49	595	moves	-1680 -395 -390
+0.35	Notched piece of the release lever | Spring of the release lever, 3W	49	0	still	332 -134 -534
+0.30	Cam 8A | Follower of cams 7A and 8A	1	0	still	453 -62 -679

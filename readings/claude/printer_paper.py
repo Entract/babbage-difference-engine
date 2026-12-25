@@ -122,6 +122,7 @@ P_['bellA']=polys(hub(hub(bar(V,B,7,10),B,15,10),V,9.5,6.15),B); P_['bellB']=pol
 P_['armC']=polys(hub(hub(bar(V7,D,8,11),D,24,11.15),V7,11.5,5.55),D)
 arms=hub(hub(hub(bar(D,DR,20,12).union(bar(DR,F0,7.5,7.5)),D,25,11.15),DR,14.7,6.05),F0,11.2,6.1); P_['arm']=polys(arms,D); P_['release']=polys(cam7.difference(Point(D).buffer(20,48)),D)
 P_['stop']=polys(bar(D,(360.25,132.5),8,3.6).difference(Point(D).buffer(24,48)),D); P_['ballarm']=polys(bar(D,(411,110),7,6).difference(Point(D).buffer(24,48)),D)
+coil=[(lambda r,a: (D[0]+r*math.cos(a),D[1]+r*math.sin(a)))(23.05+(34.55-23.05)*i/384,2*math.pi*7*i/384) for i in range(385)]; P_['coil']=polys(LineString(coil).buffer(.35,cap_style='flat',join_style='round'),D)      # clock spring 3G (A/165 fig. 7): he draws its innermost and outermost turns; seven turns in all are ours
 P_['ratchet']=polys(wheel,D); 
 def gear(c,rp,n,bore,ph):
     q=[]; 
@@ -129,7 +130,14 @@ def gear(c,rp,n,bore,ph):
         for t,hh in ((-.27,-2.4),(-.235,0),(-.14,1.75),(.14,1.75),(.235,0),(.27,-2.4)): a=math.radians(360/n*(i+t)+ph); q.append((c[0]+(rp+hh)*math.cos(a),c[1]+(rp+hh)*math.sin(a)))
     return Polygon(q).difference(Point(c).buffer(bore,48))
 line_=math.degrees(math.atan2(*(DR-D)[::-1])); rp=np.hypot(*(DR-D))/2-.04; P_['gearD']=polys(gear(D,rp,54,20,line_),D); P_['gearE']=polys(gear(DR,rp,54,6.05,line_+180+180/54),DR)
-P_['pawl5']=polys(hub(tooth5.union(bar((420,95),E5,3.5,5)),E5,6.6,3.7),E5); P_['pawl5c']=polys(lift5,E5); P_['pawl3']=polys(hub(tooth3,E7,6.4,3.4),E7)
+P_['pawl5']=polys(hub(tooth5.union(bar((420,95),E5,3.5,5)),E5,6.6,3.7),E5); P_['pawl5c']=polys(lift5,E5); P_['pawl3']=polys(hub(Polygon([(408.9,18.3),(407.4,22.9),(416.2,23.1),(424.,37.8),(430,38),(430.1,34.2),(416.3,16.6)]),E7,6.4,3.4),E7)      # its back without the spring's foot, which was read as part of it before
+# the leaf springs 5E and 3H (A/165 fig. 6 and A/172 agree): foot, leaf about its own root, the pin it bears on. From the pawl's pin, to the front and down
+from_=lambda pts,c: [(x+c[0],y+c[1]) for x,y in pts]; strip=lambda pts: LineString(pts).buffer(.4,cap_style='flat',join_style='round')
+F5,F7=(4.35,-21.6),(-7.7,-17.6); PIN5,PIN7=(7.35,7.2,1.8),(10.9,2.8,1.75)
+P_['foot5']=polys(Polygon([(4.1,-32),(5.8,-32),(5.8,-22.9),(4.9,-22.2),(4.7,-21.3),(4.1,-20.8)])); P_['leaf5']=polys(strip([F5,(4.6,-19),(6.3,-6.4),(8.1,1.4),(9.6,7.1),(10.4,10.1)]),F5)
+P_['foot3']=polys(Polygon([(-14.6,-25.9),(-12.7,-27.4),(-7.,-20.3),(-7.4,-18.6),(-7.2,-17.4),(-7.9,-17.2)])); P_['leaf3']=polys(strip([F7,(-.2,-9.9),(7.3,-3.75),(14.25,3.)]),F7)
+def follows(foot,pin): c=A(pin[:2]); r=c-A(foot); L=np.hypot(*r); n=A([-r[1],r[0]])/L; v=A([-c[1],c[0]]); return float(n@v/L)      # when the pawl turns by one degree, its spring bends back by this much
+print('springs bend',round(follows(F5,PIN5),3),round(follows(F7,PIN7),3),'degrees for each degree of their pawls; pin and leaf apart',[round(strip(q).distance(Point(p[:2]))-p[2],2) for q,p in (([F5,(4.6,-19),(6.3,-6.4),(8.1,1.4),(9.6,7.1),(10.4,10.1)],PIN5),([F7,(-.2,-9.9),(7.3,-3.75),(14.25,3.)],PIN7))],'mm')
 P_['hook']=polys(hub(Polygon([(318.8,109.7),(362,109.7),(385,113),(400,120),(409,123),(418,120.5),(421.5,114.5),(420,109)]+arc(E5,8.4,70,280,12)+[(428,95),(433,107),(433,117),(427,127),(418,132.5),(409,133.6),(398,131),(385,125),(370,122.2),(318.8,122.2)]).buffer(0),E5,8.4,3.7))
 P_['scythe']=polys(hub(scythe,K,11.2,7.15),K); P_['fork']=polys(hub(hub(bar(K,A4,5.6,3.6),K,11.2,7.15),A4,6.8,3.15),K); P_['horn']=polys(hub(hub(bar((-3.6,-181.3),K,4,6),K,11.2,7.15),(-3.6,-181.3),6.7,3.05),K)
 P_['inkarm']=polys(hub(hub(bar(K1,J3,5.2,4),K1,12.3,8.05),J3,8.6,4.95),K1); P_['inkcrank']=polys(hub(hub(bar(K1,C1,7,4.5),K1,12.3,8.05),C1,6.8,3.15),K1)
@@ -140,4 +148,4 @@ pl=A([lifted(off0-((lev_[i]-lev_.max())-(ip[i]-9.*(ip[i]>4.5)))) for i in range(
 f5=lambda a: [round(float(v),4) for v in a]
 json.dump(dict(hit=HIT,rest=REST,bell=f5(bb),arm=f5(al),scythe=f5(us),ink=f5(wk),rho=f5(rho),pawl5=f5(g5),pawl3=f5(g3),adv=f5(adv),gapPaper=f5(gapP),gapInk=f5(gapI),lever=f5(lev_),potpawl=f5(pl),pot=f5(ip),teeth=NT,line=line,drum=RD,ecc=EC,rod=rod,J2=J2,P=LP,
   at={k:[round(float(v[0]),3),round(-float(v[1]),3)] for k,v in dict(B=B,V=V,s=PS,D=D,v7=V7,E=DR,F=F0,K=K,a4=A4,K1=K1,c=C1,J=J3,K3=K3,J5=J5,L1=L1,e5=E5,e7=E7,q=q0,pp=pin5,spring=(-117.,-181.3),horn=(-3.6,-181.3),ball=(411.5,110.5)).items()},
-  r=dict(roller=R3V,F=RF,J=RJ,drum=RD,K3=19.2,J5=19.6,L1=19.35),path=[[round(float(a),3),round(-float(b),3)] for a,b in path],along=f5(sl),press=float(sl[at]),polys=P_),open(os.path.join(W,'printer-paper.json'),'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+  r=dict(roller=R3V,F=RF,J=RJ,drum=RD,K3=19.2,J5=19.6,L1=19.35),path=[[round(float(a),3),round(-float(b),3)] for a,b in path],along=f5(sl),press=float(sl[at]),spring5=dict(foot=F5,pin=PIN5,bend=follows(F5,PIN5)),spring3=dict(foot=F7,pin=PIN7,bend=follows(F7,PIN7)),polys=P_),open(os.path.join(W,'printer-paper.json'),'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
