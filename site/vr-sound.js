@@ -9,6 +9,11 @@ export async function strikes(url = 'vr/strikes.bin') {
   return { ...head, deg, place, size, force, many };
 }
 
+// The last step before the ears, for everything that sounds. Voice, music and engine together can be louder than a headset can play; it would cut the peaks off, and that sounds fuzzy. Here they are held back softly instead
+export function ears(ctx) { const all = ctx.createGain(), roof = ctx.createDynamicsCompressor(), out = ctx.createGain(); for (const [k,v] of Object.entries({ threshold: -4, knee: 0, ratio: 20, attack: .002, release: .16 })) roof[k].value = v; out.gain.value = .82; all.connect(roof); roof.connect(out); out.connect(ctx.destination); all.end = out; all.roof = roof; return all; }
+// A voice from a place in the room: how far to the left or right (never only in one ear), and how loud from there. Without the browser's model of a head, which colours a voice
+export const LOUD = 1.35, toward = (at, eye, fwd) => { const x = at[0]-eye.x, y = at[1]-eye.y, z = at[2]-eye.z, d = Math.hypot(x,y,z), l = Math.hypot(fwd.x,fwd.z)*Math.max(.3,Math.hypot(x,z)) || 1; return [.4*(z*fwd.x-x*fwd.z)/l,1.6/(1.6+.35*Math.max(0,d-1.6))]; };
+
 // one knock, for a part of so many cubic centimetres
 function knock(ctx, cm3, rnd) {
   const R = ctx.sampleRate, low = Math.min(3600,2600*(100/cm3)**.2), ring = .011*(cm3/100)**.2, T = Math.min(.5,ring*8+.03), n = Math.ceil(T*R), x = new Float32Array(n);
@@ -33,7 +38,8 @@ export function clatter(ctx, S, out, { spatial = true } = {}) {
     turn(a, b, dt, t = ctx.currentTime+.015) {
       const v = (b-a)/Math.max(dt,1e-3); rub.gain.setTargetAtTime(b > a ? .09*Math.min(2,v/33)**.8*(.75+.25*Math.cos(b*TAU/180)) : 0,t,.09); if (b <= a) return;
       if (next && S.deg[next-1] > a || next < S.count && S.deg[next] < a-400) { let lo = 0, hi = S.count; while (lo < hi) { const m = (lo+hi)>>1; if (S.deg[m] <= a) lo = m+1; else hi = m; } next = lo; } while (next < S.count && S.deg[next] <= a) next++;
-      live = live.filter(e => e > t); const one = Math.min(.05,1/v), quick = Math.min(1.7,Math.max(.4,(v/33)**.4)); for (; next < S.count && S.deg[next] <= b; next++) { const E = S.force[next], n = Math.min(3,S.many[next]), loud = .95*(E/1500)**.68*quick/Math.sqrt(n); const t0 = t+(S.deg[next]-a)/(b-a)*dt; if (live.length > 70 && E < 60) continue;
+      live = live.filter(e => e > t); const one = Math.min(.05,1/v), quick = Math.min(1.7,Math.max(.4,(v/33)**.4)); for (; next < S.count && S.deg[next] <= b; next++) { const E = S.force[next], n = Math.min(3,S.many[next]), loud = .95*(E/1500)**.68*quick/Math.sqrt(n); const t0 = t+(S.deg[next]-a)/(b-a)*dt; if (live.length > 28 && E < 60 || live.length > 56 && E < 600) continue;      // more than that nobody can tell apart, and a headset has little time
+       
         for (let k = 0; k < n; k++) { const src = ctx.createBufferSource(), g = ctx.createGain(), set = bank[S.size[next]]; src.buffer = set[Math.floor(rnd()*set.length)]; src.playbackRate.value = .9+.2*rnd(); g.gain.value = loud*(.75+.5*rnd()); src.connect(g); g.connect(spots[S.place[next]]); src.onended = () => g.disconnect(); const s = t0+(k ? rnd() : rnd()*.3)*one; src.start(s); live.push(s+src.buffer.duration); } }
     } };
 }
