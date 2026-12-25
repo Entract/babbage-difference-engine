@@ -3,7 +3,7 @@
 import { writeFile } from 'node:fs/promises';
 const from = 'https://guyentract.com/babbage/';
 await Promise.all(['img/a163.jpg', 'img/a170-cams.webp', 'img/a171-adder.webp', 'img/a171-gaps.webp', 'img/a171-racks.webp', 'vr/hang-a163.webp', 'vr/hang-a171.webp', 'vr/hang-gaps.webp'].map(async name => {
-  const r = await fetch(from + name); if (!r.ok) throw new Error(`${r.status} for ${from + name}`);
+  const r = await fetch(`${from}${name}?${Date.now()}`); if (!r.ok) throw new Error(`${r.status} for ${from + name}`);
   await writeFile(new URL('site/' + name, import.meta.url), Buffer.from(await r.arrayBuffer())); console.log('site/' + name);
 }));
 console.log('Images © The Board of Trustees of the Science Museum, CC BY-NC-SA 4.0. On the a171 pictures and on hang-gaps, shapes or outlines are added.');
