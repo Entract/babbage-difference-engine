@@ -3,6 +3,9 @@ site/audio/
 site/img/a163.jpg
 site/img/a170-cams.webp
 site/img/a171-*.webp
+site/vr/hang-a163.webp
+site/vr/hang-a171.webp
+site/vr/hang-gaps.webp
 node_modules/
 bin/
 obj/

@@ -8,7 +8,7 @@ Charles Babbage designed Difference Engine No. 2 between 1846 and 1849, to work 
 
 The program isn't given the sum. It moves the crank a quarter of a degree at a time, finds where the adding parts touch and works out what they push. The answer is read from where the wheels stop. File off the nibs that start a carry, and 199 plus 1 gives 190.
 
-The page that shows the engine at its real size plays back forty turns, worked out the same way beforehand. All 248 wheels take too long to work out while you watch in a headset.
+The page that shows the engine at its real size plays back forty turns, worked out the same way beforehand. All 248 wheels take too long to work out while you watch in a headset. Round the engine stands a small museum: Babbage's portrait and a bust, his drawings, a small engine that works out 199 plus 1, and six parts to pick up.
 
 ## What it doesn't show
 
@@ -28,15 +28,16 @@ If you know this engine and see something wrong, please open an issue.
 | `readings/claude/held/` | A test that asks of every solid part what holds it up |
 | `readings/claude/render/walk/` | The scripts that make the data for the page at real size |
 | [`model/difference-engine-no-2.glb`](model/difference-engine-no-2.glb) | The whole engine as one 3D file, 17 MB, in metres, with named parts. For Blender and other 3D programs. It doesn't move |
+| [`model/babbage-bust.glb`](model/babbage-bust.glb) | The plaster bust of Babbage from the museum room, 0.6 MB. Claude modelled it for that room. The face follows a photograph of 1860; the profile, the back of the head and the shoulders are guessed |
 
-The recorded narration isn't included. Without it, the story shows its words as captions. Pictures that show pieces of the museum's scans are left out too, so some links in the notes lead nowhere. The scripts that measure the drawings need the scans from the museum's [collection site](https://collection.sciencemuseumgroup.org.uk/).
+The recorded narration isn't included. Without it, the story shows its words as captions, but the signs in the museum room do nothing, and the small engine there stands still. Pictures that show pieces of the museum's scans are left out too, so some links in the notes lead nowhere. The scripts that measure the drawings need the scans from the museum's [collection site](https://collection.sciencemuseumgroup.org.uk/).
 
 ## Run it on your computer
 
 You need Python for the small web server, and Node 18 or later for the rest.
 
 ```
-node get-pictures.mjs      # the museum's five pictures, from the live site
+node get-pictures.mjs      # the museum's eight pictures, from the live site; the museum room needs them
 python site/serve.py       # then open http://127.0.0.1:8171/
 ```
 
@@ -69,7 +70,9 @@ Built with Claude Opus 5.6 at medium effort, in Claude Code, and checked with th
 ## Licences
 
 - **Code** (`.js`, `.mjs`, `.py`, `.html`, `.css`): [MIT](LICENSE).
-- **The 3D model, the traced shapes (`site/*.json` and `site/vr/engine.pack`), the notes and outlines in `readings/`, and the picture above:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), like the scans they were measured from. You can share and change them if you give credit, don't sell them and keep the same licence. The full text is in [LICENSE-CC-BY-NC-SA-4.0.txt](LICENSE-CC-BY-NC-SA-4.0.txt).
-- **Third-party files:** three.js in `site/vendor/` is MIT, and the Besley typeface in `site/fonts/` is under the SIL Open Font License. The boards and the plaster in `site/vr/` come from Poly Haven photographs, CC0. The music, `site/vr/aria.m4a`, is the Aria of Bach's Goldberg Variations played by Kimiko Ishizaka (Open Goldberg Variations, 2012), CC0.
+- **The 3D models, the traced shapes (`site/*.json`, `site/vr/engine.pack` and `site/vr/show.pack`), the notes and outlines in `readings/`, and the picture above:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), like the scans they were measured from. You can share and change them if you give credit, don't sell them and keep the same licence. The full text is in [LICENSE-CC-BY-NC-SA-4.0.txt](LICENSE-CC-BY-NC-SA-4.0.txt).
+- **Third-party files:** three.js in `site/vendor/` is MIT, and the Besley typeface in `site/fonts/` is under the SIL Open Font License. The boards and the plaster in `site/vr/` come from Poly Haven photographs, CC0. The white gloves in the headset (`site/vr/glove.*`) are made from a hand of the WebXR Input Profiles, © 2019 Amazon, [MIT](site/vr/glove-LICENSE.txt). The music, `site/vr/aria.mp4`, is the Aria of Bach's Goldberg Variations played by Kimiko Ishizaka (Open Goldberg Variations, 2012), CC0.
+
+- **Pictures on the walls of the museum room (`site/vr/hang-*`):** the engraved portrait is by Roffe, 1833 (Wellcome Collection, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The museum's engine was photographed by Marcin Wichary, 2006 ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)). Both have a caption added. The photograph of 1860, the woodcut and the page of Babbage's memoirs are out of copyright.
 
 **Credit:** drawings by Charles Babbage, from the Science Museum Group's Babbage archive. Images © The Board of Trustees of the Science Museum, CC BY-NC-SA 4.0. History, timing and many explanations come from Doron Swade's *Technical Description* of the engine.
