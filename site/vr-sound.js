@@ -24,7 +24,7 @@ function knock(ctx, cm3, rnd) {
 }
 
 // everything that sounds, except the music. ctx may also be an offline one, to write a piece down
-export function clatter(ctx, S, out, { spatial = true } = {}) {
+export function clatter(ctx, S, out, { spatial = true, film = false } = {}) {
   const rnd = dice(1846), bank = S.sizes.map(v => [0,1,2,3,4].map(() => knock(ctx,v,rnd))), R = ctx.sampleRate, node = (k, set = {}) => { const g = ctx['create'+k](); for (const [a,v] of Object.entries(set)) if (g[a] instanceof AudioParam) g[a].value = v; else g[a] = v; return g; };
   const all = node('Gain',{ gain: 1 }), dry = node('Gain',{ gain: 1 }), wet = node('Gain',{ gain: .5 }), dull = node('BiquadFilter',{ type: 'highshelf', frequency: 3200, gain: -7 }), hold = node('DynamicsCompressor',{ threshold: -20, knee: 12, ratio: 5, attack: .002, release: .12 }), roof = node('DynamicsCompressor',{ threshold: -9, knee: 3, ratio: 20, attack: .001, release: .08 }); dry.connect(dull); wet.connect(dull); dull.connect(hold); hold.connect(roof); roof.connect(all); all.connect(out);
   // the workshop answers: half a second, duller and duller
@@ -38,7 +38,7 @@ export function clatter(ctx, S, out, { spatial = true } = {}) {
     turn(a, b, dt, t = ctx.currentTime+.015) {
       const v = (b-a)/Math.max(dt,1e-3); rub.gain.setTargetAtTime(b > a ? .09*Math.min(2,v/33)**.8*(.75+.25*Math.cos(b*TAU/180)) : 0,t,.09); if (b <= a) return;
       if (next && S.deg[next-1] > a || next < S.count && S.deg[next] < a-400) { let lo = 0, hi = S.count; while (lo < hi) { const m = (lo+hi)>>1; if (S.deg[m] <= a) lo = m+1; else hi = m; } next = lo; } while (next < S.count && S.deg[next] <= a) next++;
-      live = live.filter(e => e > t); const one = Math.min(.05,1/v), quick = Math.min(1.7,Math.max(.4,(v/33)**.4)); for (; next < S.count && S.deg[next] <= b; next++) { const E = S.force[next], n = Math.min(3,S.many[next]), loud = .95*(E/1500)**.68*quick/Math.sqrt(n); const t0 = t+(S.deg[next]-a)/(b-a)*dt; if (live.length > 28 && E < 60 || live.length > 56 && E < 600) continue;      // more than that nobody can tell apart, and a headset has little time
+      live = live.filter(e => e > t); const one = Math.min(.05,1/v), quick = Math.min(1.7,Math.max(.4,(v/33)**.4)); for (; next < S.count && S.deg[next] <= b; next++) { const E = S.force[next], n = Math.min(3,S.many[next]), loud = .95*(E/1500)**.68*quick/Math.sqrt(n); const t0 = t+(S.deg[next]-a)/(b-a)*dt; if (film ? live.length > 70 && E < 60 : live.length > 28 && E < 60 || live.length > 56 && E < 600) continue;      // more than that nobody can tell apart, and a headset has little time. The film is not made on a headset and gets more of them
        
         for (let k = 0; k < n; k++) { const src = ctx.createBufferSource(), g = ctx.createGain(), set = bank[S.size[next]]; src.buffer = set[Math.floor(rnd()*set.length)]; src.playbackRate.value = .9+.2*rnd(); g.gain.value = loud*(.75+.5*rnd()); src.connect(g); g.connect(spots[S.place[next]]); src.onended = () => g.disconnect(); const s = t0+(k ? rnd() : rnd()*.3)*one; src.start(s); live.push(s+src.buffer.duration); } }
     } };
