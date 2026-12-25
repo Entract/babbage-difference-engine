@@ -2,7 +2,7 @@
 import re, os, html
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(H,'../../../../..'); s = open(os.path.join(ROOT,'plan/docs/de2-field-note.md'),encoding='utf8').read(); s = s.split('---',2)[2].strip()
 def line(t): t = html.escape(t,quote=False); t = re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',t); t = re.sub(r'\*(.+?)\*',r'<i>\1</i>',t); return re.sub(r'\[(.+?)\]\((.+?)\)',lambda m: f'<a href="{m[2]}">{m[1]}</a>',t)
-GAPS = '<figure><img src="img/a171-gaps.webp" alt="Two copies of Babbage’s drawing of the carry arms. On the left, red shapes fill the gaps between the arms. On the right, blue shapes cover the arms themselves"><figcaption>Left, the shapes of 1 September. Right, the arms this engine uses. Only about a quarter of the red area lies where there is metal. Sheet A/171, © The Board of Trustees of the Science Museum, CC BY-NC-SA 4.0, with our outlines added.</figcaption></figure>'
+GAPS = '<figure><img src="img/a171-gaps.webp" alt="Two copies of Babbage’s drawing of the carry arms. On the left, red shapes fill the gaps between the arms. On the right, blue shapes cover the arms themselves"><figcaption>Left, the shapes of 2 September. Right, the arms this engine uses. Only about a quarter of the red area lies where there is metal. Sheet A/171, © The Board of Trustees of the Science Museum, CC BY-NC-SA 4.0, with our outlines added.</figcaption></figure>'
 out = []
 for b in re.split(r'\n\s*\n',s):
     L = b.split('\n')
