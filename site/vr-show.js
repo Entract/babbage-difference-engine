@@ -5,16 +5,16 @@ const WORDS = Object.fromEntries(CHAPTERS.map(c => [c.id,c.say.split(/(?<=[.?!])
 
 // place: the sign. play: recordings, each from one second to another. eye, look: where someone at a screen stands to see it
 export const TALKS = [
-  { id: 'babbage', sign: 'babbage', title: 'Who was Charles Babbage?', play: [['s01-paper',0,24.5]], eye: [3.3,.52,-.80], look: [6.35,.40,-.88] },
+  { id: 'babbage', sign: 'babbage', title: 'Who was Charles Babbage?', play: [['s01-paper',0,24.5]], eye: [3.05,.52,-.62], look: [6.35,.40,-.70] },
   { id: 'drawing', sign: 'drawing', title: 'From ink to metal', play: [['s01-paper',24.6,26.15],['s02-metal',0,13.5]], eye: [-1.42,.92,3.95], look: [-1.36,-.12,1.4] },
   { id: 'adding', sign: 'board', title: 'Tables made by adding', play: [['s03-add']], eye: [1.32,.42,.75], look: [2.02,.1,-.62] },
   { id: 'carry', sign: 'small', title: '199 plus 1', play: [['s04-pass'],['s05-carry']], eye: [1.62,.42,1.6], look: [2.6,-.08,1.6] },
   { id: 'proof', sign: 'small', title: 'Is it really the metal?', play: [['s07-proof']], eye: [1.62,.42,1.6], look: [2.6,-.08,1.6] },
   { id: 'cams', sign: 'cams', title: 'What tells each part when to move?', play: [['s06-cams']], eye: [1.45,-.1,1.35], look: [.62,-.5,0] },
   { id: 'whole', sign: 'whole', title: 'What stands in this room', play: [['s10-scale']], eye: [1.75,.42,4.1], look: [-.62,-.17,0] },
-  { id: 'finds', sign: 'finds', title: 'What his drawings gave away', play: [['s09-finds']], eye: [4.62,.62,-1.05], look: [4.72,.62,-3.4] },
-  { id: 'tries', sign: 'tries', title: 'The first attempts', play: [['s11-tries']], eye: [5.45,.62,-1.05], look: [5.75,.62,-3.4] },
-  { id: 'made', sign: 'tries', title: 'How this one was made', play: [['s12-made']], eye: [5.45,.62,-1.05], look: [5.75,.62,-3.4] } ];
+  { id: 'finds', sign: 'finds', title: 'What his drawings gave away', play: [['s09-finds']], eye: [1.49,.52,6.85], look: [1.49,.33,9.4] },
+  { id: 'tries', sign: 'tries', title: 'The first attempts', play: [['s11-tries']], eye: [-.47,.52,6.85], look: [-.47,.33,9.4] },
+  { id: 'made', sign: 'tries', title: 'How this one was made', play: [['s12-made']], eye: [-.47,.52,6.85], look: [-.47,.33,9.4] } ];
 export const length = t => t.play.reduce((s,[id,a = 0,b = VOICE[id].len]) => s+b-a,0);
 export const TABLE = { id: 'parts', sign: 'table', title: 'Six parts, at their real size', eye: [1.62,.60,3.36], look: [2.56,-.30,3.36] };
 export const PARTS = { wheel: ['Figure wheel','It holds one figure of a number by the way it stands. There are 248 in the engine.'], sector: ['Sector','It takes a figure from a wheel in one column and gives it to a wheel in the next.'], lever: ['Carry lever','A wheel that passes nine tips it. So the engine remembers that a carry is due.'], arm: ['Carry arm','It sweeps past the levers and pushes on each one that was tipped.'], latch: ['Latch with its spring','It holds the lever until the carry is done.'], cam: ['Cam 25A','One of twenty-eight. The shape of its edge says when an arm moves, and how far.'] };

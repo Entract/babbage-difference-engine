@@ -1,4 +1,4 @@
-// The hands in the headset: white cotton gloves, as a watchmaker wears them. They follow the fingers of whoever puts the controllers down; on a controller they rest, point, grip and hold.
+// The hands in the headset: white cotton gloves, as a watchmaker wears them. They follow the fingers of whoever puts the controllers down; on a controller they lie as the real hand does, point, grip and hold.
 // vr/glove.pack holds the right glove: its corners, up to four joints for each, and the twenty-five joints as WebXR names them. The left glove is its mirror image. How it was made: render/walk/gloves.py.
 import * as T from 'three'; import { HEAD, FILM, LIT, own, unpack } from './vr.js';
 const RAD = Math.PI/180, TAU = 2*Math.PI, GLOVE_V = HEAD+`uniform mat4 projectionMatrix, viewMatrix, uB[25]; uniform float uU, uFlip; in vec4 position; in vec4 normal; in vec4 tangent; in vec4 joint; in vec4 weight; in vec2 uv; out vec3 vW; out vec3 vN; out vec3 vT; out vec2 vU; out float vS; out float vA;
@@ -9,11 +9,14 @@ void main() { vec3 t = texture(uMap,vec2(vU.x,1.-vU.y)).rgb; vec2 c = texture(uC
 const CHAIN = [['thumb-metacarpal','thumb-phalanx-proximal','thumb-phalanx-distal','thumb-tip'],...['index','middle','ring','pinky'].map(f => ['metacarpal','phalanx-proximal','phalanx-intermediate','phalanx-distal','tip'].map(p => `${f}-finger-${p}`))];
 // how far each finger is bent, in degrees. Thumb: to the side, turned, and its three joints; the others: to the side, and their three joints
 export const POSE = {
-  rest: [[2,0,4,14,16],[-2,20,26,14],[0,34,42,22],[1,40,46,24],[3,44,46,24]],
-  point: [[-6,0,16,30,34],[-3,2,5,3],[0,62,78,40],[0,68,80,40],[0,70,76,38]],
-  fist: [[-8,0,18,30,36],[0,56,70,38],[0,64,76,40],[0,68,78,40],[0,70,74,38]],
+  rest: [[-9.6,-14.6,-.5,14.1,18.1],[-.6,8.8,68.1,30.4],[-1.7,67.5,65.3,35.3],[3.2,74,66.2,35.9],[4.4,81.8,53.5,34.9]],      // round a controller: the thumb on the stick, the index finger at the trigger, the others round the handle
+  point: [[-9.6,-14.6,-.5,14.1,18.1],[-3,-8,4,3],[-1.7,67.5,65.3,35.3],[3.2,74,66.2,35.9],[4.4,81.8,53.5,34.9]],
+  press: [[-9.6,-14.6,-.5,14.1,18.1],[-.6,14,78,36],[-1.7,71,68,38],[3.2,77,69,38],[4.4,84,56,37]],
   crank: [[-41,-41,-2,57,35],[1,60,64,32],[0,62,60,43],[0,54,55,47],[-1,31,57,36]],      // closed until thumb and fingers touch the crank's wooden handle, 35 millimetres thick: found by measuring
   hold: [[-12,-6,14,18,26],[-1,48,40,16],[0,50,44,18],[1,54,50,24],[3,58,54,28]] };
+
+// where the right glove sits on a controller. WebXR says how a rod would lie in the fist, but on the controllers of a Quest 3 the hand leans 45 degrees further forward than that. Fitted to the maker's own model of the controller; pads and palm miss it by less than 5 millimetres
+const SEAT = new T.Matrix4().set(.95824,.22958,-.17051,.01279,-.28528,.72586,-.62589,.00888,-.01993,.64839,.76105,.02707,0,0,0,1);
 
 // the cloth: stitches of a fine knit, eight by eight on a piece of 6.4 millimetres, as slopes in red and green
 function knit() { const n = 128, h = (x, y) => { x = (x+n)%n/16; y = (y+n)%n/16; const f = x%1, a = Math.abs(f*2-1), v = (y+.55*a)%1; return Math.pow(Math.sin(Math.PI*f),.7)*(.72+.28*Math.sin(TAU*v))*(1-.5*Math.exp(-(((a-.02)/.16)**2))); }, d = new Uint8Array(n*n*2); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const k = 2*(y*n+x), c = v => Math.max(0,Math.min(255,128-v*150)); d[k] = c(h(x+1,y)-h(x-1,y)); d[k+1] = c(h(x,y+1)-h(x,y-1)); } const t = new T.DataTexture(d,n,n,T.RGFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.unpackAlignment = 2; t.needsUpdate = true; return t; }
@@ -34,9 +37,9 @@ export async function gloves(R, folder = 'vr/') {
     const joint = (name, to) => to.setFromMatrixPosition(E.multiplyMatrices(root,P[id[name]]));
     // where this hand holds things: between the pads of the thumb and of the first two fingers. In the frame of the fist; on a controller it is always the same
     function grasp() { const pad = f => { const a = new T.Vector3().setFromMatrixPosition(P[id[f+'-tip']]), b = new T.Vector3().setFromMatrixPosition(P[id[f+'-phalanx-distal']]); return a.lerp(b,.35); }, t = pad('thumb'), i = pad('index-finger').lerp(pad('middle-finger'),.5), across = i.clone().sub(t).normalize(), at = t.lerp(i,.5), out = at.clone().sub(new T.Vector3().setFromMatrixPosition(P[id['middle-finger-metacarpal']])).projectOnPlane(across).normalize(); return { at, across, out }; }
-    const was = now.map(f => f.slice()); POSE.hold.forEach((f,i) => { now[i] = f.slice(); }); bend(); const fixed = grasp(); was.forEach((f,i) => { now[i] = f; }); bend();
+    const was = now.map(f => f.slice()); POSE.hold.forEach((f,i) => { now[i] = f.slice(); }); bend(); const seat = left ? new T.Matrix4().copy(M).multiply(SEAT).multiply(M) : SEAT, fixed = grasp(); was.forEach((f,i) => { now[i] = f; }); bend();
     function pinch(fist, live) { if (!live) return fixed; const g = grasp(), m = new T.Matrix4().copy(fist).invert(); return { at: g.at.applyMatrix4(root).applyMatrix4(m), across: g.across.transformDirection(m), out: g.out.transformDirection(m) }; }
-    return { mesh, hold, follow, joint, pinch, now, side, root, P, id, palm: inv[id.wrist], hide() { mesh.visible = false; } };
+    return { mesh, hold, follow, joint, pinch, now, side, root, P, id, palm: inv[id.wrist], seat, hide() { mesh.visible = false; } };
   }
   return { left: one(true), right: one(false), mix: (a, b, k) => a.map((f,i) => f.map((v,j) => v+(b[i][j]-v)*(Array.isArray(k) ? k[i] : k))) };
 }

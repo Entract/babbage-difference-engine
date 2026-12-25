@@ -37,7 +37,7 @@ The recorded narration isn't included. Without it, the story shows its words as 
 You need Python for the small web server, and Node 18 or later for the rest.
 
 ```
-node get-pictures.mjs      # the museum's eight pictures, from the live site; the museum room needs them
+node get-pictures.mjs      # the museum's twelve pictures, from the live site; the museum room needs them
 python site/serve.py       # then open http://127.0.0.1:8171/
 ```
 
