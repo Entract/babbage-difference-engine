@@ -12,10 +12,13 @@ Order, with `V` as a working folder outside git (about 90 MB) and `MESHOPT` poin
 | `dotnet light/out/light.dll V` | light on floor and walls, light at 205,200 points in and around the engine, what the metal mirrors, small shadows in corners | 4 minutes |
 | `node moves.mjs V V 40` | which solids move as one, about which axis, and how far at each degree | 2 minutes |
 | `node pack.mjs V ../../../../site/vr` | everything in one file of 6.4 MB, and nine small pictures | 1 minute |
+| `node strikes.mjs ../../../../site/vr` | when, where and how hard something knocks during the forty turns, read from that file: `strikes.bin`, 46 kB | 5 seconds |
 
 Build the light program with `dotnet build -c Release -o light/out` (.NET 9). `FINE=1` sets its quality, `THREADS=6` how many threads it uses.
 
 `page.mjs` loads the code of the web page in Node, so that the parts stand where the page puts them.
+
+**Sounds.** A part that starts from rest within one degree is struck; one that comes to rest within one degree meets a stop. Its size and its change of speed say how hard. `web/vr-sound.js` turns that into short knocks made in the page: lower for a large part, higher for a small one. How they sound is made up; no recording of an engine is in them. The music, `aria.m4a`, is the Aria of Bach’s Goldberg Variations played by Kimiko Ishizaka (Open Goldberg Variations, 2012, CC0), made smaller with ffmpeg.
 
 `boards.webp` and `plaster.webp` are made from surface photographs by Poly Haven (polyhaven.com, CC0). Everything else is worked out here.
 

@@ -70,6 +70,6 @@ Built with Claude Opus 5.6 at medium effort, in Claude Code, and checked with th
 
 - **Code** (`.js`, `.mjs`, `.py`, `.html`, `.css`): [MIT](LICENSE).
 - **The 3D model, the traced shapes (`site/*.json` and `site/vr/engine.pack`), the notes and outlines in `readings/`, and the picture above:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), like the scans they were measured from. You can share and change them if you give credit, don't sell them and keep the same licence. The full text is in [LICENSE-CC-BY-NC-SA-4.0.txt](LICENSE-CC-BY-NC-SA-4.0.txt).
-- **Third-party files:** three.js in `site/vendor/` is MIT, and the Besley typeface in `site/fonts/` is under the SIL Open Font License. The boards and the plaster in `site/vr/` come from Poly Haven photographs, CC0.
+- **Third-party files:** three.js in `site/vendor/` is MIT, and the Besley typeface in `site/fonts/` is under the SIL Open Font License. The boards and the plaster in `site/vr/` come from Poly Haven photographs, CC0. The music, `site/vr/aria.m4a`, is the Aria of Bach's Goldberg Variations played by Kimiko Ishizaka (Open Goldberg Variations, 2012), CC0.
 
 **Credit:** drawings by Charles Babbage, from the Science Museum Group's Babbage archive. Images © The Board of Trustees of the Science Museum, CC BY-NC-SA 4.0. History, timing and many explanations come from Doron Swade's *Technical Description* of the engine.
