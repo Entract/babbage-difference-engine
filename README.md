@@ -4,7 +4,7 @@
 
 Charles Babbage designed Difference Engine No. 2 between 1846 and 1849, to work out tables of numbers and print them. He never saw it built. This is a computer model of it that adds. Claude, an AI model, made it by measuring the parts on scans of Babbage's own drawings.
 
-**[Turn it in your browser](https://guyentract.com/babbage/)** · [Stand in front of it, on a screen or in VR](https://guyentract.com/babbage/vr.html) · [Try to break it](https://guyentract.com/babbage/workshop.html) · [How it was made and checked](https://guyentract.com/babbage/making.html)
+**[Turn it in your browser](https://guyentract.com/babbage/)** · [Watch the film](https://youtu.be/dzcNkyfSFrs) · [Stand in front of it, on a screen or in VR](https://guyentract.com/babbage/vr.html) · [Try to break it](https://guyentract.com/babbage/workshop.html) · [How it was made and checked](https://guyentract.com/babbage/making.html)
 
 The program isn't given the sum. It moves the crank a quarter of a degree at a time, finds where the adding parts touch and works out what they push. The answer is read from where the wheels stop. File off the nibs that start a carry, and 199 plus 1 gives 190.
 

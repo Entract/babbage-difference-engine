@@ -1,7 +1,15 @@
-// Getting about in the headset. Point at the floor and a ring lies there: with the trigger, or with a pinch, one stands in it. Near an exhibit the ring goes to a good place to stand, says what can be seen from there, and turns the visitor toward it.
+// Getting about in the headset. Point at the floor, at a table or at a picture, and a ring lies there or before it: with the trigger, or with a pinch, one stands in it. Near an exhibit the ring goes to a good place to stand, says what can be seen from there, and turns the visitor toward it.
 // And a small board that says what hands and buttons do. It has three switches. It first comes up straight ahead; later it lies at the back of the left hand.
 import * as T from 'three';
 const UP = new T.Vector3(0,1,0), GOLD = 0xe0a24c, CARD = '#e9e2d0', INK = '#1d2433', SOFT = '#4d5160', BROWN = '#8a5312', ease = u => u*u*(3-2*u), clamp = (v, a, b) => Math.max(a,Math.min(b,v));
+
+// ---- bare hands. While thumb and finger close, the hand turns with them, and the ray from it runs off the place it pointed at: by half a metre and more on the floor. So a pinch counts for what the hand pointed at just before the fingers began to close
+export function steady() {      // one for each hand
+  const was = []; let t = 0;
+  return { forget() { was.length = 0; },
+    // gap: from the tip of the thumb to the tip of the index finger, in metres. what: what the ray meets now. Gives back what counts
+    look(dt, gap, what) { t += dt; was.push({ t, gap, what }); while (t-was[0].t > .6) was.shift(); let wide = 0; for (const w of was) wide = Math.max(wide,w.gap); if (gap > .75*wide) return what; let i = was.length-1; while (i > 0 && was[i].gap < .92*wide) i--; const since = was[i].t-.03; while (i > 0 && was[i].t > since) i--; return was[i].what; } };
+}
 
 // ---- the ground: where one can stand, and the good places. A place: its name, where to stand, and what to look at
 export function ground(R, { cam, rig, swing }) {
@@ -10,14 +18,18 @@ export function ground(R, { cam, rig, swing }) {
   const THINGS = [[e0[0],e1[0]-.28,e0[2],e1[2],e1[1]-low],...[[...S.at,.38,.44,1.25],[...S.table,.34,.63,.9],[...S.bust,.23,.23,1.85],[...S.desk,.80,.54,1.15],[R.board.c[0],R.board.c[2],.42,.30,1.75]].map(([x,z,w,d,tall]) => [x-w,x+w,z-d,z+d,tall])];
   const PLACES = [['At the crank',h.x+.05,h.z+.62,h.x-.05,h.z-.4],['The whole engine',.15,3.05,-.62,0],['His drawing and the engine',S.desk[0],S.desk[1]+.88,S.desk[0],0],['The printer',-2.62,1.36,-1.75,0],['Behind the engine',-.55,-1.8,-.55,0],['The small engine',S.at[0]-.98,S.at[1],...S.at],['Parts to pick up',S.table[0]-.70,S.table[1],...S.table],
     ['Charles Babbage',4.15,-.35,wall,-.35],['The photograph and the refusal',4.85,1.88,wall,1.88],['The engines that were built',5.1,-1.72,5.2,back],['Two of his sheets',4.31,7.72,4.31,front],['What his drawings gave away',1.49,7.72,1.49,front],['The first attempts, and this one',-.47,7.72,-.47,front],['His own signs for every motion',-3.24,7.72,-3.24,front]].map(([name,x,z,a,b]) => ({ name, x, z, turn: Math.atan2(a-x,b-z) }));
+  // what can be pointed at instead of the floor: it leads to the good place before it. First the things above, one number for each, then what hangs on the walls: the place, and from where to where in the room
+  const LEADS = [-1,5,6,7,2,-1], HANGS = [[7,wall-.1,wall+.1,-2.85,.95],[8,wall-.1,wall+.1,1,2.8],[9,4.25,wall,back-.1,back+.1],[10,2.7,5.95,front-.1,front+.1],[11,.65,2.35,front-.1,front+.1],[12,-1.25,.35,front-.1,front+.1],[13,-4.9,-1.6,front-.1,front+.1]].map(([to,...box]) => ({ to, box }));
   const inside = (x, z, m = .18) => THINGS.some(([a,b,c,d]) => x > a-m && x < b+m && z > c-m && z < d+m);
-  // how far a ray goes before it meets one of the things
-  function meets(o, d) { let best = 1e3; for (const [a,b,c,e,tall] of THINGS) { let n = 0, f = best; for (const [p,q,s,t] of [[o.x,d.x,a,b],[o.z,d.z,c,e],[o.y,d.y,low,low+tall]]) { if (Math.abs(q) < 1e-6) { if (p < s || p > t) f = -1; continue; } const i = (s-p)/q, j = (t-p)/q; n = Math.max(n,Math.min(i,j)); f = Math.min(f,Math.max(i,j)); } if (f >= n) best = Math.min(best,n); } return best; }
+  // how far a ray goes before it enters a box that reaches from one height to another; 1000 if it never does
+  function enter(o, d, [a,b,c,e], y0, y1) { let n = 0, f = 1e3; for (const [p,q,s,t] of [[o.x,d.x,a,b],[o.z,d.z,c,e],[o.y,d.y,y0,y1]]) { if (Math.abs(q) < 1e-6) { if (p < s || p > t) return 1e3; continue; } const i = (s-p)/q, j = (t-p)/q; n = Math.max(n,Math.min(i,j)); f = Math.min(f,Math.max(i,j)); } return f >= n ? n : 1e3; }
   // the nearest free place, or none
   function free(x, z, m = .3) { const L = [lo[0]+.45,hi[0]-.45,lo[2]+.45,hi[2]-.45], room = ([,x,z]) => x >= L[0] && x <= L[1] && z >= L[2] && z <= L[3]; x = clamp(x,L[0],L[1]); z = clamp(z,L[2],L[3]); for (let k = 0; k < 2; k++) for (const [a,b,c,d] of THINGS) if (x > a-m && x < b+m && z > c-m && z < d+m) { const to = [[x-a+m,a-m,z],[b+m-x,b+m,z],[z-c+m,x,c-m],[d+m-z,x,d+m]].filter(room).sort((p,q) => p[0]-q[0])[0]; if (!to) return null; [,x,z] = to; } return inside(x,z) ? null : [x,z]; }
-  // where a ray from a hand meets the floor. eye: where the visitor's head is
-  function point(o, d, eye) { if (d.y > -.03 || o.y < low+.1) return null; const far = (low-o.y)/d.y, x = o.x+d.x*far, z = o.z+d.z*far; if (x < lo[0]-.4 || x > hi[0]+.4 || z < lo[2]-.4 || z > hi[2]+.4 || meets(o,d) < far) return null; const wide = Math.hypot(x-eye.x,z-eye.z); if (wide < .55) return null;
-    let place = null, best = .42+.04*wide; for (const p of PLACES) { const k = Math.hypot(p.x-x,p.z-z); if (k < best && Math.hypot(p.x-eye.x,p.z-eye.z) > .3) { best = k; place = p; } } if (place) return { x: place.x, z: place.z, place, wide }; const at = free(x,z); return at ? { x: at[0], z: at[1], place: null, wide } : null; }
+  // where a ray from a hand leads: to the floor it meets, or to the place before a table or a picture. hit: what it meets itself. eye: where the visitor's head is
+  function point(o, d, eye) { let near = 1e3, to = -1; THINGS.forEach((t,i) => { const n = enter(o,d,t,low,low+t[4]); if (n < near) { near = n; to = LEADS[i]; } }); const far = d.y < -.03 && o.y > low+.1 ? (low-o.y)/d.y : 1e3, x = o.x+d.x*far, z = o.z+d.z*far;
+    if (far > near || far === 1e3 || x < lo[0]-.4 || x > hi[0]+.4 || z < lo[2]-.4 || z > hi[2]+.4) { for (const h of HANGS) { const n = enter(o,d,h.box,low+.7,low+2.5); if (n < near) { near = n; to = h.to; } } const p = PLACES[to], off = p ? Math.hypot(p.x-eye.x,p.z-eye.z) : 0; return off > .9 ? { x: p.x, z: p.z, place: p, wide: off, hit: o.clone().addScaledVector(d,near) } : null; }
+    const wide = Math.hypot(x-eye.x,z-eye.z); if (wide < .55) return null;
+    let place = null, best = .42+.04*wide; for (const p of PLACES) { const k = Math.hypot(p.x-x,p.z-z); if (k < best && Math.hypot(p.x-eye.x,p.z-eye.z) > .3) { best = k; place = p; } } const hit = new T.Vector3(x,low,z); if (place) return { x: place.x, z: place.z, place, wide, hit }; const at = free(x,z); return at ? { x: at[0], z: at[1], place: null, wide, hit } : null; }
   // ---- what is seen of it: soft rings at all good places, one bright ring, and a card with the name
   const flat = (parts, colour, opacity) => { const m = new T.Mesh(join(parts),new T.MeshBasicMaterial({ color: colour, transparent: true, opacity, depthWrite: false })); m.frustumCulled = false; m.visible = false; m.renderOrder = 70; R.scene.add(m); return m; }, ring = (a, b, x = 0, z = 0) => new T.RingGeometry(a,b,40).rotateX(-Math.PI/2).translate(x,0,z);
   function join(parts) { const P = [], X = []; for (const g of parts) { const n = P.length/3; P.push(...g.attributes.position.array); X.push(...Array.from(g.index.array,i => i+n)); } const g = new T.BufferGeometry(); g.setAttribute('position',new T.BufferAttribute(Float32Array.from(P),3)); g.setIndex(X); return g; }
@@ -38,8 +50,8 @@ export function ground(R, { cam, rig, swing }) {
 }
 
 // ---- the small board. Shown for a while when hands or controllers are taken up, and whenever somebody looks at the back of the left hand, as at a wristwatch
-const SAYS = { stick: ['With the controllers',[['Trigger at the floor','go there'],['Trigger at a sign','hear about it'],['Trigger at the handle or a part','take hold of it'],['Trigger anywhere else','the engine turns'],['Left stick, right stick','walk, turn round'],['A or X, B or Y','music, sounds']]],
-  hand: ['With bare hands',[['Pinch at the floor','go there'],['Pinch at a sign','hear about it'],['Pinch at a part on the table','pick it up'],['Close a hand round the handle','turn the crank'],['Pinch anywhere else','the engine turns']]] };
+const SAYS = { stick: ['With the controllers',[['Trigger at the floor or a picture','go there'],['Trigger at a sign','hear about it'],['Trigger at the handle or a part','take hold of it'],['Trigger anywhere else','the engine turns'],['Left stick, right stick','walk, turn round'],['A or X, B or Y','music, sounds']]],
+  hand: ['With bare hands',[['Pinch at the floor or a picture','go there'],['Pinch at a sign','hear about it'],['Pinch at a part on the table','pick it up'],['Close a hand round the handle','turn the crank'],['Pinch anywhere else','the engine turns']]] };
 export function board(R, { cam, switches }) {      // switches: [name, is it on?, change it]
   const W = 1080, H = 790, w = .27, h = w*H/W, c = document.createElement('canvas'), x = c.getContext('2d'); c.width = W; c.height = H; const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8; const m = new T.Group(), rim = new T.Mesh(new T.BoxGeometry(w+.012,h+.012,.006),new T.MeshBasicMaterial({ color: 0x5c3a1e })), face = new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({ map: tex })); rim.position.z = -.0042; m.add(rim,face); m.visible = false; R.scene.add(m);
   const KEYS = [0,1,2].map(i => [40+i*340,H-150,320,112]); let kind = 'stick', over = -1, state = '', open = 0, left = 0, seen = 0, away = 0, wait = 0, onHand = false; const eye = new T.Vector3(), fwd = new T.Vector3(), at = new T.Vector3(), v = new T.Vector3(), b = new T.Vector3(), side = new T.Vector3(), armed = new Map();
