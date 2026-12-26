@@ -2,9 +2,9 @@
 
 ![The whole engine, computer model](site/img/card.jpg)
 
-Charles Babbage designed Difference Engine No. 2 between 1846 and 1849, to work out tables of numbers and print them. He never saw it built. This is a computer model of it that adds. Claude, an AI model, made it by measuring the parts on scans of Babbage's own drawings.
+Charles Babbage designed Difference Engine No. 2 between 1846 and 1849, to work out tables of numbers and print them. He never saw it built. This is a working simulation of it: the parts push each other, and that does the adding. Claude, an AI model, made it by measuring the parts on scans of Babbage's own drawings.
 
-Building it is Guy Entract's personal benchmark for new AI models. It needs three things at once: spatial understanding, because the drawings can't simply be traced and have to be interpreted, exact 3D modelling, and staying on course through a long project. Claude Opus 5.6 is the first to get there. It isn't a strict comparison: the earlier tries were shorter, and this one was warned about their mistakes.
+Building it is Guy Entract's personal benchmark for new AI models. It combines spatial understanding, because the drawings can't simply be traced and have to be interpreted, modelling fidelity and managing a long project. Claude Opus 5.6 is the first to make the engine add. It isn't a strict comparison: the earlier tries were shorter, and this one was warned about their mistakes.
 
 **[Turn it in your browser](https://guyentract.com/babbage/)** · [Watch the film](https://youtu.be/dzcNkyfSFrs) · [Stand in front of it, on a screen or in VR](https://guyentract.com/babbage/vr.html) · [Try to break it](https://guyentract.com/babbage/workshop.html) · [How it was made and checked](https://guyentract.com/babbage/making.html)
 
@@ -67,7 +67,7 @@ The notes and comments use the folder names of the original project: `artifacts/
 
 ## Who made it
 
-Built with Claude Opus 5.6 at medium effort, in Claude Code, and checked with the same model at xhigh effort. Astra 6.3, in Codex, read the adding parts and most of the cams again without seeing the first readings. Guy Entract set the task, warned about the earlier mistakes, looked at the pictures and said when something seemed wrong. Alepou, planning software of Guy's own, kept the tasks in order.
+Built with Claude Opus 5.6 at medium effort, in Claude Code, and checked with the same model at xhigh effort. Astra 6.3, in Codex, read the adding parts and most of the cams again without seeing the first readings, and corrected some of them. Guy Entract set the benchmark, directed the work and looked over the model as it grew, and spotted a row of links hanging up to 72 mm from their pins while every sum still came out right. Since then a test follows every joint. Alepou, planning software of Guy's own, kept track of the tasks.
 
 ## Licences
 
