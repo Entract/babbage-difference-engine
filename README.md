@@ -67,7 +67,7 @@ The notes and comments use the folder names of the original project: `artifacts/
 
 ## Who made it
 
-Built with Claude Opus 5.6 at medium effort, in Claude Code, and checked with the same model at xhigh effort. Astra 6.3, in Codex, read the adding parts and most of the cams again without seeing the first readings, and corrected some of them. Guy Entract set the benchmark, directed the work and looked over the model as it grew, and spotted a row of links hanging up to 72 mm from their pins while every sum still came out right. Since then a test follows every joint. Alepou, planning software of Guy's own, kept track of the tasks.
+Built with Claude Opus 5.6 at medium effort, in Claude Code, and checked with the same model at xhigh effort. Astra 6.3, in Codex, read the adding parts and most of the cams again without seeing the first readings, and corrected some of them. Guy Entract set the benchmark, directed the work and looked over the model as it grew. Alepou, planning software of Guy's own, kept track of the tasks.
 
 ## Licences
 
