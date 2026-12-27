@@ -63,7 +63,7 @@ cd readings/claude/render && npm install
 cd ../held && node check.mjs
 ```
 
-The notes and comments use the folder names of the original project: `artifacts/de2-clean/web` is `site/` here, and `plan/sources/de2/clean` is `readings/`. Other files they mention under `plan/` aren't included.
+The notes and comments use the folder names of the original project: `artifacts/de2-clean/web` is `site/` here, and `plan/sources/de2/clean` is `readings/`. Other files they mention aren't included. The programs for the corner with the Analytical Engine (`next*.mjs` and `next*.py` in `readings/claude/render/walk/`) need some of those, so they can't be run from this repository.
 
 ## Who made it
 
@@ -76,5 +76,7 @@ Built with Claude Opus 5.6 at medium effort, in Claude Code, and checked with th
 - **Third-party files:** three.js in `site/vendor/` is MIT, and the Besley typeface in `site/fonts/` is under the SIL Open Font License. The boards and the plaster in `site/vr/` come from Poly Haven photographs, CC0. The white gloves in the headset (`site/vr/glove.*`) are made from a hand of the WebXR Input Profiles, © 2019 Amazon, [MIT](site/vr/glove-LICENSE.txt). The music, `site/vr/aria.mp4`, is the Aria of Bach's Goldberg Variations played by Kimiko Ishizaka (Open Goldberg Variations, 2012), CC0.
 
 - **Pictures on the walls of the museum room (`site/vr/hang-*`):** the engraved portrait is by Roffe, 1833 (Wellcome Collection, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The museum's engine was photographed by Marcin Wichary, 2006 ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)). Both have a caption added. The photograph of 1860, the woodcut and the page of Babbage's memoirs are out of copyright.
+
+- **The corner of the museum room where the Analytical Engine is being built (`site/vr/next*`):** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its shapes were traced from the plates of *Babbage's Calculating Engines*, 1889, which are out of copyright. The chalk plan on the floor (`site/vr/next-plan.webp`) is made from [ArnoldReinhold's photograph](https://commons.wikimedia.org/wiki/File:Babbage_Analytical_Engine_Plan_1840_CHM.agr.jpg) of the plan of 1840 (Wikimedia Commons, CC BY 4.0), straightened and recoloured.
 
 **Credit:** drawings by Charles Babbage, from the Science Museum Group's Babbage archive. Images © The Board of Trustees of the Science Museum, CC BY-NC-SA 4.0. History, timing and many explanations come from Doron Swade's *Technical Description* of the engine.
